@@ -462,7 +462,7 @@
       '<span class="shot-cap">' + esc(a[0][1]) + "</span></div>";
   }
   function phoneCover(imgs, tone) {
-    return '<div class="b-cover fig-cover phones ' + tone + '">' + imgs.map(function (s, i) { return '<span class="phone p' + i + '"><img src="' + esc(s[0]) + '" alt="' + esc(s[1]) + '" loading="lazy"></span>'; }).join("") + figCue() + "</div>";
+    return '<div class="b-cover fig-cover phones ' + (imgs.length === 2 ? "pair " : "") + tone + '">' + imgs.map(function (s, i) { return '<span class="phone p' + i + '"><img src="' + esc(s[0]) + '" alt="' + esc(s[1]) + '" loading="lazy"></span>'; }).join("") + figCue() + "</div>";
   }
   function screensN(ids) { return ids.map(workById).filter(Boolean).reduce(function (a, w) { return a + (w.screens || []).length; }, 0); }
   function linksOf(ids) { return '<div class="case-links">' + ids.map(workById).filter(Boolean).map(function (w) { return '<button class="case-link" data-work="' + esc(w.id) + '">' + esc(w.title.replace(/（.*?）/g, "")) + " · " + (w.screens || []).length + ' 屏<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>'; }).join("") + "</div>"; }
@@ -483,7 +483,7 @@
         '<p class="hp-title"><mark>' + esc(h.title) + "</mark></p>" +
         '<p class="hp-focus">' + esc(h.focus) + "</p>" +
         '<p class="hp-intro">' + esc(h.intro) + "</p>" +
-        '<div class="hero-cta"><button class="btn primary" data-tab="works">浏览项目成品' + ARROW + '</button><button class="btn" data-resume>查看在线简历</button></div>' +
+        '<div class="hero-cta"><button class="btn primary pf-jump" data-pf-jump>浏览 48 页完整作品集 ↓</button><button class="btn" data-tab="works">项目成品' + ARROW + '</button><button class="btn" data-resume>查看在线简历</button></div>' +
       "</div>" +
       '<div class="playground" id="playground" aria-label="可拖拽贴纸游乐场">' + wfTag("Frame · Playground · pad 24") +
         '<div class="pg-bar"><span class="pg-dots"><i></i><i></i><i></i></span><span class="pg-title">playground.fig · 拖拽贴纸试试</span><button type="button" class="pg-reset" data-sticker-reset>整理归位</button></div>' +
@@ -504,20 +504,21 @@
       '<div class="me-top"><button type="button" class="me-sheep" data-sheep aria-label="戳一下小羊">' + sheepSVG() + '</button><div class="me-id"><p class="me-kicker">今日状态 · Status</p><h3>' + esc(h.name) + "</h3><p>" + esc(h.title) + "</p></div></div>" +
       '<div class="me-mood"><span class="me-label">当前心情 / 灵感状态机</span><button type="button" class="mood-btn" data-mood title="点击切换心情">' + esc(MOODS[moodIdx]) + '</button></div>' +
       '<ul class="me-meta">' + r.meta.map(function (m) { return "<li>" + esc(m) + "</li>"; }).join("") + "</ul>" +
-      '<div class="me-cta"><button class="btn primary" data-resume>打开简历' + ARROW + '</button><button class="btn" data-tab="assets">设计资产</button></div></article>' });
+      '<div class="me-stats"><div><b>8 年</b><span>B/C 端设计经验</span></div><div><b>48 页</b><span>完整作品集</span></div><div><b>4 端</b><span>0-1 AI 教学平台</span></div></div>' +
+      '<div class="me-cta"><button class="btn primary" data-resume>打开简历' + ARROW + '</button><button class="btn" data-pf-jump>看 48 页作品集 ↓</button></div></article>' });
     tiles.push(projTile({ cls: "b-sq b-xbs", work: "xiaobangshou", title: "小帮手 3.0", wf: "Frame · 375 × Fill",
       text: [cx.title, cx.desc, cx.kicker, "留存 DAU 找服务耗时"].join(" "),
-      cover: phoneCover([["assets/works/xiaobangshou-01.webp", "小帮手 3.0 首页"], ["assets/works/xiaobangshou-02.webp", "服务分类"], ["assets/works/xiaobangshou-08.webp", "个人中心 3.0"]], "tone-lime"),
+      cover: phoneCover([["assets/works/xiaobangshou-01.webp", "小帮手 3.0 首页"], ["assets/works/xiaobangshou-08.webp", "个人中心 3.0"]], "tone-lime"),
       chips: [["移动端 · 改版"], ["已上线", "s-coral"]],
       extra: '<div class="b-metrics">' + (cx.metrics || []).map(function (m) { return "<div><b>" + esc(m[1]) + "</b><span>" + esc(m[0]) + "</span></div>"; }).join("") + "</div>", n: screensN(["xiaobangshou"]) }));
     tiles.push(projTile({ cls: "b-sq b-shike", work: "shike", title: "石刻攀岩小程序", wf: "Frame · 375 × Fill",
       text: [cs.title, cs.desc, cs.kicker, "售卡 约课 核销 MVP"].join(" "),
-      cover: phoneCover([["assets/works/shike-01.webp", "石刻攀岩小程序首页"], ["assets/works/shike-02.webp", "售卡 · 会员卡列表"], ["assets/works/shike-04.webp", "约课 · 课表"]], "tone-mint"),
+      cover: phoneCover([["assets/works/shike-01.webp", "石刻攀岩小程序首页"], ["assets/works/shike-05.webp", "课程详情 · 约课"]], "tone-mint"),
       chips: [["售卡 · 约课 · 核销 MVP", "s-mint"], ["概念方案 · 未上线"]],
       desc: "为本地攀岩馆独立梳理需求、信息架构与流程，落到规范组件与核心页面。", n: screensN(["shike"]) }));
     tiles.push(projTile({ cls: "b-sq b-meike", work: "meikejian", title: "每刻检多端检测系统", wf: "Frame · 大屏 + 移动",
       text: [cm.title, cm.desc, cm.kicker, "受检端 扫描端 大屏端 每刻检"].join(" "),
-      cover: '<div class="b-cover fig-cover duo"><img class="duo-main" src="assets/works/meikejian-07.webp" alt="大屏端 · 数据概览" loading="lazy"><span class="phone duo-phone"><img src="assets/works/meikejian-03.webp" alt="受检端 · 检测结果" loading="lazy"></span>' + figCue() + "</div>",
+      cover: '<div class="b-cover fig-cover bleed"><img src="assets/works/meikejian-07.webp" alt="每刻检 · 大屏端数据概览" loading="lazy"><span class="bleed-cap">大屏端 · 数据概览</span>' + figCue() + "</div>",
       chips: [["受检端 · 扫描端 · 大屏端"], ["已上线", "s-coral"]],
       desc: "江苏美克 2021.06–2025.04 · 每刻检多端上线；同期皮肤 AI 检测 App 组件复用 80%+。", n: screensN(["meikejian"]) }));
     tiles.push({ html: '<a class="card bento b-side" href="' + esc(sd.url) + '" target="_blank" rel="noopener" data-text="' + esc([sd.title, sd.desc, sd.badge].concat(sd.tags).join(" ")) + '">' + wfTag("Component · Link Card") +
@@ -534,7 +535,9 @@
     var shown = tiles.map(function (t) { return t.html || t; }).filter(function (t) { if (!q) return true; var m = t.match(/data-text="([^"]*)"/); return matchQ([m ? m[1] : ""], q); });
     html += '<div class="sec-head bento-head"><h2>精选作品</h2><span>' + (q ? "搜索「" + esc(q) + "」· " + shown.length + " 个结果" : "点击卡片查看精选界面 · 封面小标签可切换预览不同端") + "</span></div>" +
       (shown.length ? '<div class="bento-grid">' + shown.join("") + "</div>" : '<div class="empty">没有匹配的精选内容，试试「项目成品」里的完整列表。</div>');
+    html += pfSection();
     $("#featured").innerHTML = html;
+    renderPf();
     placeStickers();
     syncFigTags();
   }
@@ -635,14 +638,141 @@
     }
   }, true);
 
+  /* ---------- v4 · 48-page full portfolio + presenter ---------- */
+  var pf = { chap: "all", cols: 3 }, pres = { list: [], i: 0, z: 1, kind: "pf" }, ZS = [1, 1.5, 2, 3];
+  function pfPages() { var P = (DATA.pf && DATA.pf.pages) || []; return pf.chap === "all" ? P : P.filter(function (p) { return p.chapter === pf.chap; }); }
+  function pfSection() {
+    var d = DATA.pf; if (!d) return "";
+    return '<section class="pf48" id="pf48" aria-labelledby="pf48-title">' + wfTag("Section · Reader · " + d.total + " frames") +
+      '<div class="pf-head"><div class="pf-htext"><p class="pf-kicker"><span class="pill s-ink">Full Portfolio</span><span class="pill">' + esc(d.source) + '</span></p>' +
+      '<h2 id="pf48-title">完整作品集 · 全 ' + d.total + ' 页</h2>' +
+      '<p class="pf-sub">从封面、目录到 5 大章节与封尾，Figma 原稿高清导出、一页不落。点击任意一页进入大屏演示，支持 ← / → 翻页、跳页与缩放。</p></div>' +
+      '<div class="pf-view" role="tablist" aria-label="浏览方式"><button type="button" role="tab" class="on" aria-selected="true" data-pf-view="grid">画册网格预览</button><button type="button" role="tab" aria-selected="false" data-pf-view="present">逐页大屏演示模式</button></div></div>' +
+      '<div class="pf-bar"><div class="pf-chips" id="pf-chips" role="tablist" aria-label="章节筛选"></div><div class="pf-cols" aria-label="列数"><button type="button" data-pf-cols="2">2 列</button><button type="button" data-pf-cols="3">3 列</button></div></div>' +
+      '<div class="pf-grid" id="pf-grid"></div></section>';
+  }
+  function renderPf() {
+    var d = DATA.pf, box = $("#pf-grid"); if (!d || !box) return;
+    var all = d.pages;
+    $("#pf-chips").innerHTML = '<button type="button" role="tab" data-pf-chap="all" class="' + (pf.chap === "all" ? "on" : "") + '">全部 ' + all.length + ' 页</button>' +
+      d.chapters.filter(function (c) { return c.filter; }).map(function (c) { return '<button type="button" role="tab" data-pf-chap="' + c.key + '" class="' + (pf.chap === c.key ? "on" : "") + '">' + esc(c.label) + "<sup>" + c.count + "</sup></button>"; }).join("");
+    $$("[data-pf-cols]").forEach(function (b) { b.classList.toggle("on", +b.dataset.pfCols === pf.cols); });
+    box.className = "pf-grid cols-" + pf.cols;
+    box.innerHTML = pfPages().map(function (p) {
+      return '<button type="button" class="pf-page" data-pf-open="' + esc(p.no) + '" aria-label="大屏查看第 ' + p.no + " 页 · " + esc(p.title) + '">' +
+        '<span class="pf-img"><img src="' + esc(p.src) + '" alt="作品集第 ' + p.no + " 页 · " + esc(p.title) + '" width="' + p.w + '" height="' + p.h + '" loading="lazy" decoding="async"><span class="pf-zoom" aria-hidden="true">大屏查看</span></span>' +
+        '<span class="pf-cap"><b>' + p.no + "/" + all.length + "</b><em>" + esc(p.title) + "</em><i>" + esc(p.chapterLabel) + "</i></span></button>";
+    }).join("");
+  }
+  function presEl() {
+    var el = $("#pres"); if (el) return el;
+    el = document.createElement("div"); el.id = "pres"; el.className = "pres"; el.hidden = true; el.tabIndex = -1;
+    el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "逐页大屏演示");
+    el.innerHTML = '<div class="pres-top"><div class="pres-info"><b id="pres-no"></b><span id="pres-title"></span><em id="pres-chap"></em></div>' +
+      '<div class="pres-tools"><label class="pres-jump">跳至 <input id="pres-jump" type="number" min="1" inputmode="numeric"> 页<button type="button" data-pres="go">Go</button></label>' +
+      '<span class="pres-zoom"><button type="button" data-pres="zout" aria-label="缩小">−</button><button type="button" data-pres="zfit" id="pres-z" title="适应屏幕">适应</button><button type="button" data-pres="zin" aria-label="放大">＋</button></span>' +
+      '<button type="button" data-pres="fs" class="pres-fs">全屏</button><button type="button" data-pres="close" class="pres-close" aria-label="关闭演示">✕</button></div></div>' +
+      '<div class="pres-stage" id="pres-stage"><img id="pres-img" alt=""></div>' +
+      '<button type="button" class="pres-nav prev" data-pres="prev" aria-label="上一页">←</button><button type="button" class="pres-nav next" data-pres="next" aria-label="下一页">→</button>' +
+      '<div class="pres-foot"><div class="pres-strip" id="pres-strip"></div><p class="pres-hint">← / → 翻页 · + / − 缩放 · 0 适应屏幕 · 点击画面放大 · Esc 退出</p></div>';
+    document.body.appendChild(el); return el;
+  }
+  function openPres(list, i, kind) {
+    var el = presEl(); pres.list = list; pres.i = Math.max(0, Math.min(i || 0, list.length - 1)); pres.z = 1; pres.kind = kind || "pf";
+    el.classList.toggle("is-doc", pres.kind === "resume");
+    $("#pres-jump").max = list.length;
+    $("#pres-strip").innerHTML = list.map(function (p, k) { return '<button type="button" data-pres-go="' + k + '" aria-label="第 ' + p.no + ' 页"><img src="' + esc(p.src) + '" alt="" loading="lazy" decoding="async"><b>' + p.no + "</b></button>"; }).join("");
+    el.hidden = false; document.body.classList.add("pres-open"); renderPres();
+    try { el.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function presFit(p) {
+    var st = $("#pres-stage"), sw = st.clientWidth - 48, sh = st.clientHeight - 24;
+    return pres.kind === "resume" ? Math.min(sw / p.w, 1) * 0.86 : Math.min(sw / p.w, sh / p.h);
+  }
+  function applyZoom() {
+    var p = pres.list[pres.i], img = $("#pres-img"); if (!p || !img) return;
+    img.style.width = Math.round(p.w * presFit(p) * pres.z) + "px";
+    $("#pres-z").textContent = pres.z === 1 ? "适应" : Math.round(pres.z * 100) + "%";
+    $("#pres").classList.toggle("zoomed", pres.z > 1);
+  }
+  function setZoom(dir) {
+    var k = ZS.indexOf(pres.z); if (k < 0) k = 0;
+    pres.z = dir === 0 ? 1 : ZS[Math.max(0, Math.min(ZS.length - 1, k + dir))]; applyZoom();
+  }
+  function renderPres() {
+    var p = pres.list[pres.i]; if (!p) return;
+    var total = pres.list.length, pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    $("#pres-no").textContent = p.no + " / " + pad(total);
+    $("#pres-title").textContent = (pres.kind === "resume" ? "正式版简历 · " : "") + p.title;
+    $("#pres-chap").textContent = pres.kind === "resume" ? "A4 · 公开版已隐藏联系方式" : p.chapterLabel;
+    var img = $("#pres-img"); img.src = p.src; img.alt = (pres.kind === "resume" ? "简历第 " : "作品集第 ") + p.no + " 页 · " + p.title; img.setAttribute("width", p.w); img.setAttribute("height", p.h);
+    $("#pres-jump").value = pres.i + 1;
+    applyZoom(); var st = $("#pres-stage"); st.scrollTop = 0; st.scrollLeft = 0;
+    $$("#pres-strip button").forEach(function (b, k) { var on = k === pres.i; b.classList.toggle("on", on); if (on && b.scrollIntoView) b.scrollIntoView({ block: "nearest", inline: "center" }); });
+    [pres.i - 1, pres.i + 1].forEach(function (k) { var q = pres.list[(k + total) % total]; if (q) { var im = new Image(); im.src = q.src; } });
+  }
+  function presStep(d) { var L = pres.list.length; pres.i = (pres.i + d + L) % L; pres.z = 1; renderPres(); }
+  function presJump() { var v = parseInt($("#pres-jump").value, 10); if (v >= 1 && v <= pres.list.length) { pres.i = v - 1; pres.z = 1; renderPres(); } else toast("请输入 1–" + pres.list.length + " 之间的页码"); }
+  function closePres() {
+    var el = $("#pres"); if (!el || el.hidden) return;
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {});
+    el.hidden = true; document.body.classList.remove("pres-open");
+    $$("[data-pf-view]").forEach(function (b) { var on = b.dataset.pfView === "grid"; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+  }
+  function pfJump() {
+    if (!$("#modal").hidden) closeModal();
+    var go = function () { var s = $("#pf48"); if (s) s.scrollIntoView({ behavior: "smooth", block: "start" }); };
+    if (state.tab !== "featured") { setTab("featured"); setTimeout(go, 60); } else go();
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-pf-jump],[data-pf-chap],[data-pf-cols],[data-pf-view],[data-pf-open],[data-pres],[data-pres-go],[data-rs-zoom],#pres-img");
+    if (!t) return;
+    e.preventDefault();
+    if (t.hasAttribute("data-pf-jump")) return pfJump();
+    if (t.dataset.pfChap) { pf.chap = t.dataset.pfChap; return renderPf(); }
+    if (t.dataset.pfCols) { pf.cols = +t.dataset.pfCols; return renderPf(); }
+    var P = (DATA.pf && DATA.pf.pages) || [];
+    if (t.dataset.pfView) {
+      if (t.dataset.pfView === "present") {
+        $$("[data-pf-view]").forEach(function (b) { var on = b === t; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+        var first = pfPages()[0]; return openPres(P, first ? P.indexOf(first) : 0, "pf");
+      }
+      return closePres();
+    }
+    if (t.dataset.pfOpen) return openPres(P, P.map(function (p) { return p.no; }).indexOf(t.dataset.pfOpen), "pf");
+    if (t.hasAttribute("data-rs-zoom")) return openPres(DATA.pf.resume.pages, +t.dataset.rsZoom || 0, "resume");
+    if (t.id === "pres-img") return setZoom(pres.z > 1 ? 0 : 2);
+    if (t.hasAttribute("data-pres-go")) { pres.i = +t.dataset.presGo; pres.z = 1; return renderPres(); }
+    var a = t.dataset.pres;
+    if (a === "prev") presStep(-1); else if (a === "next") presStep(1); else if (a === "close") closePres();
+    else if (a === "zin") setZoom(1); else if (a === "zout") setZoom(-1); else if (a === "zfit") setZoom(0); else if (a === "go") presJump();
+    else if (a === "fs") { var el = $("#pres"); if (document.fullscreenElement) document.exitFullscreen().catch(function () {}); else if (el.requestFullscreen) el.requestFullscreen().catch(function () { toast("当前浏览器不支持全屏，已使用大屏演示"); }); }
+  });
+  document.addEventListener("keydown", function (e) {
+    var el = $("#pres"); if (!el || el.hidden) return;
+    var k = e.key;
+    if (e.target && e.target.id === "pres-jump" && k !== "Escape") { if (k === "Enter") { e.preventDefault(); presJump(); e.target.blur(); try { el.focus({ preventScroll: true }); } catch (x) {} } e.stopImmediatePropagation(); return; }
+    if (k === "ArrowLeft" || k === "PageUp") presStep(-1);
+    else if (k === "ArrowRight" || k === "PageDown" || k === " ") presStep(1);
+    else if (k === "Escape") closePres();
+    else if (k === "+" || k === "=") setZoom(1);
+    else if (k === "-" || k === "_") setZoom(-1);
+    else if (k === "0") setZoom(0);
+    else if (k === "Home") { pres.i = 0; pres.z = 1; renderPres(); }
+    else if (k === "End") { pres.i = pres.list.length - 1; pres.z = 1; renderPres(); }
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+  }, true);
+  window.addEventListener("resize", function () { var el = $("#pres"); if (el && !el.hidden) applyZoom(); });
+  document.addEventListener("fullscreenchange", function () { var el = $("#pres"); if (el && !el.hidden) { $(".pres-fs", el).textContent = document.fullscreenElement ? "退出全屏" : "全屏"; setTimeout(applyZoom, 50); } });
+
   /* ---------- resume ---------- */
   function openResume() {
-    var r = DATA.works.resume;
-    $("#modal-body").innerHTML = '<div class="resume"><header class="rs-head"><div><h2 id="modal-title">' + esc(r.name) + '</h2><p class="rs-title">' + esc(r.title) + '</p><p class="rs-meta">' + r.meta.map(esc).join("<i>·</i>") + '</p></div><button class="btn" data-print>打印 / 存为 PDF</button></header>' +
-      '<section><h3>个人概述</h3><p>' + esc(r.summary) + "</p></section>" +
-      '<section><h3>经历与代表项目</h3>' + r.jobs.map(function (j) { return '<div class="rs-job"><div class="rs-job-h"><strong>' + esc(j.org) + '</strong><span>' + esc(j.role) + '</span><em>' + esc(j.time) + '</em></div><ul>' + j.points.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ul></div>"; }).join("") + "</section>" +
-      '<section><h3>技能栈</h3><div class="tags">' + r.skills.map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div></section>" +
-      '<p class="rs-note">' + esc(r.note) + "</p></div>";
+    var r = DATA.pf && DATA.pf.resume, name = (DATA.works.resume && DATA.works.resume.name) || "杨丽";
+    if (!r) return toast("简历加载中，请稍后再试");
+    $("#modal-body").innerHTML = '<div class="resume rs-a4"><header class="rs-head"><div><h2 id="modal-title">' + esc(name) + ' · 正式版简历</h2><p class="rs-note-top"><i aria-hidden="true">🔒</i>' + esc(r.note) + '</p></div>' +
+      '<div class="rs-actions"><button class="btn" data-rs-zoom="0">放大查看</button><button class="btn primary" data-print>打印 / 存为 PDF</button></div></header>' +
+      r.pages.map(function (p, i) { return '<figure class="rs-page"><button type="button" class="rs-img" data-rs-zoom="' + i + '" aria-label="放大查看简历第 ' + p.no + ' 页"><img src="' + esc(p.src) + '" alt="' + esc(name) + " 正式版简历 第 " + p.no + " 页 · " + esc(p.title) + '" width="' + p.w + '" height="' + p.h + '"></button><figcaption>A4 · ' + p.no + " / 0" + r.pages.length + " · " + esc(p.title) + "<span>点击放大</span></figcaption></figure>"; }).join("") + "</div>";
     $("#modal").classList.add("resume-mode");
     openModal();
   }
@@ -750,9 +880,9 @@
   setMode(document.documentElement.getAttribute("data-theme"), true);
   mountSheep();
 
-  Promise.all(["data/works.json", "data/assets.json", "data/docs.json"].map(function (u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }))
+  Promise.all(["data/works.json", "data/assets.json", "data/docs.json", "data/portfolio.json"].map(function (u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }))
     .then(function (r) {
-      DATA.works = r[0]; DATA.assets = r[1]; DATA.docs = r[2];
+      DATA.works = r[0]; DATA.assets = r[1]; DATA.docs = r[2]; DATA.pf = r[3];
       $("#updated").textContent = "最近更新：" + DATA.works.updatedAt;
       setTab(location.hash.slice(1) || "featured");
     })

@@ -1,0 +1,553 @@
+{
+ "title": "完整作品集 · 全 48 页",
+ "source": "Figma · portfolio（2027 版本 1）",
+ "total": 48,
+ "chapters": [
+  {
+   "key": "intro",
+   "label": "封面与目录",
+   "count": 2,
+   "filter": false
+  },
+  {
+   "key": "b",
+   "label": "核心 B 端平台",
+   "count": 11,
+   "filter": true
+  },
+  {
+   "key": "c",
+   "label": "C 端小程序",
+   "count": 15,
+   "filter": true
+  },
+  {
+   "key": "sim",
+   "label": "虚拟仿真",
+   "count": 9,
+   "filter": true
+  },
+  {
+   "key": "ai",
+   "label": "AI 工作流",
+   "count": 5,
+   "filter": true
+  },
+  {
+   "key": "graphic",
+   "label": "平面设计",
+   "count": 5,
+   "filter": true
+  },
+  {
+   "key": "end",
+   "label": "封尾",
+   "count": 1,
+   "filter": false
+  }
+ ],
+ "pages": [
+  {
+   "no": "01",
+   "title": "封面",
+   "chapter": "intro",
+   "chapterLabel": "封面与目录",
+   "src": "assets/portfolio/p01.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "02",
+   "title": "目录",
+   "chapter": "intro",
+   "chapterLabel": "封面与目录",
+   "src": "assets/portfolio/p02.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": true
+  },
+  {
+   "no": "03",
+   "title": "首页（b 端）",
+   "chapter": "b",
+   "chapterLabel": "核心 B 端平台",
+   "src": "assets/portfolio/p03.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "04",
+   "title": "角色与闭环",
+   "chapter": "b",
+   "chapterLabel": "核心 B 端平台",
+   "src": "assets/portfolio/p04.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "05",
+   "title": "门户端",
+   "chapter": "b",
+   "chapterLabel": "核心 B 端平台",
+   "src": "assets/portfolio/p05.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "06",
+   "title": "管理端",
+   "chapter": "b",
+   "chapterLabel": "核心 B 端平台",
+   "src": "assets/portfolio/p06.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "07",
+   "title": "教师工作台",
+   "chapter": "b",
+   "chapterLabel": "核心 B 端平台",
+   "src": "assets/portfolio/p07.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "08",
+   "title": "学生端",
+   "chapter": "b",
+   "chapterLabel": "核心 B 端平台",
+   "src": "assets/portfolio/p08.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "09",
+   "title": "设计规范",
+   "chapter": "b",
+   "chapterLabel": "核心 B 端平台",
+   "src": "assets/portfolio/p09.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "10",
+   "title": "深度复盘",
+   "chapter": "b",
+   "chapterLabel": "核心 B 端平台",
+   "src": "assets/portfolio/p10.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "11",
+   "title": "AI 工作流",
+   "chapter": "b",
+   "chapterLabel": "核心 B 端平台",
+   "src": "assets/portfolio/p11.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "12",
+   "title": "关键决策取舍",
+   "chapter": "b",
+   "chapterLabel": "核心 B 端平台",
+   "src": "assets/portfolio/p12.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "13",
+   "title": "四端全景",
+   "chapter": "b",
+   "chapterLabel": "核心 B 端平台",
+   "src": "assets/portfolio/p13.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "14",
+   "title": "封面（c 端）",
+   "chapter": "c",
+   "chapterLabel": "C 端小程序",
+   "src": "assets/portfolio/p14.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "15",
+   "title": "项目背景",
+   "chapter": "c",
+   "chapterLabel": "C 端小程序",
+   "src": "assets/portfolio/p15.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "16",
+   "title": "需求调研",
+   "chapter": "c",
+   "chapterLabel": "C 端小程序",
+   "src": "assets/portfolio/p16.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "17",
+   "title": "竞品深度分析",
+   "chapter": "c",
+   "chapterLabel": "C 端小程序",
+   "src": "assets/portfolio/p17.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "18",
+   "title": "设计目标",
+   "chapter": "c",
+   "chapterLabel": "C 端小程序",
+   "src": "assets/portfolio/p18.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "19",
+   "title": "设计方向",
+   "chapter": "c",
+   "chapterLabel": "C 端小程序",
+   "src": "assets/portfolio/p19.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "20",
+   "title": "如果上线，我怎么验证",
+   "chapter": "c",
+   "chapterLabel": "C 端小程序",
+   "src": "assets/portfolio/p20.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "21",
+   "title": "设计规范",
+   "chapter": "c",
+   "chapterLabel": "C 端小程序",
+   "src": "assets/portfolio/p21.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "22",
+   "title": "首页 展示",
+   "chapter": "c",
+   "chapterLabel": "C 端小程序",
+   "src": "assets/portfolio/p22.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "23",
+   "title": "售卡·卡详情",
+   "chapter": "c",
+   "chapterLabel": "C 端小程序",
+   "src": "assets/portfolio/p23.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "24",
+   "title": "课程详情",
+   "chapter": "c",
+   "chapterLabel": "C 端小程序",
+   "src": "assets/portfolio/p24.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "25",
+   "title": "动态会员码",
+   "chapter": "c",
+   "chapterLabel": "C 端小程序",
+   "src": "assets/portfolio/p25.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "26",
+   "title": "个人中心",
+   "chapter": "c",
+   "chapterLabel": "C 端小程序",
+   "src": "assets/portfolio/p26.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "27",
+   "title": "细节与体验",
+   "chapter": "c",
+   "chapterLabel": "C 端小程序",
+   "src": "assets/portfolio/p27.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "28",
+   "title": "页面合集",
+   "chapter": "c",
+   "chapterLabel": "C 端小程序",
+   "src": "assets/portfolio/p28.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "29",
+   "title": "封面（虚拟仿真）",
+   "chapter": "sim",
+   "chapterLabel": "虚拟仿真",
+   "src": "assets/portfolio/p29.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "30",
+   "title": "A/O 污水处理 VR · 1",
+   "chapter": "sim",
+   "chapterLabel": "虚拟仿真",
+   "src": "assets/portfolio/p30.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "31",
+   "title": "A/O 污水处理 VR · 2",
+   "chapter": "sim",
+   "chapterLabel": "虚拟仿真",
+   "src": "assets/portfolio/p31.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "32",
+   "title": "氢燃料电池无人机 · 1",
+   "chapter": "sim",
+   "chapterLabel": "虚拟仿真",
+   "src": "assets/portfolio/p32.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "33",
+   "title": "氢燃料电池无人机 · 2",
+   "chapter": "sim",
+   "chapterLabel": "虚拟仿真",
+   "src": "assets/portfolio/p33.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "34",
+   "title": "炼钢连铸",
+   "chapter": "sim",
+   "chapterLabel": "虚拟仿真",
+   "src": "assets/portfolio/p34.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "35",
+   "title": "集成电路封装",
+   "chapter": "sim",
+   "chapterLabel": "虚拟仿真",
+   "src": "assets/portfolio/p35.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "36",
+   "title": "大型冷库",
+   "chapter": "sim",
+   "chapterLabel": "虚拟仿真",
+   "src": "assets/portfolio/p36.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "37",
+   "title": "系统总览",
+   "chapter": "sim",
+   "chapterLabel": "虚拟仿真",
+   "src": "assets/portfolio/p37.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "38",
+   "title": "封面-工作流总览",
+   "chapter": "ai",
+   "chapterLabel": "AI 工作流",
+   "src": "assets/portfolio/p38.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "39",
+   "title": "案例 · 小石",
+   "chapter": "ai",
+   "chapterLabel": "AI 工作流",
+   "src": "assets/portfolio/p39.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "40",
+   "title": "日常工作",
+   "chapter": "ai",
+   "chapterLabel": "AI 工作流",
+   "src": "assets/portfolio/p40.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "41",
+   "title": "严格把关",
+   "chapter": "ai",
+   "chapterLabel": "AI 工作流",
+   "src": "assets/portfolio/p41.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "42",
+   "title": "案例 · 平台文档",
+   "chapter": "ai",
+   "chapterLabel": "AI 工作流",
+   "src": "assets/portfolio/p42.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "43",
+   "title": "封面（平面）",
+   "chapter": "graphic",
+   "chapterLabel": "平面设计",
+   "src": "assets/portfolio/p43.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "44",
+   "title": "节日海报",
+   "chapter": "graphic",
+   "chapterLabel": "平面设计",
+   "src": "assets/portfolio/p44.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "45",
+   "title": "Icon",
+   "chapter": "graphic",
+   "chapterLabel": "平面设计",
+   "src": "assets/portfolio/p45.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "46",
+   "title": "插画",
+   "chapter": "graphic",
+   "chapterLabel": "平面设计",
+   "src": "assets/portfolio/p46.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "47",
+   "title": "AIGC",
+   "chapter": "graphic",
+   "chapterLabel": "平面设计",
+   "src": "assets/portfolio/p47.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": false
+  },
+  {
+   "no": "48",
+   "title": "封尾",
+   "chapter": "end",
+   "chapterLabel": "封尾",
+   "src": "assets/portfolio/p48.webp",
+   "w": 1600,
+   "h": 900,
+   "masked": true
+  }
+ ],
+ "resume": {
+  "title": "简历｜杨丽｜产品设计师 V3",
+  "note": "正式版简历（公开展示已自动隐藏手机号与邮箱，如需原版请通过招聘平台联系）",
+  "pages": [
+   {
+    "no": "01",
+    "title": "定位与工作经历",
+    "src": "assets/resume/resume01.webp",
+    "w": 1600,
+    "h": 2263,
+    "masked": true
+   },
+   {
+    "no": "02",
+    "title": "核心项目与产品规则",
+    "src": "assets/resume/resume02.webp",
+    "w": 1600,
+    "h": 2263,
+    "masked": false
+   }
+  ]
+ }
+}
