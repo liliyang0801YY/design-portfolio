@@ -1,251 +1,1214 @@
 {
-  "version": 1,
-  "updatedAt": "2026-12-17",
-  "profile": {
-    "name": "小羊 · 设计档案",
-    "summary": "8 年 B/C 端 UI 设计经验，专注 B 端系统、移动端 App 与 AI 产品体验设计"
-  },
-  "taxonomy": {
-    "categories": [
-      {
-        "key": "B",
-        "label": "B 端",
-        "groups": [
-          {
-            "name": "闻道之萌 AI 教学平台（四端 0-1）",
-            "children": [
-              "门户端",
-              "管理端",
-              "教师端",
-              "学生端"
-            ]
-          },
-          {
-            "name": "高校虚拟仿真教学系统（5 套已上线）",
-            "children": [
-              "VR 端",
-              "PC 端"
-            ]
-          },
-          {
-            "name": "每刻检多端系统",
-            "children": []
-          }
-        ]
-      },
-      {
-        "key": "C",
-        "label": "移动端",
-        "groups": [
-          {
-            "name": "皮肤 AI 检测 App",
-            "children": []
-          },
-          {
-            "name": "小帮手 3.0",
-            "children": []
-          },
-          {
-            "name": "石刻攀岩小程序（概念探索）",
-            "children": []
-          }
-        ]
-      },
-      {
-        "key": "P",
-        "label": "平面",
-        "groups": [
-          {
-            "name": "品牌视觉",
-            "children": []
-          },
-          {
-            "name": "活动海报",
-            "children": []
-          },
-          {
-            "name": "物料与延展",
-            "children": []
-          }
-        ]
-      }
+ "version": 2,
+ "updatedAt": "2026-12-17",
+ "profile": {
+  "name": "小羊 · 设计档案",
+  "summary": "UI / B 端 / 移动端 / 虚拟仿真每个项目精选 6–10 张核心页，平面海报与画册全部展示"
+ },
+ "taxonomy": {
+  "categories": [
+   {
+    "key": "B",
+    "label": "B 端",
+    "groups": [
+     {
+      "name": "闻道之萌 AI 新能源实训平台",
+      "children": [
+       "门户端",
+       "管理端",
+       "教师端",
+       "学生端"
+      ]
+     },
+     {
+      "name": "AI 废水处理全流程仿真（PC + VR）",
+      "children": [
+       "PC 端",
+       "VR 端"
+      ]
+     },
+     {
+      "name": "高校虚拟仿真教学矩阵",
+      "children": [
+       "炼钢连铸",
+       "冷库",
+       "集成电路",
+       "氢燃料电池无人机",
+       "矿物浮选",
+       "电路监测"
+      ]
+     },
+     {
+      "name": "每刻检多端检测系统",
+      "children": [
+       "受检端",
+       "扫描端",
+       "大屏端"
+      ]
+     }
     ]
-  },
-  "items": [
-    {
-      "id": "wendao",
-      "title": "闻道之萌 AI 教学平台（四端 0-1）",
-      "subtitle": "门户端 / 管理端 / 教师端 / 学生端",
-      "category": "B",
-      "group": "闻道之萌 AI 教学平台（四端 0-1）",
-      "subgroups": [
-        "门户端",
-        "管理端",
-        "教师端",
-        "学生端"
-      ],
-      "status": "已上线",
-      "role": "0-1 产品与 UI 设计",
-      "timeline": "2025.11 起 · 2026.12 上线",
-      "summary": "从 0 到 1 参与 AI 赋能教学平台的产品与 UI 设计，覆盖门户、管理、教师、学生四个端，梳理 RBAC 权限体系并沉淀决策日志与高保真规范。",
-      "highlights": [
-        "四端信息架构与角色划分",
-        "RBAC 权限体系对应的界面与入口设计",
-        "决策日志与高保真交付规范"
-      ],
-      "tags": [
-        "B 端",
-        "四端",
-        "AI 教学",
-        "RBAC",
-        "0-1"
-      ],
-      "colors": [],
-      "cover": null,
-      "screens": [],
-      "source": "Figma",
-      "coverLabel": "闻道之萌 AI 教学平台"
-    },
-    {
-      "id": "virtual-sim",
-      "title": "高校虚拟仿真教学系统（5 套已上线）",
-      "subtitle": "1 套 VR + 4 套 PC 端",
-      "category": "B",
-      "group": "高校虚拟仿真教学系统（5 套已上线）",
-      "subgroups": [
-        "VR 端",
-        "PC 端"
-      ],
-      "status": "已上线",
-      "role": "UI / 交互设计与引擎适配",
-      "timeline": "",
-      "summary": "五套高校虚拟仿真教学系统（1 套 VR、4 套 PC 端）均已上线，负责 UI / 交互设计与引擎适配，不涉及 3D 建模。",
-      "highlights": [
-        "VR 与 PC 两类载体的界面与交互差异",
-        "与引擎侧的适配落地",
-        "多套系统之间的视觉一致性"
-      ],
-      "tags": [
-        "B 端",
-        "虚拟仿真",
-        "VR",
-        "PC",
-        "教学系统"
-      ],
-      "colors": [],
-      "cover": null,
-      "screens": [],
-      "source": "Figma",
-      "coverLabel": "高校虚拟仿真教学系统"
-    },
-    {
-      "id": "meikejian",
-      "title": "每刻检多端系统",
-      "subtitle": "医疗检测业务多端后台与工作流界面",
-      "category": "B",
-      "group": "每刻检多端系统",
-      "subgroups": [],
-      "status": "已上线",
-      "role": "UI 设计",
-      "timeline": "江苏美克 · 2021.06–2025.04",
-      "summary": "医疗检测业务的多端系统，负责多端后台与工作流相关界面的 UI 设计。",
-      "highlights": [
-        "多端后台界面",
-        "检测业务流程相关的工作流界面"
-      ],
-      "tags": [
-        "B 端",
-        "医疗检测",
-        "多端",
-        "工作流"
-      ],
-      "colors": [],
-      "cover": null,
-      "screens": [],
-      "source": "蓝湖",
-      "coverLabel": "每刻检多端系统"
-    },
-    {
-      "id": "skin-ai",
-      "title": "皮肤 AI 检测 App",
-      "subtitle": "移动端检测流程与组件规范",
-      "category": "C",
-      "group": "皮肤 AI 检测 App",
-      "subgroups": [],
-      "status": "已上线",
-      "role": "UI 设计",
-      "timeline": "江苏美克 · 2021.06–2025.04",
-      "summary": "移动端皮肤 AI 检测产品，覆盖检测流程界面设计，并沉淀组件复用率 80%+ 的移动端组件规范。",
-      "highlights": [
-        "移动端检测流程界面",
-        "组件复用率 80%+ 的移动端组件规范"
-      ],
-      "tags": [
-        "移动端",
-        "App",
-        "AI 检测",
-        "组件规范"
-      ],
-      "colors": [],
-      "cover": null,
-      "screens": [],
-      "source": "蓝湖",
-      "coverLabel": "皮肤 AI 检测 App"
-    },
-    {
-      "id": "xiaobangshou",
-      "title": "小帮手 3.0",
-      "subtitle": "移动端改版",
-      "category": "C",
-      "group": "小帮手 3.0",
-      "subgroups": [],
-      "status": "",
-      "role": "UI 设计",
-      "timeline": "",
-      "summary": "移动端产品 3.0 改版。改版后留存 +12%、DAU +57%、找服务耗时 -14%。",
-      "highlights": [
-        "留存 +12%",
-        "DAU +57%",
-        "找服务耗时 -14%"
-      ],
-      "tags": [
-        "移动端",
-        "改版",
-        "体验优化"
-      ],
-      "colors": [],
-      "cover": null,
-      "screens": [],
-      "source": "蓝湖",
-      "coverLabel": "小帮手 3.0"
-    },
-    {
-      "id": "shike-climbing",
-      "title": "石刻攀岩小程序（概念探索）",
-      "subtitle": "售卡 · 约课 · 核销 MVP 概念页面",
-      "category": "C",
-      "group": "石刻攀岩小程序（概念探索）",
-      "subgroups": [],
-      "status": "概念 · 未上线",
-      "role": "产品与 UI 概念设计",
-      "timeline": "",
-      "summary": "攀岩馆微信小程序概念探索，围绕售卡、约课、核销的 MVP 流程出了若干概念页面，未上线。",
-      "highlights": [
-        "售卡流程",
-        "约课流程",
-        "到店核销"
-      ],
-      "tags": [
-        "移动端",
-        "小程序",
-        "概念探索",
-        "MVP"
-      ],
-      "colors": [],
-      "cover": null,
-      "screens": [],
-      "source": "概念稿",
-      "coverLabel": "石刻攀岩小程序"
-    }
+   },
+   {
+    "key": "C",
+    "label": "移动端",
+    "groups": [
+     {
+      "name": "小帮手 3.0",
+      "children": []
+     },
+     {
+      "name": "石刻攀岩小程序",
+      "children": []
+     }
+    ]
+   },
+   {
+    "key": "P",
+    "label": "平面",
+    "groups": [
+     {
+      "name": "节日海报 · IP",
+      "children": []
+     },
+     {
+      "name": "品牌画册",
+      "children": []
+     }
+    ]
+   }
   ]
+ },
+ "items": [
+  {
+   "id": "wendao",
+   "title": "闻道之萌 AI 新能源实训平台（四端 0-1）",
+   "subtitle": "门户端 / 管理端 / 教师端 / 学生端 · AI 工作台",
+   "category": "B",
+   "group": "闻道之萌 AI 新能源实训平台",
+   "subgroups": [
+    "门户端",
+    "管理端",
+    "教师端",
+    "学生端"
+   ],
+   "status": "已上线",
+   "role": "0-1 产品与 UI 设计（唯一 UI 设计）",
+   "timeline": "2025.11 起 · 2026.12 上线",
+   "company": "闻道之萌",
+   "summary": "从 0 到 1 参与 AI 赋能教学实训平台的产品与 UI 设计，覆盖门户、管理、教师、学生四个端：梳理 RBAC 权限体系与四端信息架构，设计 AI 助手、AI 评阅与学情进度等工作台，并沉淀决策日志与高保真交付规范。",
+   "highlights": [
+    "四端信息架构与角色划分，RBAC 权限对应的入口与界面",
+    "学生实训工作台内嵌 AI 助手，教师端 AI 评阅 + 学情进度",
+    "后台三端设计规范：顶栏 64 / 侧栏 240 / 表行 48 / 控件 32，主色天青电蓝 #2C64E3"
+   ],
+   "tags": [
+    "B 端",
+    "四端 0-1",
+    "AI 教学",
+    "RBAC"
+   ],
+   "colors": [
+    "#2C64E3",
+    "#1E4BB5",
+    "#1E293B",
+    "#64748B",
+    "#EBF2FC",
+    "#F8FAFC"
+   ],
+   "source": "Figma",
+   "curation": "精选 10 张核心页（门户 / 教师 / 学生 / 管理 + AI 工作台）",
+   "screens": [
+    {
+     "no": "01",
+     "label": "门户首页",
+     "pageType": "门户端",
+     "image": "assets/works/wendao-01.webp",
+     "w": 967,
+     "h": 1600
+    },
+    {
+     "no": "02",
+     "label": "课程中心",
+     "pageType": "门户端",
+     "image": "assets/works/wendao-02.webp",
+     "w": 1600,
+     "h": 1167
+    },
+    {
+     "no": "03",
+     "label": "统一登录",
+     "pageType": "门户端",
+     "image": "assets/works/wendao-03.webp",
+     "w": 1600,
+     "h": 900
+    },
+    {
+     "no": "04",
+     "label": "教师工作台",
+     "pageType": "教师端",
+     "image": "assets/works/wendao-04.webp",
+     "w": 1600,
+     "h": 900
+    },
+    {
+     "no": "05",
+     "label": "AI 智能评阅",
+     "pageType": "教师端",
+     "image": "assets/works/wendao-05.webp",
+     "w": 1600,
+     "h": 900
+    },
+    {
+     "no": "06",
+     "label": "AI 学情进度",
+     "pageType": "教师端",
+     "image": "assets/works/wendao-06.webp",
+     "w": 1600,
+     "h": 900
+    },
+    {
+     "no": "07",
+     "label": "学生首页",
+     "pageType": "学生端",
+     "image": "assets/works/wendao-07.webp",
+     "w": 1600,
+     "h": 900
+    },
+    {
+     "no": "08",
+     "label": "实训工作台 · AI 助手",
+     "pageType": "学生端",
+     "image": "assets/works/wendao-08.webp",
+     "w": 1600,
+     "h": 900
+    },
+    {
+     "no": "09",
+     "label": "课程学习详情",
+     "pageType": "学生端",
+     "image": "assets/works/wendao-09.webp",
+     "w": 1600,
+     "h": 900
+    },
+    {
+     "no": "10",
+     "label": "用户与权限管理",
+     "pageType": "管理端",
+     "image": "assets/works/wendao-10.webp",
+     "w": 1600,
+     "h": 900
+    }
+   ],
+   "cover": null,
+   "coverLabel": "闻道之萌 AI 新能源实训平台（四端 0-1）"
+  },
+  {
+   "id": "wastewater",
+   "title": "AI 废水处理全流程仿真（PC + VR）",
+   "subtitle": "PC 端 DCS / 建模 / 监测 / 报告 · VR 沉浸实验",
+   "category": "B",
+   "group": "AI 废水处理全流程仿真（PC + VR）",
+   "subgroups": [
+    "PC 端",
+    "VR 端"
+   ],
+   "status": "已上线",
+   "role": "UI / 交互设计 · 引擎适配",
+   "timeline": "高校虚拟仿真教学项目",
+   "summary": "面向高校环境工程实验教学的「AI + 废水处理全流程设计与仿真实验」与「基于 VR 眼镜的 A/O 污水处理工艺仿真教学系统」：PC 端覆盖工艺建模、DCS 中控、运行监测与实验报告，VR 端覆盖专项实训、沉浸式设备运行与考核成绩。",
+   "highlights": [
+    "深色 HUD 科技风：Stage #081C22 + Brand #0EA8B8，一屏最多一个 Primary",
+    "工艺建模 / DCS 中控 / 监测曲线 / 报告的分层面板体系",
+    "PC 与 VR 共用一套 Token，VR 端放大触控与阅读尺寸"
+   ],
+   "tags": [
+    "虚拟仿真",
+    "PC + VR",
+    "DCS",
+    "环保水处理"
+   ],
+   "colors": [
+    "#0EA8B8",
+    "#1CC9D6",
+    "#5CE4F0",
+    "#0B242C",
+    "#12C48A",
+    "#E24B4B"
+   ],
+   "source": "Figma",
+   "curation": "精选 10 张核心页（PC 6 + VR 4）",
+   "screens": [
+    {
+     "no": "01",
+     "label": "PC 启动页",
+     "pageType": "PC 端",
+     "image": "assets/works/wastewater-01.webp",
+     "w": 1600,
+     "h": 900
+    },
+    {
+     "no": "02",
+     "label": "实验模式选择",
+     "pageType": "PC 端",
+     "image": "assets/works/wastewater-02.webp",
+     "w": 1600,
+     "h": 886
+    },
+    {
+     "no": "03",
+     "label": "工艺建模搭建",
+     "pageType": "PC 端",
+     "image": "assets/works/wastewater-03.webp",
+     "w": 1600,
+     "h": 1228
+    },
+    {
+     "no": "04",
+     "label": "DCS 中控画面",
+     "pageType": "PC 端",
+     "image": "assets/works/wastewater-04.webp",
+     "w": 1600,
+     "h": 900
+    },
+    {
+     "no": "05",
+     "label": "运行参数监测",
+     "pageType": "PC 端",
+     "image": "assets/works/wastewater-05.webp",
+     "w": 1600,
+     "h": 900
+    },
+    {
+     "no": "06",
+     "label": "实验报告",
+     "pageType": "PC 端",
+     "image": "assets/works/wastewater-06.webp",
+     "w": 1600,
+     "h": 900
+    },
+    {
+     "no": "07",
+     "label": "VR 启动页",
+     "pageType": "VR 端",
+     "image": "assets/works/wastewater-07.webp",
+     "w": 1600,
+     "h": 900
+    },
+    {
+     "no": "08",
+     "label": "专项实训",
+     "pageType": "VR 端",
+     "image": "assets/works/wastewater-08.webp",
+     "w": 1600,
+     "h": 900
+    },
+    {
+     "no": "09",
+     "label": "VR 沉浸设备运行",
+     "pageType": "VR 端",
+     "image": "assets/works/wastewater-09.webp",
+     "w": 1600,
+     "h": 900
+    },
+    {
+     "no": "10",
+     "label": "VR 考核成绩",
+     "pageType": "VR 端",
+     "image": "assets/works/wastewater-10.webp",
+     "w": 1600,
+     "h": 900
+    }
+   ],
+   "cover": null,
+   "coverLabel": "AI 废水处理全流程仿真（PC + VR）"
+  },
+  {
+   "id": "vsim",
+   "title": "高校虚拟仿真教学矩阵",
+   "subtitle": "炼钢连铸 / 冷库 / 集成电路 / 氢燃料电池无人机 / 矿物浮选 / 电路监测",
+   "category": "B",
+   "group": "高校虚拟仿真教学矩阵",
+   "subgroups": [
+    "炼钢连铸",
+    "冷库",
+    "集成电路",
+    "氢燃料电池无人机",
+    "矿物浮选",
+    "电路监测"
+   ],
+   "status": "已上线",
+   "role": "UI / 交互设计 · 引擎适配（非 3D 建模）",
+   "timeline": "多所高校虚拟仿真课程",
+   "summary": "为多所高校的工科虚拟仿真实验课程设计启动页、模块菜单、操作实训、数据曲线与实验报告界面，在不同行业题材间保持统一的信息层级与操作逻辑。",
+   "highlights": [
+    "6 个工科题材共用「启动页 → 模块选择 → 实训操作 → 报告」骨架",
+    "3D 场景之上的半透明信息面板，保证可读性又不遮挡设备",
+    "报告页统一得分环 + 分项指标的结构"
+   ],
+   "tags": [
+    "虚拟仿真",
+    "工业",
+    "教学实训",
+    "PC"
+   ],
+   "colors": [
+    "#1CC9D6",
+    "#2B6FE8",
+    "#0B242C",
+    "#D8890B"
+   ],
+   "source": "Figma",
+   "curation": "精选 10 张核心页（6 个仿真课题）",
+   "screens": [
+    {
+     "no": "01",
+     "label": "炼钢连铸 · 启动页",
+     "pageType": "炼钢连铸",
+     "image": "assets/works/vsim-01.webp",
+     "w": 1600,
+     "h": 900
+    },
+    {
+     "no": "02",
+     "label": "炼钢连铸 · 操作实训",
+     "pageType": "炼钢连铸",
+     "image": "assets/works/vsim-02.webp",
+     "w": 1600,
+     "h": 900
+    },
+    {
+     "no": "03",
+     "label": "大型冷库 · 首页",
+     "pageType": "冷库",
+     "image": "assets/works/vsim-03.webp",
+     "w": 1600,
+     "h": 900
+    },
+    {
+     "no": "04",
+     "label": "大型冷库 · 曲线分析",
+     "pageType": "冷库",
+     "image": "assets/works/vsim-04.webp",
+     "w": 1600,
+     "h": 900
+    },
+    {
+     "no": "05",
+     "label": "集成电路封装 · 模块选择",
+     "pageType": "集成电路",
+     "image": "assets/works/vsim-05.webp",
+     "w": 1600,
+     "h": 903
+    },
+    {
+     "no": "06",
+     "label": "集成电路封装 · 产线实训",
+     "pageType": "集成电路",
+     "image": "assets/works/vsim-06.webp",
+     "w": 1600,
+     "h": 903
+    },
+    {
+     "no": "07",
+     "label": "氢燃料电池无人机 · 功能菜单",
+     "pageType": "氢燃料电池无人机",
+     "image": "assets/works/vsim-07.webp",
+     "w": 1600,
+     "h": 900
+    },
+    {
+     "no": "08",
+     "label": "氢燃料电池无人机 · 实验报告",
+     "pageType": "氢燃料电池无人机",
+     "image": "assets/works/vsim-08.webp",
+     "w": 1600,
+     "h": 900
+    },
+    {
+     "no": "09",
+     "label": "矿物浮选 · 工艺流程",
+     "pageType": "矿物浮选",
+     "image": "assets/works/vsim-09.webp",
+     "w": 1600,
+     "h": 900
+    },
+    {
+     "no": "10",
+     "label": "电路监测 · 数据看板",
+     "pageType": "电路监测",
+     "image": "assets/works/vsim-10.webp",
+     "w": 1600,
+     "h": 900
+    }
+   ],
+   "cover": null,
+   "coverLabel": "高校虚拟仿真教学矩阵"
+  },
+  {
+   "id": "meikejian",
+   "title": "每刻检多端检测系统（江苏美克）",
+   "subtitle": "受检端 + 扫描端 + 大屏端",
+   "category": "B",
+   "group": "每刻检多端检测系统",
+   "subgroups": [
+    "受检端",
+    "扫描端",
+    "大屏端"
+   ],
+   "status": "已上线",
+   "role": "UI 设计",
+   "timeline": "江苏美克 · 3 端汇总（2022.08）",
+   "company": "江苏美克",
+   "summary": "抗原检测结果快速筛查平台的多端设计：受检端小程序完成扫码登记与结果查询，扫描端负责检测卡与卡条识别，大屏端为管理方提供数据概览与阳性人员统计。",
+   "highlights": [
+    "受检 / 扫描 / 大屏三端角色分离，流程以扫码为主线",
+    "扫描端大字号 + 强反馈，适配现场快速作业",
+    "大屏端深色数据看板：地图、趋势、占比与明细表格"
+   ],
+   "tags": [
+    "B 端",
+    "多端",
+    "医疗检测",
+    "数据大屏"
+   ],
+   "colors": [],
+   "source": "蓝湖",
+   "curation": "精选 8 · 3 端汇总",
+   "screens": [
+    {
+     "no": "01",
+     "label": "受检端 · 首页",
+     "pageType": "受检端",
+     "image": "assets/works/meikejian-01.webp",
+     "w": 750,
+     "h": 1624
+    },
+    {
+     "no": "02",
+     "label": "受检端 · 扫描检测卡",
+     "pageType": "受检端",
+     "image": "assets/works/meikejian-02.webp",
+     "w": 750,
+     "h": 1624
+    },
+    {
+     "no": "03",
+     "label": "受检端 · 检测结果",
+     "pageType": "受检端",
+     "image": "assets/works/meikejian-03.webp",
+     "w": 750,
+     "h": 1624
+    },
+    {
+     "no": "04",
+     "label": "受检端 · 受检码",
+     "pageType": "受检端",
+     "image": "assets/works/meikejian-04.webp",
+     "w": 750,
+     "h": 1624
+    },
+    {
+     "no": "05",
+     "label": "扫描端 · 扫描二维码",
+     "pageType": "扫描端",
+     "image": "assets/works/meikejian-05.webp",
+     "w": 750,
+     "h": 1624
+    },
+    {
+     "no": "06",
+     "label": "扫描端 · 卡条识别成功",
+     "pageType": "扫描端",
+     "image": "assets/works/meikejian-06.webp",
+     "w": 750,
+     "h": 1624
+    },
+    {
+     "no": "07",
+     "label": "大屏端 · 数据概览",
+     "pageType": "大屏端",
+     "image": "assets/works/meikejian-07.webp",
+     "w": 1600,
+     "h": 900
+    },
+    {
+     "no": "08",
+     "label": "大屏端 · 阳性人员统计",
+     "pageType": "大屏端",
+     "image": "assets/works/meikejian-08.webp",
+     "w": 1600,
+     "h": 900
+    }
+   ],
+   "cover": null,
+   "coverLabel": "每刻检多端检测系统（江苏美克）"
+  },
+  {
+   "id": "xiaobangshou",
+   "title": "小帮手 3.0 社区生活服务 App",
+   "subtitle": "首页 / 分类 / 店铺与服务详情 / 下单 / 订单 / 我的",
+   "category": "C",
+   "group": "小帮手 3.0",
+   "subgroups": [
+    "首页",
+    "分类",
+    "服务",
+    "下单",
+    "订单",
+    "我的"
+   ],
+   "status": "已上线",
+   "role": "UI 设计",
+   "timeline": "3.0 版本改版",
+   "summary": "面向社区家电维修、清洗与家政的到家服务 App 3.0 改版：重做首页金刚区与服务分类，缩短「找服务 → 下单」路径，梳理订单详情与个人中心。",
+   "highlights": [
+    "3.0 上线后留存 +12%、DAU +57%",
+    "找服务耗时 -14%：分类直达 + 店铺 / 服务详情信息重排",
+    "暖橙主色 #FE6345 统一 CTA 与价格强调"
+   ],
+   "metrics": [
+    [
+     "留存",
+     "+12%"
+    ],
+    [
+     "DAU",
+     "+57%"
+    ],
+    [
+     "找服务耗时",
+     "-14%"
+    ]
+   ],
+   "tags": [
+    "移动端",
+    "O2O 到家服务",
+    "改版"
+   ],
+   "colors": [
+    "#FE6345",
+    "#59A9FE",
+    "#333333",
+    "#666666",
+    "#F9F9F9"
+   ],
+   "source": "蓝湖",
+   "curation": "精选 8",
+   "screens": [
+    {
+     "no": "01",
+     "label": "首页 3.0",
+     "pageType": "首页",
+     "image": "assets/works/xiaobangshou-01.webp",
+     "w": 900,
+     "h": 2707
+    },
+    {
+     "no": "02",
+     "label": "服务分类",
+     "pageType": "分类",
+     "image": "assets/works/xiaobangshou-02.webp",
+     "w": 900,
+     "h": 1909
+    },
+    {
+     "no": "03",
+     "label": "店铺详情",
+     "pageType": "服务",
+     "image": "assets/works/xiaobangshou-03.webp",
+     "w": 900,
+     "h": 2438
+    },
+    {
+     "no": "04",
+     "label": "服务详情",
+     "pageType": "服务",
+     "image": "assets/works/xiaobangshou-04.webp",
+     "w": 900,
+     "h": 1711
+    },
+    {
+     "no": "05",
+     "label": "创建订单",
+     "pageType": "下单",
+     "image": "assets/works/xiaobangshou-05.webp",
+     "w": 900,
+     "h": 2032
+    },
+    {
+     "no": "06",
+     "label": "确认订单",
+     "pageType": "下单",
+     "image": "assets/works/xiaobangshou-06.webp",
+     "w": 900,
+     "h": 1602
+    },
+    {
+     "no": "07",
+     "label": "订单详情",
+     "pageType": "订单",
+     "image": "assets/works/xiaobangshou-07.webp",
+     "w": 900,
+     "h": 2291
+    },
+    {
+     "no": "08",
+     "label": "个人中心 3.0",
+     "pageType": "我的",
+     "image": "assets/works/xiaobangshou-08.webp",
+     "w": 900,
+     "h": 2072
+    }
+   ],
+   "cover": null,
+   "coverLabel": "小帮手 3.0 社区生活服务 App"
+  },
+  {
+   "id": "shike",
+   "title": "石刻攀岩微信小程序（售卡-约课-核销 MVP）",
+   "subtitle": "首页 / 售卡 / 卡详情 / 约课 / 课程详情 + 信息架构、流程与规范",
+   "category": "C",
+   "group": "石刻攀岩小程序",
+   "subgroups": [
+    "首页",
+    "售卡",
+    "约课",
+    "设计板"
+   ],
+   "status": "概念方案 · 未上线",
+   "role": "需求梳理 + 产品与 UI 设计（独立接单）",
+   "timeline": "副业项目 · 概念方案",
+   "summary": "为本地攀岩馆梳理「售卡 - 约课 - 核销」最小可用闭环：会员卡售卖、课程预约与到店核销，输出信息架构、关键用户流程、规范组件与核心页面。",
+   "highlights": [
+    "以售卡 / 约课 / 核销三条主流程定义 MVP 边界",
+    "紫色品牌 #765BCE + 黄色强调 #FFDC52，运动感又不刺眼",
+    "IA、流程、规范组件三张设计板支撑开发交接"
+   ],
+   "tags": [
+    "小程序",
+    "0-1",
+    "MVP",
+    "运动"
+   ],
+   "colors": [
+    "#765BCE",
+    "#4A2C96",
+    "#1E1733",
+    "#FFDC52",
+    "#1FB37A",
+    "#F6F4FB"
+   ],
+   "source": "Figma",
+   "curation": "精选 8（5 页面 + 3 设计板）",
+   "screens": [
+    {
+     "no": "01",
+     "label": "小程序首页",
+     "pageType": "首页",
+     "image": "assets/works/shike-01.webp",
+     "w": 375,
+     "h": 1856
+    },
+    {
+     "no": "02",
+     "label": "售卡 · 会员卡列表",
+     "pageType": "售卡",
+     "image": "assets/works/shike-02.webp",
+     "w": 375,
+     "h": 1271
+    },
+    {
+     "no": "03",
+     "label": "卡详情 · 购买",
+     "pageType": "售卡",
+     "image": "assets/works/shike-03.webp",
+     "w": 375,
+     "h": 869
+    },
+    {
+     "no": "04",
+     "label": "约课 · 课表",
+     "pageType": "约课",
+     "image": "assets/works/shike-04.webp",
+     "w": 375,
+     "h": 1039
+    },
+    {
+     "no": "05",
+     "label": "课程详情 · 预约",
+     "pageType": "约课",
+     "image": "assets/works/shike-05.webp",
+     "w": 375,
+     "h": 1185
+    },
+    {
+     "no": "06",
+     "label": "信息架构",
+     "pageType": "设计板",
+     "image": "assets/works/shike-06.webp",
+     "w": 1600,
+     "h": 960
+    },
+    {
+     "no": "07",
+     "label": "关键用户流程",
+     "pageType": "设计板",
+     "image": "assets/works/shike-07.webp",
+     "w": 1600,
+     "h": 1121
+    },
+    {
+     "no": "08",
+     "label": "规范与组件",
+     "pageType": "设计板",
+     "image": "assets/works/shike-08.webp",
+     "w": 1600,
+     "h": 1136
+    }
+   ],
+   "cover": null,
+   "coverLabel": "石刻攀岩微信小程序（售卡-约课-核销 MVP）"
+  },
+  {
+   "id": "posters",
+   "title": "节日海报与品牌 IP",
+   "subtitle": "五一 / 端午 ×2 / 国庆 / 元旦 ×2 / IP 形象",
+   "category": "P",
+   "group": "节日海报 · IP",
+   "subgroups": [
+    "节日海报",
+    "IP 设计"
+   ],
+   "status": "全部展示",
+   "role": "平面设计",
+   "timeline": "2026 – 2027",
+   "summary": "为公司新媒体输出的节日主题海报与品牌 IP 形象，统一品牌页眉与版式网格，在不同节日题材中保持一致的品牌识别。",
+   "highlights": [
+    "全部 7 张完整展示",
+    "统一页眉品牌区 + 大标题 + 主视觉的版式骨架"
+   ],
+   "tags": [
+    "平面",
+    "海报",
+    "IP"
+   ],
+   "colors": [],
+   "source": "Figma · 平面设计",
+   "curation": "全部 7 张",
+   "screens": [
+    {
+     "no": "01",
+     "label": "2026 五一 · 耕耘岁月 礼赞劳动",
+     "pageType": "节日海报",
+     "image": "assets/works/posters-01.webp",
+     "w": 787,
+     "h": 1600
+    },
+    {
+     "no": "02",
+     "label": "2026 端午 · 主海报",
+     "pageType": "节日海报",
+     "image": "assets/works/posters-02.webp",
+     "w": 787,
+     "h": 1600
+    },
+    {
+     "no": "03",
+     "label": "2026 端午 · 延展海报",
+     "pageType": "节日海报",
+     "image": "assets/works/posters-03.webp",
+     "w": 787,
+     "h": 1600
+    },
+    {
+     "no": "04",
+     "label": "2026 国庆 · 月满山河 共贺华诞",
+     "pageType": "节日海报",
+     "image": "assets/works/posters-04.webp",
+     "w": 787,
+     "h": 1600
+    },
+    {
+     "no": "05",
+     "label": "2027 元旦 · 主海报",
+     "pageType": "节日海报",
+     "image": "assets/works/posters-05.webp",
+     "w": 787,
+     "h": 1600
+    },
+    {
+     "no": "06",
+     "label": "2027 元旦 · 延展海报",
+     "pageType": "节日海报",
+     "image": "assets/works/posters-06.webp",
+     "w": 787,
+     "h": 1600
+    },
+    {
+     "no": "07",
+     "label": "品牌 IP 形象",
+     "pageType": "IP 设计",
+     "image": "assets/works/posters-07.webp",
+     "w": 1280,
+     "h": 1600
+    }
+   ],
+   "cover": null,
+   "coverLabel": "节日海报与品牌 IP"
+  },
+  {
+   "id": "brochure",
+   "title": "闻道之萌品牌画册",
+   "subtitle": "封面封底 + P1–34 · 共 18 个跨页",
+   "category": "P",
+   "group": "品牌画册",
+   "subgroups": [
+    "品牌画册"
+   ],
+   "status": "全部展示",
+   "role": "画册版式与视觉设计",
+   "timeline": "2026",
+   "summary": "公司品牌画册全册：关于我们、核心产品、产品体系、案例与资质等章节，深蓝科技感章节页与浅色内容页交替，统一图文网格。",
+   "highlights": [
+    "全部 18 个跨页完整展示",
+    "深色章节页 + 浅色内容页的节奏编排"
+   ],
+   "tags": [
+    "平面",
+    "画册",
+    "品牌"
+   ],
+   "colors": [],
+   "source": "Figma · 画册",
+   "curation": "全部 18 跨页",
+   "screens": [
+    {
+     "no": "01",
+     "label": "封面 / 封底",
+     "pageType": "品牌画册",
+     "image": "assets/works/brochure-01.webp",
+     "w": 1600,
+     "h": 1139
+    },
+    {
+     "no": "02",
+     "label": "P1–2",
+     "pageType": "品牌画册",
+     "image": "assets/works/brochure-02.webp",
+     "w": 1600,
+     "h": 1139
+    },
+    {
+     "no": "03",
+     "label": "P3–4",
+     "pageType": "品牌画册",
+     "image": "assets/works/brochure-03.webp",
+     "w": 1600,
+     "h": 1139
+    },
+    {
+     "no": "04",
+     "label": "P5–6",
+     "pageType": "品牌画册",
+     "image": "assets/works/brochure-04.webp",
+     "w": 1600,
+     "h": 1139
+    },
+    {
+     "no": "05",
+     "label": "P7–8",
+     "pageType": "品牌画册",
+     "image": "assets/works/brochure-05.webp",
+     "w": 1600,
+     "h": 1139
+    },
+    {
+     "no": "06",
+     "label": "P9–10",
+     "pageType": "品牌画册",
+     "image": "assets/works/brochure-06.webp",
+     "w": 1600,
+     "h": 1139
+    },
+    {
+     "no": "07",
+     "label": "P11–12",
+     "pageType": "品牌画册",
+     "image": "assets/works/brochure-07.webp",
+     "w": 1600,
+     "h": 1139
+    },
+    {
+     "no": "08",
+     "label": "P13–14",
+     "pageType": "品牌画册",
+     "image": "assets/works/brochure-08.webp",
+     "w": 1600,
+     "h": 1139
+    },
+    {
+     "no": "09",
+     "label": "P15–16",
+     "pageType": "品牌画册",
+     "image": "assets/works/brochure-09.webp",
+     "w": 1600,
+     "h": 1139
+    },
+    {
+     "no": "10",
+     "label": "P17–18",
+     "pageType": "品牌画册",
+     "image": "assets/works/brochure-10.webp",
+     "w": 1600,
+     "h": 1139
+    },
+    {
+     "no": "11",
+     "label": "P19–20",
+     "pageType": "品牌画册",
+     "image": "assets/works/brochure-11.webp",
+     "w": 1600,
+     "h": 1139
+    },
+    {
+     "no": "12",
+     "label": "P21–22",
+     "pageType": "品牌画册",
+     "image": "assets/works/brochure-12.webp",
+     "w": 1600,
+     "h": 1139
+    },
+    {
+     "no": "13",
+     "label": "P23–24",
+     "pageType": "品牌画册",
+     "image": "assets/works/brochure-13.webp",
+     "w": 1600,
+     "h": 1139
+    },
+    {
+     "no": "14",
+     "label": "P25–26",
+     "pageType": "品牌画册",
+     "image": "assets/works/brochure-14.webp",
+     "w": 1600,
+     "h": 1139
+    },
+    {
+     "no": "15",
+     "label": "P27–28",
+     "pageType": "品牌画册",
+     "image": "assets/works/brochure-15.webp",
+     "w": 1600,
+     "h": 1139
+    },
+    {
+     "no": "16",
+     "label": "P29–30",
+     "pageType": "品牌画册",
+     "image": "assets/works/brochure-16.webp",
+     "w": 1600,
+     "h": 1139
+    },
+    {
+     "no": "17",
+     "label": "P31–32",
+     "pageType": "品牌画册",
+     "image": "assets/works/brochure-17.webp",
+     "w": 1600,
+     "h": 1139
+    },
+    {
+     "no": "18",
+     "label": "P33–34",
+     "pageType": "品牌画册",
+     "image": "assets/works/brochure-18.webp",
+     "w": 1600,
+     "h": 1139
+    }
+   ],
+   "cover": null,
+   "coverLabel": "闻道之萌品牌画册"
+  }
+ ],
+ "featured": {
+  "hero": {
+   "name": "杨丽（小羊）",
+   "title": "8 年 B/C 端高级 UI / AI 产品设计师",
+   "focus": "专注 B 端复杂业务系统、AI 赋能教学与工业虚拟仿真",
+   "intro": "2018 年起从事设计，做过 B 端四端平台的 0-1、多套高校虚拟仿真系统、医疗检测多端与到家服务 App。习惯先把角色、权限和流程想清楚，再落到高保真与可复用的设计系统。",
+   "facts": [
+    [
+     "8 年",
+     "设计经验 · 2018 至今"
+    ],
+    [
+     "四端 0-1",
+     "AI 教学实训平台"
+    ],
+    [
+     "5 套",
+     "高校虚拟仿真上线（1 VR + 4 PC）"
+    ],
+    [
+     "80%+",
+     "皮肤 AI 检测组件复用"
+    ]
+   ]
+  },
+  "cases": [
+   {
+    "no": "01",
+    "id": "case-wendao",
+    "title": "闻道之萌 AI 赋能教学实训平台",
+    "kicker": "B 端 · 0-1 · 四端",
+    "desc": "门户 / 教师 / 学生 / 管理四端从 0 到 1，RBAC 权限、AI 助手工作台、AI 评阅与学情进度，2026.12 上线。",
+    "facts": [
+     "四端 0-1",
+     "RBAC",
+     "AI 工作台",
+     "2026.12 上线"
+    ],
+    "works": [
+     "wendao"
+    ],
+    "cover": "assets/works/wendao-08.webp"
+   },
+   {
+    "no": "02",
+    "id": "case-vsim",
+    "title": "工业级虚拟仿真教学矩阵",
+    "kicker": "B 端 · PC + VR",
+    "desc": "高校虚拟仿真教学体系（1 VR + 4 PC 已上线）：废水处理全流程、炼钢连铸、冷库、集成电路、氢燃料电池无人机等课题的 UI 与交互。",
+    "facts": [
+     "1 VR + 4 PC 已上线",
+     "DCS / HUD",
+     "引擎适配"
+    ],
+    "works": [
+     "wastewater",
+     "vsim"
+    ],
+    "cover": "assets/works/wastewater-09.webp"
+   },
+   {
+    "no": "03",
+    "id": "case-xbs",
+    "title": "小帮手 3.0 社区生活服务 App",
+    "kicker": "移动端 · 改版",
+    "desc": "到家服务 App 3.0 改版：重做首页金刚区与服务分类，缩短找服务到下单的路径。",
+    "metrics": [
+     [
+      "留存",
+      "+12%"
+     ],
+     [
+      "DAU",
+      "+57%"
+     ],
+     [
+      "找服务耗时",
+      "-14%"
+     ]
+    ],
+    "works": [
+     "xiaobangshou"
+    ],
+    "cover": "assets/works/xiaobangshou-01.webp"
+   },
+   {
+    "no": "04",
+    "id": "case-meike",
+    "title": "江苏美克多端医疗检测体系",
+    "kicker": "B 端 + 移动端 · 2021.06–2025.04",
+    "desc": "每刻检受检端 / 扫描端 / 大屏端多端上线；同期主导皮肤 AI 检测 App 上线，组件复用率 80%+（该项目界面原稿暂缺，不在此展示）。",
+    "facts": [
+     "每刻检多端上线",
+     "组件复用 80%+"
+    ],
+    "works": [
+     "meikejian"
+    ],
+    "cover": "assets/works/meikejian-07.webp"
+   },
+   {
+    "no": "05",
+    "id": "case-shike",
+    "title": "石刻攀岩微信小程序",
+    "kicker": "小程序 · 概念方案 · 未上线",
+    "desc": "为本地攀岩馆梳理「售卡 - 约课 - 核销」MVP，从需求、信息架构、流程到规范组件与核心页面。",
+    "facts": [
+     "售卡-约课-核销",
+     "MVP",
+     "独立接单"
+    ],
+    "works": [
+     "shike"
+    ],
+    "cover": "assets/works/shike-06.webp"
+   }
+  ],
+  "side": {
+   "title": "脑雾灵感库",
+   "badge": "个人独立搭建 · 纯展示",
+   "url": "https://liliyang0801yy.github.io/brainfog-inspiration/",
+   "desc": "自己搭建并持续维护的设计灵感与组件规范档案：按 B 端 / 移动端 / 平面分类的灵感集、图标与组件库规范、产品经理与 AI 协作文档。站点为只读展示，访客仅可浏览。",
+   "tags": [
+    "灵感集",
+    "组件规范",
+    "产品文档",
+    "GitHub Pages"
+   ]
+  }
+ },
+ "resume": {
+  "name": "杨丽（小羊）",
+  "title": "高级 UI 设计师 / AI 产品设计师",
+  "meta": [
+   "8 年设计经验（2018 至今）",
+   "南京信息工程大学 · 本科",
+   "base 南京"
+  ],
+  "summary": "B/C 端 UI 设计 8 年，正向 AI 驱动的产品设计师 / B 端产品经理方向发展。擅长多端 B 端平台的信息架构与权限设计、设计系统搭建，以及 AI 能力在教学与业务场景中的界面落地。",
+  "jobs": [
+   {
+    "org": "闻道之萌",
+    "time": "2025.11 – 至今",
+    "role": "0-1 产品与 UI 设计",
+    "points": [
+     "AI 赋能教学实训平台门户 / 管理 / 教师 / 学生四端 0-1，梳理 RBAC 权限体系，2026.12 上线",
+     "输出决策日志与高保真交付规范，建立后台三端设计规范",
+     "负责公司品牌画册、节日海报与 IP 等平面物料"
+    ]
+   },
+   {
+    "org": "江苏美克",
+    "time": "2021.06 – 2025.04",
+    "role": "UI 设计",
+    "points": [
+     "每刻检多端（受检端 / 扫描端 / 大屏端）设计并上线",
+     "皮肤 AI 检测 App 设计并上线，移动端组件复用率 80%+"
+    ]
+   },
+   {
+    "org": "其他代表项目",
+    "time": "",
+    "role": "UI 设计",
+    "points": [
+     "小帮手 3.0：留存 +12%、DAU +57%、找服务耗时 -14%",
+     "信业能源：0-1 搭建设计系统",
+     "5 套高校虚拟仿真教学系统（1 VR + 4 PC）上线：UI / 交互与引擎适配"
+    ]
+   }
+  ],
+  "skills": [
+   "Figma · 组件 / 变量 / 自动布局",
+   "设计系统与 Design Token",
+   "AI 产品原型与 AI 协作工作流",
+   "B 端四端架构 · RBAC",
+   "虚拟仿真 HUD 界面 · 引擎适配",
+   "平面：海报 / 画册 / IP"
+  ],
+  "note": "简历 PDF 版待上传 · 联系请通过招聘平台"
+ }
 }

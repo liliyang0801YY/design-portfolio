@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  var state = { tab: "works", q: "", cat: "all", group: null, child: null, treeQ: "" };
+  var state = { tab: "featured", q: "", cat: "all", group: null, child: null, treeQ: "" };
   var collapsed = {};
   var gal = null;
   var DATA = { works: null, assets: null, docs: null };
@@ -19,7 +19,7 @@
     copy: '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
     doc: '<svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>'
   };
-  var PENDING = "界面图待从 Figma / 蓝湖同步";
+  var PENDING = "界面图整理中";
 
   function toast(msg) { var t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove("show"); }, 1600); }
   function copy(text, msg) {
@@ -31,16 +31,17 @@
 
   /* ---------- tabs ---------- */
   function setTab(tab) {
-    if (["works", "assets", "thinking"].indexOf(tab) < 0) tab = "works";
+    if (["featured", "works", "assets", "thinking"].indexOf(tab) < 0) tab = "featured";
     state.tab = tab;
     $$(".tab").forEach(function (b) { var on = b.dataset.tab === tab; b.classList.toggle("active", on); b.setAttribute("aria-selected", on); });
     $$(".view").forEach(function (v) { v.hidden = v.id !== "view-" + tab; });
-    $("#search").placeholder = { works: "搜索项目、分类、标签…", assets: "搜索组件库、图标套系…", thinking: "搜索文档：架构、规范、AI 工作流…" }[tab];
+    $("#search").placeholder = { featured: "搜索项目、分类、标签…", works: "搜索项目、分类、标签…", assets: "搜索组件库、图标套系…", thinking: "搜索文档：架构、规范、AI 工作流…" }[tab];
     window.scrollTo(0, 0);
     render();
   }
   function render() {
-    if (state.tab === "works") renderWorks();
+    if (state.tab === "featured") renderFeatured();
+    else if (state.tab === "works") renderWorks();
     else if (state.tab === "assets") renderAssets();
     else renderDocs();
   }
@@ -177,7 +178,7 @@
         (multi ? '<div class="gthumbs">' + thumbs + "</div>" : "");
     }
     var colors = it.colors || [];
-    var sw = colors.length ? '<div class="swatches">' + colors.map(function (c) { return '<button class="swatch" data-hex="' + esc(c) + '" title="点击复制 ' + esc(c) + '"><i style="background:' + esc(c) + '"></i><span>' + esc(c) + "</span></button>"; }).join("") + "</div>" : '<p class="gmuted">配色待界面同步后提取</p>';
+    var sw = colors.length ? '<div class="swatches">' + colors.map(function (c) { return '<button class="swatch" data-hex="' + esc(c) + '" title="点击复制 ' + esc(c) + '"><i style="background:' + esc(c) + '"></i><span>' + esc(c) + "</span></button>"; }).join("") + "</div>" : "";
     var screenList = ps.length > 1 ? '<div class="gscreens"><p class="block-title">本项目包含</p><ol>' + ps.map(function (s) { return "<li><b>" + esc(s.no) + "</b> " + esc(s.label) + " <span>" + esc(s.pageType || "") + "</span></li>"; }).join("") + "</ol></div>" : "";
     $("#modal-body").innerHTML = '<div class="gallery"><div class="gstage">' + stage + "</div>" +
       '<aside class="ginfo">' +
@@ -186,11 +187,11 @@
         '<dl class="gmeta"><dt>角色</dt><dd>' + esc(it.role || "—") + "</dd>" +
           (it.timeline ? "<dt>时间</dt><dd>" + esc(it.timeline) + "</dd>" : "") +
           (it.status ? "<dt>状态</dt><dd>" + esc(it.status) + "</dd>" : "") +
-          (it.source ? "<dt>源文件</dt><dd>" + esc(it.source) + "</dd>" : "") + "</dl>" +
+          (it.source ? "<dt>源文件</dt><dd>" + esc(it.source) + "</dd>" : "") + (it.curation ? "<dt>展示</dt><dd>" + esc(it.curation) + "</dd>" : "") + "</dl>" +
         '<div class="gblock"><p class="block-title">项目概述</p><p class="gsummary">' + esc(it.summary || "") + "</p></div>" +
         ((it.highlights || []).length ? '<div class="gblock"><p class="block-title">设计亮点</p><ul class="notes">' + it.highlights.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul></div>" : "") +
         screenList +
-        '<div class="gblock"><p class="block-title">配色' + (colors.length ? " · 点击复制" : "") + "</p>" + sw + "</div>" +
+        (colors.length ? '<div class="gblock"><p class="block-title">配色 · 点击复制</p>' + sw + "</div>" : "") +
         ((it.tags || []).length ? '<div class="gblock"><p class="block-title">标签</p><div class="tags">' + it.tags.map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div></div>" : "") +
       "</aside></div>";
   }
@@ -303,8 +304,8 @@
     $("#cm-head").innerHTML = '<div class="cm-top"><div class="cm-titles"><div class="cm-title-row"><h2 id="cm-title">' + esc(x.name) + '</h2><span class="cdc-scene">' + esc(x.scene) + '</span><span class="draft-badge">' + esc(x.status) + "</span></div>" +
       '<p class="cm-summary">' + esc(x.summary) + "</p></div>" +
       '<div class="cm-links"><button class="cm-close" data-cm-close aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>' +
-      '<div class="cm-tokens"><span class="cm-tok-label">初始草稿 Token · 点击复制</span>' + cgTokensFor(x) + "</div>";
-    $("#cm-body").innerHTML = '<p class="cg-note draft-note">以下组件按这套初稿的主色、圆角、边框与控件尺寸渲染，可直接点按交互，点「查看规范」可看尺寸说明。<strong>Token 为初始草稿，待 Figma / 蓝湖文件同步后按真实界面校准精修。</strong></p>' +
+      '<div class="cm-tokens"><span class="cm-tok-label">Design Token · 点击复制</span>' + cgTokensFor(x) + "</div>";
+    $("#comp-modal").classList.toggle("dark-lib", !!x.dark); $("#cm-body").innerHTML = '<p class="cg-note draft-note">以下组件按这套规范的主色、圆角、边框与控件尺寸渲染，可直接点按交互，点「查看规范」可看尺寸说明。<strong>Token 已按真实设计文件校准。</strong></p>' +
       '<div class="cg-stage" id="cg-stage" style="' + cgVars(x) + '">' + cgGallery() + "</div>" +
       '<div class="cg-modal" id="cg-modal" hidden style="' + cgVars(x) + '"><div class="cg-modal-mask" data-cg-close></div><div class="cg-dialog" role="dialog"><h4>确认删除这条记录？</h4><p>删除后将无法恢复，请确认操作。</p><div class="cg-dialog-act"><button class="ui-btn secondary" data-cg-close>取消</button><button class="ui-btn danger solid" data-cg-confirm>确认删除</button></div></div></div>';
     cmLastFocus = document.activeElement;
@@ -316,10 +317,10 @@
   function sets() { return (DATA.assets.icons && DATA.assets.icons.sets) || []; }
   function sampleBtn(s, i, sm) { return '<button class="sample icon-sample" data-svg="' + esc(s.id) + ":" + i + '" title="点击复制「' + esc(sm.name) + '」SVG"><span class="ic">' + sm.svg + '</span><em>' + esc(sm.name) + "</em></button>"; }
   function iconCard(s) {
-    return '<article class="comp-dir-card icon-dir-card" tabindex="0" role="button" data-icon-open="' + esc(s.id) + '" aria-label="查看 ' + esc(s.name) + '">' +
+    return '<article class="comp-dir-card icon-dir-card" tabindex="0" role="button" data-icon-open="' + esc(s.id) + '" style="--ic:' + esc(s.accent || "#15997F") + '" aria-label="查看 ' + esc(s.name) + '">' +
       '<header class="cdc-head"><div class="cdc-title"><h3>' + esc(s.name) + '</h3><span class="draft-badge">' + esc(s.status) + '</span></div><span class="cdc-scene">' + esc(s.scene) + "</span></header>" +
       '<div class="samples icon-samples">' + s.samples.slice(0, 12).map(function (sm, i) { return sampleBtn(s, i, sm); }).join("") + "</div>" +
-      '<dl class="kv"><dt>风格</dt><dd>' + esc(s.style) + "</dd><dt>适用</dt><dd>" + esc(s.usage) + "</dd><dt>数量</dt><dd>" + s.samples.length + " 枚（初稿）</dd></dl>" +
+      '<dl class="kv"><dt>风格</dt><dd>' + esc(s.style) + "</dd><dt>适用</dt><dd>" + esc(s.usage) + "</dd><dt>数量</dt><dd>" + s.samples.length + " 枚 · 原创</dd></dl>" +
       '<footer class="cdc-actions"><button class="btn primary" data-icon-open="' + esc(s.id) + '">查看全部图标</button><button class="btn" data-copy-set="' + esc(s.id) + '">' + ICON.copy + "复制整套 SVG</button></footer></article>";
   }
   function renderIcons() {
@@ -344,14 +345,14 @@
     $("#cm-head").innerHTML = '<div class="cm-top"><div class="cm-titles"><div class="cm-title-row"><h2 id="cm-title">' + esc(s.name) + '</h2><span class="cdc-scene">' + esc(s.scene) + '</span><span class="draft-badge">' + esc(s.status) + "</span></div>" +
       '<p class="cm-summary">' + esc(s.style) + " · " + esc(s.usage) + "</p></div>" +
       '<div class="cm-links"><button class="btn" data-copy-set="' + esc(s.id) + '">' + ICON.copy + '复制整套 SVG</button><button class="cm-close" data-cm-close aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>';
-    $("#cm-body").innerHTML = '<p class="cg-note draft-note">点击任一图标复制它的 SVG 代码，可直接粘贴进 Figma。<strong>当前为初稿，待基于真实项目中的图标精修。</strong></p>' +
+    $("#cm-body").innerHTML = '<p class="cg-note draft-note">点击任一图标复制它的 SVG 代码，可直接粘贴进 Figma。<strong>4 套均为原创绘制，24×24 网格。</strong></p>' +
       '<div class="samples icon-samples big">' + s.samples.map(function (sm, i) { return sampleBtn(s, i, sm); }).join("") + "</div>";
     cmLastFocus = document.activeElement;
     $("#comp-modal").hidden = false; document.body.style.overflow = "hidden"; $("#cm-body").scrollTop = 0; $(".cm-close").focus();
   }
   function closeCompModal() {
     var m = $("#comp-modal"); if (!m || m.hidden) return;
-    m.hidden = true; cgLib = null; iconModalSet = null;
+    m.hidden = true; cgLib = null; iconModalSet = null; m.classList.remove("dark-lib");
     document.body.style.overflow = "";
     if (cmLastFocus && cmLastFocus.focus) cmLastFocus.focus();
   }
@@ -359,7 +360,8 @@
     $$("[data-res]").forEach(function (b) { b.classList.toggle("active", b.dataset.res === resTab); b.setAttribute("aria-selected", b.dataset.res === resTab); });
     $("#res-icons").hidden = resTab !== "icons";
     $("#res-components").hidden = resTab !== "components";
-    if (resTab === "icons") renderIcons(); else renderComponents();
+    $("#res-illus").hidden = resTab !== "illus";
+    if (resTab === "icons") renderIcons(); else if (resTab === "illus") renderIllus(); else renderComponents();
   }
 
   /* ---------- docs ---------- */
@@ -413,16 +415,81 @@
     openModal();
   }
 
+  /* ---------- featured ---------- */
+  function workById(id) { return items().filter(function (x) { return x.id === id; })[0]; }
+  function renderFeatured() {
+    var f = DATA.works.featured, h = f.hero, q = state.q;
+    var cases = f.cases.filter(function (c) { return matchQ([c.title, c.kicker, c.desc].concat(c.facts || []), q); });
+    var html = '<section class="hero"><div class="hero-text"><p class="hero-kicker">Portfolio · 2018 — 2026</p><h1>' + esc(h.name) + '<span>' + esc(h.title) + '</span></h1><p class="hero-focus">' + esc(h.focus) + '</p><p class="hero-intro">' + esc(h.intro) + '</p>' +
+      '<div class="hero-cta"><button class="btn primary" data-tab="works">浏览项目成品</button><button class="btn" data-resume>查看在线简历</button></div></div>' +
+      '<div class="hero-facts">' + h.facts.map(function (x) { return '<div class="hf"><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + "</span></div>"; }).join("") + "</div></section>";
+    html += '<div class="sec-head"><h2>核心案例精讲</h2><span>' + cases.length + ' 个案例 · 点击卡片查看精选界面</span></div><div class="case-grid">' + cases.map(function (c) {
+      var ws = c.works.map(workById).filter(Boolean);
+      var n = ws.reduce(function (a, w) { return a + (w.screens || []).length; }, 0);
+      var metrics = c.metrics ? '<div class="case-metrics">' + c.metrics.map(function (m) { return '<div><b>' + esc(m[1]) + '</b><span>' + esc(m[0]) + "</span></div>"; }).join("") + "</div>" : "";
+      var facts = (c.facts || []).length ? '<div class="tags">' + c.facts.map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div>" : "";
+      var links = '<div class="case-links">' + ws.map(function (w) { return '<button class="case-link" data-work="' + esc(w.id) + '">' + esc(w.title.replace(/（.*?）/g, "")) + " · " + (w.screens || []).length + ' 屏<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>'; }).join("") + "</div>";
+      return '<article class="card case-card" tabindex="0" role="button" data-work="' + esc(c.works[0]) + '" aria-label="查看 ' + esc(c.title) + '">' +
+        '<div class="case-cover"><img src="' + esc(c.cover) + '" alt="' + esc(c.title) + '" loading="lazy"><span class="case-no">' + esc(c.no) + '</span><span class="badge dark screen-n">' + n + ' 屏</span></div>' +
+        '<div class="case-body"><p class="case-kicker">' + esc(c.kicker) + '</p><h3>' + esc(c.title) + '</h3><p class="case-desc">' + esc(c.desc) + "</p>" + metrics + facts + links + "</div></article>";
+    }).join("") + "</div>";
+    var sd = f.side;
+    html += '<div class="sec-head"><h2>个人自建副项目</h2><span>业余时间独立搭建并维护</span></div>' +
+      '<a class="card side-card" href="' + esc(sd.url) + '" target="_blank" rel="noopener"><div class="side-mark"><svg viewBox="0 0 24 24"><path d="M12 3.5c-3.6 0-6.5 2.6-6.5 6 0 2 1 3.6 2.5 4.7V17h8v-2.8c1.5-1.1 2.5-2.7 2.5-4.7 0-3.4-2.9-6-6.5-6z"/><path d="M9.5 20h5"/></svg></div>' +
+      '<div class="side-body"><div class="side-title"><h3>' + esc(sd.title) + '</h3><span class="side-badge">' + esc(sd.badge) + '</span></div><p>' + esc(sd.desc) + '</p><div class="tags">' + sd.tags.map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + '</div></div><span class="side-go">访问站点<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></a>';
+    $("#featured").innerHTML = html;
+  }
+
+  /* ---------- resume ---------- */
+  function openResume() {
+    var r = DATA.works.resume;
+    $("#modal-body").innerHTML = '<div class="resume"><header class="rs-head"><div><h2 id="modal-title">' + esc(r.name) + '</h2><p class="rs-title">' + esc(r.title) + '</p><p class="rs-meta">' + r.meta.map(esc).join("<i>·</i>") + '</p></div><button class="btn" data-print>打印 / 存为 PDF</button></header>' +
+      '<section><h3>个人概述</h3><p>' + esc(r.summary) + "</p></section>" +
+      '<section><h3>经历与代表项目</h3>' + r.jobs.map(function (j) { return '<div class="rs-job"><div class="rs-job-h"><strong>' + esc(j.org) + '</strong><span>' + esc(j.role) + '</span><em>' + esc(j.time) + '</em></div><ul>' + j.points.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ul></div>"; }).join("") + "</section>" +
+      '<section><h3>技能栈</h3><div class="tags">' + r.skills.map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div></section>" +
+      '<p class="rs-note">' + esc(r.note) + "</p></div>";
+    $("#modal").classList.add("resume-mode");
+    openModal();
+  }
+
+  /* ---------- illustrations ---------- */
+  function illList() { var c = DATA.assets.illustrations; return c.items.filter(function (x) { return matchQ([x.title, x.scene, x.theme], state.q); }); }
+  function renderIllus() {
+    var c = DATA.assets.illustrations, list = illList();
+    $("#illus-tip").textContent = c.tip;
+    $("#illus-count").textContent = "共 " + list.length + " 张 · " + c.style + " · 点击放大";
+    $("#illus-grid").innerHTML = list.map(function (x, i) {
+      return '<figure class="card ill-card" tabindex="0" role="button" data-ill="' + esc(x.id) + '"><div class="ill-img"><img src="' + esc(x.image) + '" alt="' + esc(x.title) + '" loading="lazy"></div>' +
+        '<figcaption><h3>' + esc(x.title) + '</h3><p>' + esc(x.scene) + '</p><div class="ill-meta"><span class="dots">' + x.palette.map(function (p) { return '<i style="background:' + esc(p) + '"></i>'; }).join("") + '</span><span>' + esc(x.theme) + "</span></div></figcaption></figure>";
+    }).join("");
+  }
+  var lbIdx = 0;
+  function openLightbox(id) {
+    var list = illList(); lbIdx = Math.max(0, list.map(function (x) { return x.id; }).indexOf(id)); renderLightbox(); $("#lightbox").hidden = false; document.body.style.overflow = "hidden";
+  }
+  function renderLightbox() {
+    var list = illList(), x = list[lbIdx], c = DATA.assets.illustrations;
+    $("#lb-body").innerHTML = '<div class="lb-stage"><img src="' + esc(x.image) + '" alt="' + esc(x.title) + '"><button class="gnav prev" data-lb="-1" aria-label="上一张"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><button class="gnav next" data-lb="1" aria-label="下一张"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div>' +
+      '<aside class="lb-info"><p class="case-kicker">插画 ' + (lbIdx + 1) + " / " + list.length + '</p><h2>' + esc(x.title) + '</h2><dl class="gmeta"><dt>风格</dt><dd>' + esc(c.style) + '</dd><dt>场景</dt><dd>' + esc(x.scene) + '</dd><dt>对应</dt><dd>' + esc(x.theme) + '</dd><dt>配色</dt><dd><span class="lb-pal">' + x.palette.map(function (p) { return '<i style="background:' + esc(p) + '"></i>' + esc(p); }).join("") + "</span></dd></dl>" +
+      '<p class="gmuted">统一美术方向：清爽建筑几何、浅色摄影棚底、薄荷绿 / 天空蓝 / 珊瑚粉 / 淡紫，无文字与水印。</p></aside>';
+  }
+  function closeLightbox() { $("#lightbox").hidden = true; document.body.style.overflow = ""; }
+
   /* ---------- modal ---------- */
   var lastFocus = null;
   function openModal() { lastFocus = document.activeElement; $("#modal").hidden = false; document.body.style.overflow = "hidden"; $("#modal-body").scrollTop = 0; $(".modal-close").focus(); }
-  function closeModal() { $("#modal").hidden = true; $("#modal").classList.remove("gallery-mode"); gal = null; document.body.style.overflow = ""; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  function closeModal() { $("#modal").hidden = true; $("#modal").classList.remove("gallery-mode"); $("#modal").classList.remove("resume-mode"); gal = null; document.body.style.overflow = ""; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
 
   /* ---------- events ---------- */
   document.addEventListener("click", function (e) {
-    var t = e.target.closest("[data-cg-spec],[data-cg-page],[data-cg-seg],[data-cg-tab],[data-cg-chip],[data-cg-toast],[data-cg-modal],[data-cg-close],[data-cg-confirm],[data-cg-reset],[data-cg-copy],[data-cscene],[data-comp-open],[data-cm-close],[data-tab],[data-res],[data-svg],[data-cat],[data-fold],[data-node],[data-group],[data-child],[data-iscene],[data-work],[data-icon-open],[data-copy-set],[data-doc],[data-hex],[data-gidx],[data-gstep],[data-copy-md],[data-copy-code],[data-close],#gcanvas,#drawer-btn,#side-close,#side-backdrop,#works-reset");
+    var t = e.target.closest("[data-cg-spec],[data-cg-page],[data-cg-seg],[data-cg-tab],[data-cg-chip],[data-cg-toast],[data-cg-modal],[data-cg-close],[data-cg-confirm],[data-cg-reset],[data-cg-copy],[data-cscene],[data-comp-open],[data-cm-close],[data-tab],[data-res],[data-svg],[data-cat],[data-fold],[data-node],[data-group],[data-child],[data-iscene],[data-work],[data-icon-open],[data-copy-set],[data-doc],[data-hex],[data-gidx],[data-gstep],[data-copy-md],[data-copy-code],[data-close],#gcanvas,#drawer-btn,#side-close,#side-backdrop,#works-reset,[data-resume],[data-print],[data-ill],[data-lb],[data-lb-close]");
     if (!t) return;
     var ds = t.dataset;
+    if (t.hasAttribute("data-resume")) return openResume();
+    if (t.hasAttribute("data-print")) return window.print();
+    if (ds.ill) return openLightbox(ds.ill);
+    if (ds.lb) { var L = illList().length; lbIdx = (lbIdx + (+ds.lb) + L) % L; return renderLightbox(); }
+    if (t.hasAttribute("data-lb-close")) return closeLightbox();
     if (ds.svg) { e.stopPropagation(); var pr = ds.svg.split(":"); var st = sets().filter(function (x) { return x.id === pr[0]; })[0]; var sm = st.samples[+pr[1]]; return copy(sm.svg, "已复制「" + sm.name + "」的 SVG，可直接粘贴进 Figma"); }
     if (ds.copySet) { e.stopPropagation(); var s2 = sets().filter(function (x) { return x.id === ds.copySet; })[0]; return copy(s2.samples.map(function (m) { return "<!-- " + m.name + " -->\n" + m.svg; }).join("\n\n"), "已复制「" + s2.name + "」整套 SVG"); }
     if (ds.res) { resTab = ds.res; return renderAssets(); }
@@ -470,12 +537,13 @@
     if (e.target.id === "icon-q") { iconQ = e.target.value.trim(); renderIcons(); }
   });
   document.addEventListener("keydown", function (e) {
-    var c = e.target.closest && e.target.closest("[data-work],[data-comp-open],[data-icon-open],[data-doc]");
+    var c = e.target.closest && e.target.closest("[data-work],[data-comp-open],[data-icon-open],[data-doc],[data-ill]");
     if (c && e.target === c && (e.key === "Enter" || e.key === " ")) {
       e.preventDefault();
-      if (c.dataset.work) openWork(c.dataset.work); else if (c.dataset.compOpen) openCompModal(c.dataset.compOpen); else if (c.dataset.iconOpen) openIconModal(c.dataset.iconOpen); else if (c.dataset.doc) openDoc(c.dataset.doc);
+      if (c.dataset.work) openWork(c.dataset.work); else if (c.dataset.compOpen) openCompModal(c.dataset.compOpen); else if (c.dataset.iconOpen) openIconModal(c.dataset.iconOpen); else if (c.dataset.doc) openDoc(c.dataset.doc); else if (c.dataset.ill) openLightbox(c.dataset.ill);
       return;
     }
+    if (!$("#lightbox").hidden) { if (e.key === "Escape") return closeLightbox(); if (e.key === "ArrowLeft" || e.key === "ArrowRight") { var L = illList().length; lbIdx = (lbIdx + (e.key === "ArrowLeft" ? -1 : 1) + L) % L; return renderLightbox(); } }
     if (e.key === "Escape" && $("#cg-modal") && !$("#cg-modal").hidden) { $("#cg-modal").hidden = true; return; }
     if (e.key === "Escape" && !$("#comp-modal").hidden) { closeCompModal(); return; }
     if (e.key === "Escape" && !$("#modal").hidden) { closeModal(); return; }
@@ -489,7 +557,7 @@
     .then(function (r) {
       DATA.works = r[0]; DATA.assets = r[1]; DATA.docs = r[2];
       $("#updated").textContent = "最近更新：" + DATA.works.updatedAt;
-      setTab(location.hash.slice(1) || "works");
+      setTab(location.hash.slice(1) || "featured");
     })
     .catch(function () { document.querySelector("main").innerHTML = '<div class="empty">数据加载失败，请刷新重试。</div>'; });
 })();

@@ -4,19 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>小羊 · 设计档案 · Design Archive</title>
-<meta name="description" content="小羊 · 设计档案：B 端、移动端与平面设计作品，个人组件库与 Icon 设计资产，以及产品思维文档。">
+<meta name="description" content="小羊 · 设计档案：杨丽（小羊）· 8 年高级 UI / AI 产品设计师：精选案例、项目成品、设计资产与产品思维。">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="#works" aria-label="小羊 · 设计档案首页">
+    <a class="brand" href="#featured" aria-label="小羊 · 设计档案首页">
       <span class="brand-mark" aria-hidden="true"><img src="assets/logo.svg" alt="" width="42" height="42"></span>
       <span class="brand-text"><strong>小羊 · 设计档案</strong><small>Design Archive · UI &amp; AI Product Design</small></span>
     </a>
     <nav class="tabs" role="tablist" aria-label="主导航">
-      <button class="tab" role="tab" data-tab="works">项目作品</button>
+      <button class="tab" role="tab" data-tab="featured">精选作品集</button>
+      <button class="tab" role="tab" data-tab="works">项目成品</button>
       <button class="tab" role="tab" data-tab="assets">设计资产</button>
       <button class="tab" role="tab" data-tab="thinking">产品思维</button>
     </nav>
@@ -24,10 +25,13 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="search" type="search" placeholder="搜索项目、分类…" autocomplete="off">
     </label>
+    <button class="resume-btn" data-resume aria-label="查看在线简历"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>简历</button>
   </div>
 </header>
 
 <main class="wrap">
+  <section id="view-featured" class="view" hidden><div id="featured"></div></section>
+
   <section id="view-works" class="view" hidden>
     <div class="insp-layout">
       <aside class="side" id="side" aria-label="作品分类">
@@ -62,9 +66,9 @@
   <section id="view-assets" class="view" hidden>
     <div class="intro">
       <h1>设计资产</h1>
-      <p>从真实项目中提炼的个人组件库与 Icon 套系，当前为初稿，待 Figma / 蓝湖界面同步后精修。</p>
+      <p>从真实项目中提炼并按设计文件校准的组件库、4 套原创 Icon 图标与 6 张扁平 2.5D 插画。</p>
     </div>
-    <div class="res-tabs" id="res-tabs" role="tablist"><button role="tab" data-res="components">组件库汇集</button><button role="tab" data-res="icons">Icon 汇集</button></div>
+    <div class="res-tabs" id="res-tabs" role="tablist"><button role="tab" data-res="components">组件库</button><button role="tab" data-res="icons">Icon 图标</button><button role="tab" data-res="illus">插画作品</button></div>
     <div id="res-components">
       <div class="filters"><div class="filter-row"><span class="filter-label">场景</span><div class="chips" id="comp-scene-chips"></div></div></div>
       <p class="res-tip" id="comp-tip"></p>
@@ -79,6 +83,11 @@
       <div class="comp-dir-grid icon-dir-grid" id="icon-dir-grid"></div>
       <div class="empty" id="icon-empty" hidden>没有符合条件的图标套系，换个场景或关键词试试。</div>
     </div>
+    <div id="res-illus" hidden>
+      <p class="res-tip" id="illus-tip"></p>
+      <div class="result-bar comp-result-bar"><span id="illus-count"></span></div>
+      <div class="ill-grid" id="illus-grid"></div>
+    </div>
   </section>
 
   <section id="view-thinking" class="view" hidden>
@@ -92,7 +101,7 @@
 </main>
 
 <footer class="site-footer wrap">
-  <span>小羊 · 设计档案 · 8 年 B/C 端 UI 设计经验，专注 B 端系统、移动端 App 与 AI 产品体验设计</span>
+  <span>小羊 · 设计档案 · 8 年 B/C 端高级 UI / AI 产品设计 · 作品仅供浏览</span>
   <span id="updated"></span>
 </footer>
 
@@ -109,6 +118,10 @@
     <div class="cmodal-head" id="cm-head"></div>
     <div class="cmodal-body" id="cm-body"></div>
   </div>
+</div>
+<div class="lightbox" id="lightbox" hidden>
+  <div class="lb-backdrop" data-lb-close></div>
+  <div class="lb-panel" role="dialog" aria-modal="true"><button class="modal-close" data-lb-close aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="lb-body"></div></div>
 </div>
 <div class="toast" id="toast" role="status"></div>
 <script src="app.js"></script>

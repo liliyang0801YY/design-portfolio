@@ -1,249 +1,454 @@
 {
-  "version": 1,
-  "updatedAt": "2026-12-17",
-  "components": {
-    "tip": "从真实项目方向提炼的 3 套专属设计系统初稿。当前 Token 为初始草稿，待 Figma / 蓝湖文件同步后按真实界面校准精修。",
-    "scenes": [
-      "全部",
-      "B 端教学与后台",
-      "C 端移动端",
-      "虚仿与科技感"
-    ],
-    "items": [
-      {
-        "id": "wendao-sys",
-        "name": "B 端教学与后台规范 · 闻道系",
-        "scene": "B 端教学与后台",
-        "status": "待基于真实项目精修",
-        "source": "闻道之萌 AI 教学平台（四端）· 每刻检多端系统",
-        "primary": "#2F6BFF",
-        "primarySoft": "#EAF0FF",
-        "radius": "6px",
-        "cardRadius": "10px",
-        "btnRadius": "6px",
-        "controlHeight": "32px",
-        "border": "#DCE3EE",
-        "fill": "#FFFFFF",
-        "text": "#1F2937",
-        "muted": "#8A94A6",
-        "secondaryBg": "#FFFFFF",
-        "shadow": "0 1px 2px rgba(31,41,55,.06)",
-        "radiusLabel": "6px（草稿）",
-        "shadowLabel": "轻投影（草稿）",
-        "font": "14px",
-        "summary": "面向门户 / 管理 / 教师 / 学生四端与后台工作流的规范初稿：清晰的层级、稳定的表格与表单密度、角色与状态标签。",
-        "tags": [
-          "四端后台",
-          "表格 / 表单",
-          "RBAC 状态"
-        ]
-      },
-      {
-        "id": "skin-sys",
-        "name": "C 端轻医疗移动端规范 · 皮肤 AI 系",
-        "scene": "C 端移动端",
-        "status": "待基于真实项目精修",
-        "source": "皮肤 AI 检测 App · 小帮手 3.0 · 石刻攀岩小程序",
-        "primary": "#14A38B",
-        "primarySoft": "#E4F6F1",
-        "radius": "12px",
-        "cardRadius": "16px",
-        "btnRadius": "22px",
-        "controlHeight": "44px",
-        "border": "#DDE8E4",
-        "fill": "#FFFFFF",
-        "text": "#1E2A27",
-        "muted": "#8B9C96",
-        "secondaryBg": "#F4FAF8",
-        "shadow": "0 4px 14px rgba(20,163,139,.10)",
-        "radiusLabel": "12px（草稿）",
-        "shadowLabel": "柔和投影（草稿）",
-        "font": "15px",
-        "summary": "面向检测流程、服务查找与预约类移动端的规范初稿：圆润控件、大触控区、轻盈卡片与清晰的流程反馈。",
-        "tags": [
-          "移动端",
-          "大圆角",
-          "流程引导"
-        ]
-      },
-      {
-        "id": "sim-sys",
-        "name": "虚仿与科技感界面规范 · 仿真系",
-        "scene": "虚仿与科技感",
-        "status": "待基于真实项目精修",
-        "source": "高校虚拟仿真教学系统（1 VR + 4 PC）",
-        "primary": "#3D7BD9",
-        "primarySoft": "#E8F0FC",
-        "radius": "4px",
-        "cardRadius": "8px",
-        "btnRadius": "4px",
-        "controlHeight": "34px",
-        "border": "#D5DFEE",
-        "fill": "#FFFFFF",
-        "text": "#17243A",
-        "muted": "#7C8AA3",
-        "secondaryBg": "#F5F8FD",
-        "shadow": "0 2px 8px rgba(23,36,58,.08)",
-        "radiusLabel": "4px（草稿）",
-        "shadowLabel": "层级投影（草稿）",
-        "font": "14px",
-        "summary": "面向 VR / PC 虚拟仿真教学的界面规范初稿：克制的科技蓝、小圆角、步骤与操作面板的清晰分层。",
-        "tags": [
-          "VR / PC",
-          "教学实训",
-          "步骤面板"
-        ]
-      }
+ "version": 2,
+ "updatedAt": "2026-12-17",
+ "components": {
+  "tip": "闻道系、仿真系按 Figma 设计系统页面真实 Token 校准；小帮手系、石刻系取色自真实界面与规范设计板。",
+  "scenes": [
+   "全部",
+   "B 端教学与后台",
+   "虚仿与科技感",
+   "C 端移动端"
+  ],
+  "items": [
+   {
+    "id": "wendao-sys",
+    "name": "后台三端设计规范 · 闻道系",
+    "scene": "B 端教学与后台",
+    "status": "已校准 · Figma DS",
+    "source": "Figma「DS · 组件」· 闻道之萌 AI 实训平台",
+    "primary": "#2C64E3",
+    "primarySoft": "#EBF2FC",
+    "radius": "4px",
+    "cardRadius": "8px",
+    "btnRadius": "4px",
+    "controlHeight": "32px",
+    "border": "#E2E8F0",
+    "fill": "#FFFFFF",
+    "text": "#1E293B",
+    "muted": "#64748B",
+    "secondaryBg": "#F8FAFC",
+    "shadow": "0 2px 8px rgba(44,100,227,.04)",
+    "radiusLabel": "4px",
+    "shadowLabel": "shadow.card rgba(44,100,227,.04)",
+    "font": "14px",
+    "summary": "统一应用壳与组件，三端不换主色：顶栏 64 / 侧栏 240 / 主区 pad 24 / 表行 48 / 控件 32，正文 14（#1E293B），辅助 13（#64748B）。Primary hover #1E4BB5 · active #153482 · disabled #C9DDF9，Danger #EF4444。",
+    "tags": [
+     "天青电蓝 #2C64E3",
+     "控件 32 · 圆角 4",
+     "表行 48"
     ]
-  },
-  "icons": {
-    "tip": "个人图标套系初稿，待基于真实项目中的图标精修。点任意图标可复制 SVG，直接粘贴进 Figma。",
-    "scenes": [
-      "全部",
-      "B 端后台",
-      "移动端"
-    ],
-    "sets": [
-      {
-        "id": "b-line-24",
-        "name": "B 端后台线性图标 · 24px",
-        "scene": "B 端后台",
-        "status": "待基于真实项目精修",
-        "style": "1.75px 线性描边，圆角端点，24px 网格",
-        "usage": "后台导航、表格操作、筛选与权限管理等场景",
-        "samples": [
-          {
-            "name": "仪表盘",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"3.5\" width=\"7\" height=\"7\" rx=\"1.8\"/><rect x=\"13.5\" y=\"3.5\" width=\"7\" height=\"7\" rx=\"1.8\"/><rect x=\"3.5\" y=\"13.5\" width=\"7\" height=\"7\" rx=\"1.8\"/><rect x=\"13.5\" y=\"13.5\" width=\"7\" height=\"7\" rx=\"1.8\"/></svg>"
-          },
-          {
-            "name": "用户",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"8\" r=\"3.5\"/><path d=\"M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5\"/></svg>"
-          },
-          {
-            "name": "课程",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z\"/><path d=\"M4 18h16\"/><path d=\"M8 7.5h8\"/></svg>"
-          },
-          {
-            "name": "表格",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"15\" rx=\"2\"/><path d=\"M3.5 9.5h17M9.5 9.5v10M3.5 14.5h17\"/></svg>"
-          },
-          {
-            "name": "权限",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3.5 19 6v5.5c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6z\"/><path d=\"m9 12 2 2 4-4\"/></svg>"
-          },
-          {
-            "name": "设置",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7\"/></svg>"
-          },
-          {
-            "name": "筛选",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16l-6.2 7.4V19l-3.6-1.8v-4.8z\"/></svg>"
-          },
-          {
-            "name": "搜索",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"m20 20-4.2-4.2\"/></svg>"
-          },
-          {
-            "name": "通知",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z\"/><path d=\"M10 20.5a2 2 0 0 0 4 0\"/></svg>"
-          },
-          {
-            "name": "数据",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 20h16\"/><path d=\"M7 16v-5M12 16V6M17 16v-8\"/></svg>"
-          },
-          {
-            "name": "文件夹",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3.5 7A2 2 0 0 1 5.5 5h4l2 2h7a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z\"/></svg>"
-          },
-          {
-            "name": "日历",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15.5\" rx=\"2\"/><path d=\"M3.5 10h17M8 3v4M16 3v4\"/></svg>"
-          },
-          {
-            "name": "上传",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 15.5V4.5M7.5 9 12 4.5 16.5 9\"/><path d=\"M4.5 15v3.5a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V15\"/></svg>"
-          },
-          {
-            "name": "下载",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 4.5v11M7.5 11l4.5 4.5 4.5-4.5\"/><path d=\"M4.5 15v3.5a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V15\"/></svg>"
-          },
-          {
-            "name": "编辑",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 20h4L19 9l-4-4L4 16z\"/><path d=\"m13.5 6.5 4 4\"/></svg>"
-          },
-          {
-            "name": "删除",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4.5 7h15M9.5 7V4.5h5V7\"/><path d=\"M6.5 7 7.5 20h9l1-13\"/><path d=\"M10.5 11v5.5M13.5 11v5.5\"/></svg>"
-          },
-          {
-            "name": "AI 助手",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3.5c.6 3.8 2.7 5.9 6.5 6.5-3.8.6-5.9 2.7-6.5 6.5-.6-3.8-2.7-5.9-6.5-6.5 3.8-.6 5.9-2.7 6.5-6.5z\"/><path d=\"M18.5 16.5c.2 1.3.9 2 2.2 2.2-1.3.2-2 .9-2.2 2.2-.2-1.3-.9-2-2.2-2.2 1.3-.2 2-.9 2.2-2.2z\"/></svg>"
-          },
-          {
-            "name": "退出",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 4.5H6A1.5 1.5 0 0 0 4.5 6v12A1.5 1.5 0 0 0 6 19.5h4\"/><path d=\"M15 8.5 18.5 12 15 15.5M18.5 12H9.5\"/></svg>"
-          }
-        ]
-      },
-      {
-        "id": "c-duo-24",
-        "name": "移动端双色圆润图标 · 24px",
-        "scene": "移动端",
-        "status": "待基于真实项目精修",
-        "style": "双色填充 + 圆润描边，24px 网格",
-        "usage": "App / 小程序底部导航、功能入口与流程引导",
-        "samples": [
-          {
-            "name": "首页",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z\" fill=\"#DCEFE8\"/><path d=\"M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z\" stroke=\"#1C9A80\" stroke-width=\"1.8\"/><path d=\"M9.5 20.5v-6h5v6\" stroke=\"#1C9A80\" stroke-width=\"1.8\"/></svg>"
-          },
-          {
-            "name": "检测",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"8.5\" fill=\"#DCEFE8\"/><circle cx=\"12\" cy=\"12\" r=\"8.5\" stroke=\"#1C9A80\" stroke-width=\"1.8\"/><circle cx=\"12\" cy=\"12\" r=\"4\" stroke=\"#1C9A80\" stroke-width=\"1.8\"/><path d=\"M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3\" stroke=\"#1C9A80\" stroke-width=\"1.8\"/></svg>"
-          },
-          {
-            "name": "报告",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"3.5\" width=\"14\" height=\"17\" rx=\"3\" fill=\"#DCEFE8\"/><rect x=\"5\" y=\"3.5\" width=\"14\" height=\"17\" rx=\"3\" stroke=\"#1C9A80\" stroke-width=\"1.8\"/><path d=\"M8.5 9h7M8.5 12.5h7M8.5 16h4\" stroke=\"#1C9A80\" stroke-width=\"1.8\"/></svg>"
-          },
-          {
-            "name": "相机",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 6.5 9.5 4h5L16 6.5h3A1.5 1.5 0 0 1 20.5 8v10A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18V8A1.5 1.5 0 0 1 5 6.5z\" fill=\"#DCEFE8\"/><path d=\"M8 6.5 9.5 4h5L16 6.5h3A1.5 1.5 0 0 1 20.5 8v10A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18V8A1.5 1.5 0 0 1 5 6.5z\" stroke=\"#1C9A80\" stroke-width=\"1.8\"/><circle cx=\"12\" cy=\"13\" r=\"3.2\" stroke=\"#1C9A80\" stroke-width=\"1.8\"/></svg>"
-          },
-          {
-            "name": "服务",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"3.5\" width=\"7.5\" height=\"7.5\" rx=\"2.4\" fill=\"#DCEFE8\"/><rect x=\"13\" y=\"13\" width=\"7.5\" height=\"7.5\" rx=\"2.4\" fill=\"#DCEFE8\"/><rect x=\"3.5\" y=\"3.5\" width=\"7.5\" height=\"7.5\" rx=\"2.4\" stroke=\"#1C9A80\" stroke-width=\"1.8\"/><rect x=\"13\" y=\"3.5\" width=\"7.5\" height=\"7.5\" rx=\"2.4\" stroke=\"#1C9A80\" stroke-width=\"1.8\"/><rect x=\"3.5\" y=\"13\" width=\"7.5\" height=\"7.5\" rx=\"2.4\" stroke=\"#1C9A80\" stroke-width=\"1.8\"/><rect x=\"13\" y=\"13\" width=\"7.5\" height=\"7.5\" rx=\"2.4\" stroke=\"#1C9A80\" stroke-width=\"1.8\"/></svg>"
-          },
-          {
-            "name": "我的",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"8.5\" fill=\"#DCEFE8\"/><circle cx=\"12\" cy=\"12\" r=\"8.5\" stroke=\"#1C9A80\" stroke-width=\"1.8\"/><circle cx=\"12\" cy=\"10\" r=\"2.8\" stroke=\"#1C9A80\" stroke-width=\"1.8\"/><path d=\"M6.8 18.2c1-2.4 2.9-3.6 5.2-3.6s4.2 1.2 5.2 3.6\" stroke=\"#1C9A80\" stroke-width=\"1.8\"/></svg>"
-          },
-          {
-            "name": "消息",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 13.5a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5v-7A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5z\" fill=\"#DCEFE8\" stroke=\"#1C9A80\" stroke-width=\"1.8\"/><path d=\"M8.5 10h7\" stroke=\"#1C9A80\" stroke-width=\"1.8\"/></svg>"
-          },
-          {
-            "name": "收藏",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m12 3.8 2.5 5.1 5.6.8-4 4 .9 5.6-5-2.7-5 2.7.9-5.6-4-4 5.6-.8z\" fill=\"#DCEFE8\" stroke=\"#1C9A80\" stroke-width=\"1.8\"/></svg>"
-          },
-          {
-            "name": "日历",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15.5\" rx=\"3\" fill=\"#DCEFE8\"/><rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15.5\" rx=\"3\" stroke=\"#1C9A80\" stroke-width=\"1.8\"/><path d=\"M3.5 10h17M8 3v4M16 3v4\" stroke=\"#1C9A80\" stroke-width=\"1.8\"/><circle cx=\"12\" cy=\"15\" r=\"1.6\" fill=\"#1C9A80\"/></svg>"
-          },
-          {
-            "name": "定位",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z\" fill=\"#DCEFE8\" stroke=\"#1C9A80\" stroke-width=\"1.8\"/><circle cx=\"12\" cy=\"10\" r=\"2.4\" stroke=\"#1C9A80\" stroke-width=\"1.8\"/></svg>"
-          },
-          {
-            "name": "卡券",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3.5 8A1.5 1.5 0 0 1 5 6.5h14A1.5 1.5 0 0 1 20.5 8v2a2 2 0 0 0 0 4v2a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 16v-2a2 2 0 0 0 0-4z\" fill=\"#DCEFE8\" stroke=\"#1C9A80\" stroke-width=\"1.8\"/><path d=\"M14.5 6.5v11\" stroke=\"#1C9A80\" stroke-width=\"1.8\" stroke-dasharray=\"1.5 2\"/></svg>"
-          },
-          {
-            "name": "设置",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"8.5\" fill=\"#DCEFE8\"/><circle cx=\"12\" cy=\"12\" r=\"3\" stroke=\"#1C9A80\" stroke-width=\"1.8\"/><path d=\"M12 3.5v2.5M12 18v2.5M3.5 12H6M18 12h2.5M6 6l1.8 1.8M16.2 16.2 18 18M6 18l1.8-1.8M16.2 7.8 18 6\" stroke=\"#1C9A80\" stroke-width=\"1.8\"/></svg>"
-          }
-        ]
-      }
+   },
+   {
+    "id": "sim-sys",
+    "name": "虚仿 HUD 设计系统 · 仿真系",
+    "scene": "虚仿与科技感",
+    "status": "已校准 · Figma DS",
+    "source": "Figma「设计系统 · 组件库」· AI + 废水处理全流程仿真",
+    "primary": "#0EA8B8",
+    "primarySoft": "#D7F4F7",
+    "radius": "2px",
+    "cardRadius": "4px",
+    "btnRadius": "2px",
+    "controlHeight": "32px",
+    "border": "#0D5964",
+    "fill": "#0B242C",
+    "text": "#ECF8FA",
+    "muted": "#7FA5AC",
+    "secondaryBg": "#0D3540",
+    "shadow": "0 0 0 1px rgba(92,228,240,.18)",
+    "radiusLabel": "2px（直角 HUD）",
+    "shadowLabel": "HUD 描边 #5CE4F0",
+    "font": "14px",
+    "dark": true,
+    "summary": "1920×1080 · 深色舞台 + 青色 HUD：Brand #0EA8B8 / Bright #1CC9D6 / HUD Line #5CE4F0 / Glow #7AF0FA，语义色 Success #12C48A · Warning #D8890B · Danger #E24B4B · Info #2B6FE8；标题 Noto Sans SC 700，数字 Rajdhani，代码 IBM Plex Mono。",
+    "tags": [
+     "Stage #081C22",
+     "Rajdhani 数字",
+     "一屏一个 Primary"
     ]
-  }
+   },
+   {
+    "id": "xbs-sys",
+    "name": "到家服务移动端规范 · 小帮手系",
+    "scene": "C 端移动端",
+    "status": "取自蓝湖真实界面",
+    "source": "蓝湖「小帮手 3.0」8 张上线界面",
+    "primary": "#FE6345",
+    "primarySoft": "#FFF0EC",
+    "radius": "8px",
+    "cardRadius": "8px",
+    "btnRadius": "22px",
+    "controlHeight": "44px",
+    "border": "#F1F1F1",
+    "fill": "#FFFFFF",
+    "text": "#333333",
+    "muted": "#999999",
+    "secondaryBg": "#F9F9F9",
+    "shadow": "0 2px 8px rgba(0,0,0,.04)",
+    "radiusLabel": "8px（取色自界面）",
+    "shadowLabel": "轻投影",
+    "font": "15px",
+    "summary": "暖橙主色 #FE6345 统一 CTA、价格与选中态，辅助蓝 #59A9FE；正文 #333333 / #666666 / #999999 三级灰，页面底色 #F9F9F9，分割线 #F1F1F1。",
+    "tags": [
+     "暖橙 #FE6345",
+     "三级灰文字",
+     "底部通栏 CTA"
+    ]
+   },
+   {
+    "id": "shike-sys",
+    "name": "攀岩小程序规范 · 石刻系",
+    "scene": "C 端移动端",
+    "status": "取自规范设计板",
+    "source": "石刻攀岩「规范与组件」设计板",
+    "primary": "#765BCE",
+    "primarySoft": "#EFEAFB",
+    "radius": "12px",
+    "cardRadius": "16px",
+    "btnRadius": "22px",
+    "controlHeight": "44px",
+    "border": "#ECE8F5",
+    "fill": "#FFFFFF",
+    "text": "#1E1733",
+    "muted": "#6B6680",
+    "secondaryBg": "#F6F4FB",
+    "shadow": "0 4px 14px rgba(118,91,206,.10)",
+    "radiusLabel": "12px",
+    "shadowLabel": "柔和紫投影",
+    "font": "15px",
+    "summary": "品牌紫 #765BCE / 深紫 #4A2C96，墨色文字 #1E1733，强调黄 #FFDC52，成功绿 #1FB37A，页面底 #F6F4FB；卡片大圆角，适配售卡与约课场景。",
+    "tags": [
+     "品牌紫 #765BCE",
+     "强调黄 #FFDC52",
+     "概念方案"
+    ]
+   }
+  ]
+ },
+ "icons": {
+  "tip": "4 套原创图标，24×24 网格、1.6px 描边，线性轮廓 + 18% 双色填充，紧扣作品集里的四个业务场景。点击图标复制 SVG。",
+  "scenes": [
+   "全部",
+   "AI 教育",
+   "工业仿真",
+   "医疗检测",
+   "生活服务"
+  ],
+  "sets": [
+   {
+    "id": "ai-edu",
+    "name": "AI 智慧教学图标集",
+    "scene": "AI 教育",
+    "accent": "#3B82F6",
+    "style": "24×24 网格 · 1.6px 线性描边 + 18% 双色填充 · 圆角端点",
+    "usage": "教学平台门户 / 教师 / 学生 / 管理四端导航、AI 助手入口、学情与批改模块",
+    "status": "原创 · 12 枚",
+    "samples": [
+     {
+      "name": "AI 助教",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"8\" width=\"14\" height=\"11\" rx=\"3.5\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><rect x=\"5\" y=\"8\" width=\"14\" height=\"11\" rx=\"3.5\"/><path d=\"M12 8V5\"/><circle cx=\"12\" cy=\"4\" r=\"1\"/><path d=\"M9.5 13v.5M14.5 13v.5\"/><path d=\"M10 16.2c1.2.7 2.8.7 4 0\"/><path d=\"M3 12.5v2M21 12.5v2\"/></svg>"
+     },
+     {
+      "name": "知识图谱",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><circle cx=\"5\" cy=\"5.5\" r=\"1.8\"/><circle cx=\"19\" cy=\"5.5\" r=\"1.8\"/><circle cx=\"5\" cy=\"18.5\" r=\"1.8\"/><circle cx=\"19\" cy=\"18.5\" r=\"1.8\"/><path d=\"m6.4 6.9 3.4 3M17.6 6.9l-3.4 3M6.4 17.1l3.4-3M17.6 17.1l-3.4-3\"/></svg>"
+     },
+     {
+      "name": "课程实训",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 9.5 12 5l9 4.5-9 4.5z\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><path d=\"M3 9.5 12 5l9 4.5-9 4.5z\"/><path d=\"M7 11.5v4.2c1.4 1.4 3 2.1 5 2.1s3.6-.7 5-2.1v-4.2\"/><path d=\"M21 9.5V14\"/></svg>"
+     },
+     {
+      "name": "学情看板",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"4\" width=\"17\" height=\"13\" rx=\"2.5\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><rect x=\"3.5\" y=\"4\" width=\"17\" height=\"13\" rx=\"2.5\"/><path d=\"M8 20h8M12 17v3\"/><path d=\"M7.5 13.5v-2M11 13.5V9M14.5 13.5v-3M18 13.5V8\"/></svg>"
+     },
+     {
+      "name": "智能批改",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3.5h8l4 4V20a.5.5 0 0 1-.5.5h-11A.5.5 0 0 1 6 20z\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><path d=\"M6 3.5h8l4 4V20a.5.5 0 0 1-.5.5h-11A.5.5 0 0 1 6 20z\"/><path d=\"M14 3.5v4h4\"/><path d=\"m9 13.5 2 2 4-4.5\"/><path d=\"M19.5 16.5l.6 1.3 1.4.2-1 1 .2 1.4-1.2-.7-1.2.7.2-1.4-1-1 1.4-.2z\"/></svg>"
+     },
+     {
+      "name": "资源库",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"9\" width=\"16\" height=\"11\" rx=\"2\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><rect x=\"4\" y=\"9\" width=\"16\" height=\"11\" rx=\"2\"/><path d=\"M6 9V6.5A1.5 1.5 0 0 1 7.5 5h9A1.5 1.5 0 0 1 18 6.5V9\"/><path d=\"M8 5V3.5h8V5\"/><path d=\"M10 13.5h4\"/></svg>"
+     },
+     {
+      "name": "班级管理",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"9\" cy=\"8.5\" r=\"3\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><circle cx=\"9\" cy=\"8.5\" r=\"3\"/><path d=\"M3.5 19c.6-3 2.7-4.8 5.5-4.8s4.9 1.8 5.5 4.8\"/><circle cx=\"16.5\" cy=\"9.5\" r=\"2.3\"/><path d=\"M15.8 14.4c2.4-.2 4.1 1.3 4.7 4.1\"/></svg>"
+     },
+     {
+      "name": "在线实验",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9.5 3.5h5M10.5 3.5v5.2L5.3 18a1.6 1.6 0 0 0 1.4 2.4h10.6a1.6 1.6 0 0 0 1.4-2.4l-5.2-9.3V3.5\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><path d=\"M9.5 3.5h5M10.5 3.5v5.2L5.3 18a1.6 1.6 0 0 0 1.4 2.4h10.6a1.6 1.6 0 0 0 1.4-2.4l-5.2-9.3V3.5\"/><path d=\"M7.6 14.5h8.8\"/></svg>"
+     },
+     {
+      "name": "作业提交",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"13\" width=\"16\" height=\"7\" rx=\"2\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><rect x=\"4\" y=\"13\" width=\"16\" height=\"7\" rx=\"2\"/><path d=\"M12 15.5V4M8 7.8 12 4l4 3.8\"/></svg>"
+     },
+     {
+      "name": "AI 问答",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><path d=\"M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z\"/><path d=\"M12 7l.9 2.1L15 10l-2.1.9L12 13l-.9-2.1L9 10l2.1-.9z\"/></svg>"
+     },
+     {
+      "name": "学习路径",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"6\" cy=\"18\" r=\"2.5\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><circle cx=\"6\" cy=\"18\" r=\"2.5\"/><path d=\"M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7\"/><path d=\"M18 3.5v5M18 3.5h3l-1 1.2 1 1.3h-3\"/></svg>"
+     },
+     {
+      "name": "权限角色",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3.5 19 6v5.5c0 4.3-2.9 7.6-7 9-4.1-1.4-7-4.7-7-9V6z\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><path d=\"M12 3.5 19 6v5.5c0 4.3-2.9 7.6-7 9-4.1-1.4-7-4.7-7-9V6z\"/><circle cx=\"12\" cy=\"10.5\" r=\"2\"/><path d=\"M8.8 16c.6-1.6 1.7-2.4 3.2-2.4s2.6.8 3.2 2.4\"/></svg>"
+     }
+    ]
+   },
+   {
+    "id": "industrial-sim",
+    "name": "工业能源与虚拟仿真图标集",
+    "scene": "工业仿真",
+    "accent": "#0EA8B8",
+    "style": "24×24 网格 · 1.6px 线性描边 + 18% 双色填充 · 偏工程化几何",
+    "usage": "DCS 中控、工艺建模、VR 实训、监测报警与新能源实验场景",
+    "status": "原创 · 12 枚",
+    "samples": [
+     {
+      "name": "工艺流程",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"6\" height=\"5\" rx=\"1.2\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><rect x=\"3\" y=\"4\" width=\"6\" height=\"5\" rx=\"1.2\"/><rect x=\"15\" y=\"4\" width=\"6\" height=\"5\" rx=\"1.2\"/><rect x=\"9\" y=\"15\" width=\"6\" height=\"5\" rx=\"1.2\"/><path d=\"M9 6.5h6M18 9v3H12v3\"/></svg>"
+     },
+     {
+      "name": "DCS 监控",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M3 12.5h3l2-4 3 6 2-3.5h2l1.5-2 1.5 1h3\"/><path d=\"M9 20h6M12 16v4\"/></svg>"
+     },
+     {
+      "name": "VR 视角",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-4l-2-2.5h-2L9 17H5a2 2 0 0 1-2-2z\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><path d=\"M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-4l-2-2.5h-2L9 17H5a2 2 0 0 1-2-2z\"/><circle cx=\"8\" cy=\"11.5\" r=\"1.6\"/><circle cx=\"16\" cy=\"11.5\" r=\"1.6\"/></svg>"
+     },
+     {
+      "name": "传感器",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"2.5\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><circle cx=\"12\" cy=\"12\" r=\"2.5\"/><path d=\"M8.2 8.2a5.4 5.4 0 0 0 0 7.6M15.8 8.2a5.4 5.4 0 0 1 0 7.6\"/><path d=\"M5.4 5.4a9.3 9.3 0 0 0 0 13.2M18.6 5.4a9.3 9.3 0 0 1 0 13.2\"/></svg>"
+     },
+     {
+      "name": "水处理",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3.5c3 3.6 5.5 6.6 5.5 9.6a5.5 5.5 0 0 1-11 0c0-3 2.5-6 5.5-9.6z\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><path d=\"M12 3.5c3 3.6 5.5 6.6 5.5 9.6a5.5 5.5 0 0 1-11 0c0-3 2.5-6 5.5-9.6z\"/><path d=\"M9.3 13.8c.3 1.4 1.3 2.4 2.7 2.6\"/><path d=\"M3 20.5c1.5-1 3-1 4.5 0s3 1 4.5 0 3-1 4.5 0 3 1 4.5 0\"/></svg>"
+     },
+     {
+      "name": "安全预警",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10.3 4.5a2 2 0 0 1 3.4 0l7.3 12.6a2 2 0 0 1-1.7 3H4.7a2 2 0 0 1-1.7-3z\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><path d=\"M10.3 4.5a2 2 0 0 1 3.4 0l7.3 12.6a2 2 0 0 1-1.7 3H4.7a2 2 0 0 1-1.7-3z\"/><path d=\"M12 9.5v4.5M12 17h.01\"/></svg>"
+     },
+     {
+      "name": "数字孪生",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 19.5 7.3v8.6L12 20.3l-7.5-4.4V7.3z\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><path d=\"M12 3 19.5 7.3v8.6L12 20.3l-7.5-4.4V7.3z\"/><path d=\"M4.5 7.3 12 11.7l7.5-4.4M12 11.7v8.6\"/></svg>"
+     },
+     {
+      "name": "光伏发电",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 10h16l-2 8H6z\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><path d=\"M4 10h16l-2 8H6z\"/><path d=\"M9.3 10 8.7 18M14.7 10l.6 8M5 14h14\"/><path d=\"M12 18v3M9 21h6\"/><path d=\"M12 3.5V5.5M7.5 5l1 1.3M16.5 5l-1 1.3\"/></svg>"
+     },
+     {
+      "name": "风力发电",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"9\" r=\"1.6\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><circle cx=\"12\" cy=\"9\" r=\"1.6\"/><path d=\"M12 7.4V2.8M13.4 9.8l4 2.3M10.6 9.8l-4 2.3\"/><path d=\"M11.2 10.5 10.5 21h3l-.7-10.5\"/><path d=\"M8 21h8\"/></svg>"
+     },
+     {
+      "name": "阀门泵站",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 9v6l6-3zM20 9v6l-6-3z\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><path d=\"M4 9v6l6-3zM20 9v6l-6-3z\"/><path d=\"M12 12V6M9 6h6\"/><path d=\"M2.5 12H4M20 12h1.5\"/></svg>"
+     },
+     {
+      "name": "参数调节",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"9\" cy=\"7\" r=\"2\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><path d=\"M4 7h3M11 7h9M4 12h9M17 12h3M4 17h5M13 17h7\"/><circle cx=\"9\" cy=\"7\" r=\"2\"/><circle cx=\"15\" cy=\"12\" r=\"2\"/><circle cx=\"11\" cy=\"17\" r=\"2\"/></svg>"
+     },
+     {
+      "name": "实验报告",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"3.5\" width=\"14\" height=\"17\" rx=\"2\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><rect x=\"5\" y=\"3.5\" width=\"14\" height=\"17\" rx=\"2\"/><path d=\"M8.5 16v-2.5M12 16v-5M15.5 16v-3.5\"/><path d=\"M8.5 7.5h7\"/></svg>"
+     }
+    ]
+   },
+   {
+    "id": "medical",
+    "name": "医疗检测与健康图标集",
+    "scene": "医疗检测",
+    "accent": "#FB7185",
+    "style": "24×24 网格 · 1.6px 线性描边 + 18% 双色填充 · 柔和圆润",
+    "usage": "检测小程序、受检 / 扫描端、数据大屏与健康报告解读",
+    "status": "原创 · 12 枚",
+    "samples": [
+     {
+      "name": "AI 肤质扫描",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"11\" r=\"4.5\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><circle cx=\"12\" cy=\"11\" r=\"4.5\"/><path d=\"M4 7V5a1.5 1.5 0 0 1 1.5-1.5H7.5M16.5 3.5h2A1.5 1.5 0 0 1 20 5v2M20 15v2a1.5 1.5 0 0 1-1.5 1.5h-2M7.5 18.5h-2A1.5 1.5 0 0 1 4 17v-2\"/><path d=\"M3 11h18\"/><path d=\"M9 21h6\"/></svg>"
+     },
+     {
+      "name": "报告解读",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4.5\" y=\"3.5\" width=\"12\" height=\"17\" rx=\"2\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><rect x=\"4.5\" y=\"3.5\" width=\"12\" height=\"17\" rx=\"2\"/><path d=\"M8 8h5M8 11.5h3\"/><circle cx=\"16\" cy=\"15\" r=\"3\"/><path d=\"m18.2 17.2 2.3 2.3\"/></svg>"
+     },
+     {
+      "name": "试纸核验",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"8.5\" y=\"2.5\" width=\"7\" height=\"19\" rx=\"2\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><rect x=\"8.5\" y=\"2.5\" width=\"7\" height=\"19\" rx=\"2\"/><path d=\"M8.5 9h7M10.5 12.5h3M10.5 15.5h3\"/><circle cx=\"12\" cy=\"5.8\" r=\"1\"/></svg>"
+     },
+     {
+      "name": "多端同步",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"5\" width=\"12\" height=\"9\" rx=\"1.5\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><rect x=\"3\" y=\"5\" width=\"12\" height=\"9\" rx=\"1.5\"/><path d=\"M6 17h6M9 14v3\"/><rect x=\"16\" y=\"9\" width=\"5\" height=\"10\" rx=\"1.2\"/><path d=\"M18.5 16.8h.01\"/></svg>"
+     },
+     {
+      "name": "病例档案",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3.5 7a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><path d=\"M3.5 7a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z\"/><path d=\"M12 10.5v5M9.5 13h5\"/></svg>"
+     },
+     {
+      "name": "扫码检测",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"4\" width=\"6\" height=\"6\" rx=\"1\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><rect x=\"4\" y=\"4\" width=\"6\" height=\"6\" rx=\"1\"/><rect x=\"14\" y=\"4\" width=\"6\" height=\"6\" rx=\"1\"/><rect x=\"4\" y=\"14\" width=\"6\" height=\"6\" rx=\"1\"/><path d=\"M14 14h2.5v2.5M20 14v.01M14 20h.01M17.5 20H20v-3\"/></svg>"
+     },
+     {
+      "name": "检测结果",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"8.5\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"m8.3 12.2 2.5 2.5 5-5.2\"/></svg>"
+     },
+     {
+      "name": "健康数据",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><path d=\"M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z\"/><path d=\"M6 12.5h3l1.3-2.2 2 4 1.4-1.8H18\"/></svg>"
+     },
+     {
+      "name": "受检人员",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"8\" r=\"3.5\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><circle cx=\"12\" cy=\"8\" r=\"3.5\"/><path d=\"M5 20c.8-3.7 3.5-5.6 7-5.6s6.2 1.9 7 5.6\"/><path d=\"M17.5 3.5h3M19 2v3\"/></svg>"
+     },
+     {
+      "name": "数据大屏",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"1.5\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"1.5\"/><circle cx=\"8.5\" cy=\"10\" r=\"2.8\"/><path d=\"M8.5 7.2V10h2.8\"/><path d=\"M14 8h4M14 11h4M14 13.5h2.5\"/><path d=\"M8 20h8\"/></svg>"
+     },
+     {
+      "name": "护肤建议",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"8\" y=\"8\" width=\"8\" height=\"12.5\" rx=\"2\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><rect x=\"8\" y=\"8\" width=\"8\" height=\"12.5\" rx=\"2\"/><path d=\"M10 8V5.5h4V8M11 3.5h3.5\"/><path d=\"M10.5 13.5h3\"/></svg>"
+     },
+     {
+      "name": "隐私保护",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"10.5\" width=\"14\" height=\"10\" rx=\"2\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><rect x=\"5\" y=\"10.5\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 10.5V7.5a4 4 0 0 1 8 0v3\"/><path d=\"M12 14.5v2\"/></svg>"
+     }
+    ]
+   },
+   {
+    "id": "life-service",
+    "name": "社区生活服务图标集",
+    "scene": "生活服务",
+    "accent": "#FE6345",
+    "style": "24×24 网格 · 1.6px 线性描边 + 18% 双色填充 · 亲和友好",
+    "usage": "到家服务 App 首页金刚区、下单流程、订单与卡券、店铺与评价",
+    "status": "原创 · 12 枚",
+    "samples": [
+     {
+      "name": "预约上门",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15\" rx=\"2.5\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15\" rx=\"2.5\"/><path d=\"M3.5 10h17M8 3v4M16 3v4\"/><path d=\"m9 14.8 2 2 4-4\"/></svg>"
+     },
+     {
+      "name": "服务分类",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"2\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"2\"/><circle cx=\"16.5\" cy=\"7.5\" r=\"3.5\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"3.5\"/></svg>"
+     },
+     {
+      "name": "技师接单",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"10\" cy=\"7.5\" r=\"3.2\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><circle cx=\"10\" cy=\"7.5\" r=\"3.2\"/><path d=\"M3.5 19.5c.7-3.4 3.2-5.3 6.5-5.3 1.2 0 2.3.2 3.2.7\"/><path d=\"m14.5 18 2 2 4-4.2\"/></svg>"
+     },
+     {
+      "name": "优惠卡券",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3.5 8a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v1.6a2.4 2.4 0 0 0 0 4.8V16a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-1.6a2.4 2.4 0 0 0 0-4.8z\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><path d=\"M3.5 8a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v1.6a2.4 2.4 0 0 0 0 4.8V16a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-1.6a2.4 2.4 0 0 0 0-4.8z\"/><path d=\"M9.5 14.5l5-5M9.8 9.8h.01M14.2 14.2h.01\"/></svg>"
+     },
+     {
+      "name": "订单追踪",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21s6-5.4 6-10.5a6 6 0 0 0-12 0C6 15.6 12 21 12 21z\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><path d=\"M12 21s6-5.4 6-10.5a6 6 0 0 0-12 0C6 15.6 12 21 12 21z\"/><circle cx=\"12\" cy=\"10.5\" r=\"2.2\"/></svg>"
+     },
+     {
+      "name": "家电维修",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14.5 6.5a3.8 3.8 0 0 0 4.9 4.9l-8.3 8.3a2 2 0 0 1-2.8-2.8z\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><path d=\"M14.5 6.5a3.8 3.8 0 0 0 4.9 4.9l-8.3 8.3a2 2 0 0 1-2.8-2.8z\"/><path d=\"M14.5 6.5 17 4l3 3-2.5 2.5\"/></svg>"
+     },
+     {
+      "name": "家政保洁",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 13h12l-1 7.5H7z\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><path d=\"M6 13h12l-1 7.5H7z\"/><path d=\"M12 13V3.5\"/><path d=\"M9.5 16.5v2M14.5 16.5v2\"/><path d=\"M18.5 4.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z\"/></svg>"
+     },
+     {
+      "name": "店铺",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4.5 10v9.5h15V10\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><path d=\"M4.5 10v9.5h15V10\"/><path d=\"M3.5 6.5 5 4h14l1.5 2.5v1a2.6 2.6 0 0 1-5.1.6 2.6 2.6 0 0 1-3.4 1.6 2.6 2.6 0 0 1-3.4-1.6 2.6 2.6 0 0 1-5.1-.6z\"/><path d=\"M10 19.5v-4.5h4v4.5\"/></svg>"
+     },
+     {
+      "name": "在线支付",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"6\" width=\"18\" height=\"13\" rx=\"2.5\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><rect x=\"3\" y=\"6\" width=\"18\" height=\"13\" rx=\"2.5\"/><path d=\"M3 10.5h18M7 15h3\"/></svg>"
+     },
+     {
+      "name": "服务评价",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m12 4 2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 9.7l5.4-.8z\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><path d=\"m12 4 2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 9.7l5.4-.8z\"/></svg>"
+     },
+     {
+      "name": "联系客服",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4.5 13v-1.5a7.5 7.5 0 0 1 15 0V13\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><path d=\"M4.5 13v-1.5a7.5 7.5 0 0 1 15 0V13\"/><rect x=\"3.5\" y=\"12.5\" width=\"4\" height=\"6\" rx=\"1.5\"/><rect x=\"16.5\" y=\"12.5\" width=\"4\" height=\"6\" rx=\"1.5\"/><path d=\"M18.5 18.5c0 1.5-1.5 2-4 2h-1.5\"/></svg>"
+     },
+     {
+      "name": "社区邻里",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3.5 11 12 4l8.5 7\" fill=\"currentColor\" fill-opacity=\".18\" stroke=\"none\"/><path d=\"M3.5 11 12 4l8.5 7\"/><path d=\"M5.5 9.5v10h13v-10\"/><path d=\"M12 17.5s-3-1.7-3-3.8a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 2.1-3 3.8-3 3.8z\"/></svg>"
+     }
+    ]
+   }
+  ]
+ },
+ "illustrations": {
+  "tip": "6 张扁平 2.5D 等距插画，统一美术方向：清爽建筑几何、薄荷绿 / 天空蓝 / 珊瑚粉 / 淡紫配色、浅色摄影棚底，对应作品集的六个主题场景。",
+  "style": "扁平 2.5D 等距 · 现代 SaaS 编辑插画",
+  "items": [
+   {
+    "id": "ill-01-ai-teaching",
+    "title": "AI 智慧教学实训云平台",
+    "scene": "等距数字教室 + 全息新能源实验台 + AI 助手节点",
+    "theme": "闻道之萌 AI 实训平台",
+    "palette": [
+     "#34D399",
+     "#3B82F6",
+     "#D1FAE5"
+    ],
+    "image": "assets/illustrations/ill-01-ai-teaching.webp"
+   },
+   {
+    "id": "ill-02-industrial-sim",
+    "title": "工业虚拟仿真与数字孪生",
+    "scene": "等距污水处理与绿色能源厂区 + 仿真中控台 + 3D 数据模块",
+    "theme": "废水处理全流程仿真 / 仿真矩阵",
+    "palette": [
+     "#34D399",
+     "#3B82F6",
+     "#A78BFA"
+    ],
+    "image": "assets/illustrations/ill-02-industrial-sim.webp"
+   },
+   {
+    "id": "ill-03-smart-medical",
+    "title": "AI 检测与智慧医疗",
+    "scene": "等距移动端检测界面 + 柔和扫描光环 + 试纸与报告",
+    "theme": "江苏美克 · 医疗检测",
+    "palette": [
+     "#D1FAE5",
+     "#FB7185",
+     "#A78BFA"
+    ],
+    "image": "assets/illustrations/ill-03-smart-medical.webp"
+   },
+   {
+    "id": "ill-04-community-service",
+    "title": "社区生活服务与即时预约",
+    "scene": "等距街角公寓与小店 + 服务地图点位 + 手机预约流程",
+    "theme": "小帮手 3.0",
+    "palette": [
+     "#FB7185",
+     "#3B82F6",
+     "#34D399"
+    ],
+    "image": "assets/illustrations/ill-04-community-service.webp"
+   },
+   {
+    "id": "ill-05-design-system",
+    "title": "设计系统与组件资产工程",
+    "scene": "悬浮 UI 卡片 + 色彩 Token 色块 + 模块网格积木 + 设计到代码的桥",
+    "theme": "组件库 / 设计资产",
+    "palette": [
+     "#34D399",
+     "#FB7185",
+     "#A78BFA"
+    ],
+    "image": "assets/illustrations/ill-05-design-system.webp"
+   },
+   {
+    "id": "ill-06-climbing",
+    "title": "攀岩运动与生活探索",
+    "scene": "等距室内抱石墙 + 彩色岩点 + 几何小人与保护垫",
+    "theme": "石刻攀岩 · 个人爱好",
+    "palette": [
+     "#34D399",
+     "#FB7185",
+     "#A78BFA"
+    ],
+    "image": "assets/illustrations/ill-06-climbing.webp"
+   }
+  ]
+ }
 }
