@@ -1,0 +1,251 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-17",
+  "profile": {
+    "name": "小羊 · 设计档案",
+    "summary": "8 年 B/C 端 UI 设计经验，专注 B 端系统、移动端 App 与 AI 产品体验设计"
+  },
+  "taxonomy": {
+    "categories": [
+      {
+        "key": "B",
+        "label": "B 端",
+        "groups": [
+          {
+            "name": "闻道之萌 AI 教学平台（四端 0-1）",
+            "children": [
+              "门户端",
+              "管理端",
+              "教师端",
+              "学生端"
+            ]
+          },
+          {
+            "name": "高校虚拟仿真教学系统（5 套已上线）",
+            "children": [
+              "VR 端",
+              "PC 端"
+            ]
+          },
+          {
+            "name": "每刻检多端系统",
+            "children": []
+          }
+        ]
+      },
+      {
+        "key": "C",
+        "label": "移动端",
+        "groups": [
+          {
+            "name": "皮肤 AI 检测 App",
+            "children": []
+          },
+          {
+            "name": "小帮手 3.0",
+            "children": []
+          },
+          {
+            "name": "石刻攀岩小程序（概念探索）",
+            "children": []
+          }
+        ]
+      },
+      {
+        "key": "P",
+        "label": "平面",
+        "groups": [
+          {
+            "name": "品牌视觉",
+            "children": []
+          },
+          {
+            "name": "活动海报",
+            "children": []
+          },
+          {
+            "name": "物料与延展",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "wendao",
+      "title": "闻道之萌 AI 教学平台（四端 0-1）",
+      "subtitle": "门户端 / 管理端 / 教师端 / 学生端",
+      "category": "B",
+      "group": "闻道之萌 AI 教学平台（四端 0-1）",
+      "subgroups": [
+        "门户端",
+        "管理端",
+        "教师端",
+        "学生端"
+      ],
+      "status": "已上线",
+      "role": "0-1 产品与 UI 设计",
+      "timeline": "2025.11 起 · 2026.12 上线",
+      "summary": "从 0 到 1 参与 AI 赋能教学平台的产品与 UI 设计，覆盖门户、管理、教师、学生四个端，梳理 RBAC 权限体系并沉淀决策日志与高保真规范。",
+      "highlights": [
+        "四端信息架构与角色划分",
+        "RBAC 权限体系对应的界面与入口设计",
+        "决策日志与高保真交付规范"
+      ],
+      "tags": [
+        "B 端",
+        "四端",
+        "AI 教学",
+        "RBAC",
+        "0-1"
+      ],
+      "colors": [],
+      "cover": null,
+      "screens": [],
+      "source": "Figma",
+      "coverLabel": "闻道之萌 AI 教学平台"
+    },
+    {
+      "id": "virtual-sim",
+      "title": "高校虚拟仿真教学系统（5 套已上线）",
+      "subtitle": "1 套 VR + 4 套 PC 端",
+      "category": "B",
+      "group": "高校虚拟仿真教学系统（5 套已上线）",
+      "subgroups": [
+        "VR 端",
+        "PC 端"
+      ],
+      "status": "已上线",
+      "role": "UI / 交互设计与引擎适配",
+      "timeline": "",
+      "summary": "五套高校虚拟仿真教学系统（1 套 VR、4 套 PC 端）均已上线，负责 UI / 交互设计与引擎适配，不涉及 3D 建模。",
+      "highlights": [
+        "VR 与 PC 两类载体的界面与交互差异",
+        "与引擎侧的适配落地",
+        "多套系统之间的视觉一致性"
+      ],
+      "tags": [
+        "B 端",
+        "虚拟仿真",
+        "VR",
+        "PC",
+        "教学系统"
+      ],
+      "colors": [],
+      "cover": null,
+      "screens": [],
+      "source": "Figma",
+      "coverLabel": "高校虚拟仿真教学系统"
+    },
+    {
+      "id": "meikejian",
+      "title": "每刻检多端系统",
+      "subtitle": "医疗检测业务多端后台与工作流界面",
+      "category": "B",
+      "group": "每刻检多端系统",
+      "subgroups": [],
+      "status": "已上线",
+      "role": "UI 设计",
+      "timeline": "江苏美克 · 2021.06–2025.04",
+      "summary": "医疗检测业务的多端系统，负责多端后台与工作流相关界面的 UI 设计。",
+      "highlights": [
+        "多端后台界面",
+        "检测业务流程相关的工作流界面"
+      ],
+      "tags": [
+        "B 端",
+        "医疗检测",
+        "多端",
+        "工作流"
+      ],
+      "colors": [],
+      "cover": null,
+      "screens": [],
+      "source": "蓝湖",
+      "coverLabel": "每刻检多端系统"
+    },
+    {
+      "id": "skin-ai",
+      "title": "皮肤 AI 检测 App",
+      "subtitle": "移动端检测流程与组件规范",
+      "category": "C",
+      "group": "皮肤 AI 检测 App",
+      "subgroups": [],
+      "status": "已上线",
+      "role": "UI 设计",
+      "timeline": "江苏美克 · 2021.06–2025.04",
+      "summary": "移动端皮肤 AI 检测产品，覆盖检测流程界面设计，并沉淀组件复用率 80%+ 的移动端组件规范。",
+      "highlights": [
+        "移动端检测流程界面",
+        "组件复用率 80%+ 的移动端组件规范"
+      ],
+      "tags": [
+        "移动端",
+        "App",
+        "AI 检测",
+        "组件规范"
+      ],
+      "colors": [],
+      "cover": null,
+      "screens": [],
+      "source": "蓝湖",
+      "coverLabel": "皮肤 AI 检测 App"
+    },
+    {
+      "id": "xiaobangshou",
+      "title": "小帮手 3.0",
+      "subtitle": "移动端改版",
+      "category": "C",
+      "group": "小帮手 3.0",
+      "subgroups": [],
+      "status": "",
+      "role": "UI 设计",
+      "timeline": "",
+      "summary": "移动端产品 3.0 改版。改版后留存 +12%、DAU +57%、找服务耗时 -14%。",
+      "highlights": [
+        "留存 +12%",
+        "DAU +57%",
+        "找服务耗时 -14%"
+      ],
+      "tags": [
+        "移动端",
+        "改版",
+        "体验优化"
+      ],
+      "colors": [],
+      "cover": null,
+      "screens": [],
+      "source": "蓝湖",
+      "coverLabel": "小帮手 3.0"
+    },
+    {
+      "id": "shike-climbing",
+      "title": "石刻攀岩小程序（概念探索）",
+      "subtitle": "售卡 · 约课 · 核销 MVP 概念页面",
+      "category": "C",
+      "group": "石刻攀岩小程序（概念探索）",
+      "subgroups": [],
+      "status": "概念 · 未上线",
+      "role": "产品与 UI 概念设计",
+      "timeline": "",
+      "summary": "攀岩馆微信小程序概念探索，围绕售卡、约课、核销的 MVP 流程出了若干概念页面，未上线。",
+      "highlights": [
+        "售卡流程",
+        "约课流程",
+        "到店核销"
+      ],
+      "tags": [
+        "移动端",
+        "小程序",
+        "概念探索",
+        "MVP"
+      ],
+      "colors": [],
+      "cover": null,
+      "screens": [],
+      "source": "概念稿",
+      "coverLabel": "石刻攀岩小程序"
+    }
+  ]
+}
