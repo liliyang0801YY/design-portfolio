@@ -6,6 +6,7 @@
 <title>小羊 · 设计档案 · Design Archive</title>
 <meta name="description" content="小羊 · 设计档案：杨丽（小羊）· 8 年高级 UI / AI 产品设计师：精选案例、项目成品、设计资产与产品思维。">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<script>(function(){var m="grass";try{var v=sessionStorage.getItem("xy-mode");if(v==="corp"||v==="wireframe")m=v}catch(e){}document.documentElement.setAttribute("data-theme",m)})();</script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -25,7 +26,14 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="search" type="search" placeholder="搜索项目、分类…" autocomplete="off">
     </label>
-    <button class="resume-btn" data-resume aria-label="查看在线简历"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>简历</button>
+    <div class="hdr-actions">
+      <div class="mode-switch" role="radiogroup" aria-label="一键切换画风">
+        <button type="button" role="radio" data-mode="grass" title="活力草地（默认）"><i class="mdot m-grass" aria-hidden="true"></i><span>草地</span></button>
+        <button type="button" role="radio" data-mode="corp" title="B 端严谨"><i class="mdot m-corp" aria-hidden="true"></i><span>B 端</span></button>
+        <button type="button" role="radio" data-mode="wireframe" title="Figma 线框视角"><i class="mdot m-wf" aria-hidden="true"></i><span>线框</span></button>
+      </div>
+      <button class="resume-btn" data-resume aria-label="查看在线简历"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>简历</button>
+    </div>
   </div>
 </header>
 
@@ -40,10 +48,14 @@
           <button class="side-close" id="side-close" aria-label="关闭分类">×</button>
         </div>
         <nav class="tree" id="tree"></nav>
-        <label class="tree-search">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input id="tree-q" type="search" placeholder="搜索项目或分类..." autocomplete="off">
-        </label>
+        <div class="sheep-widget" aria-label="小羊趣味小组件">
+          <button type="button" class="sw-sheep" data-sheep aria-label="戳一下小羊"><span data-sheep-svg></span></button>
+          <div class="sw-main">
+            <p class="sw-head">小羊趣味小组件<em>Pet</em></p>
+            <button type="button" class="mood-btn" data-mood title="点击切换心情">💡 正在画 AI 交互</button>
+            <small class="sw-tip">点小羊会眨眼 · 点状态切换心情</small>
+          </div>
+        </div>
       </aside>
       <div class="side-backdrop" id="side-backdrop" hidden></div>
       <div class="insp-main">
@@ -124,6 +136,7 @@
   <div class="lb-panel" role="dialog" aria-modal="true"><button class="modal-close" data-lb-close aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="lb-body"></div></div>
 </div>
 <div class="toast" id="toast" role="status"></div>
+<div class="fig-toast" id="fig-toast" role="status" hidden><i aria-hidden="true"></i><span></span></div>
 <script src="app.js"></script>
 </body>
 </html>

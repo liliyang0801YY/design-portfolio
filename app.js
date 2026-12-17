@@ -72,7 +72,7 @@
   function workCard(it) {
     var n = (it.screens || []).length;
     return '<article class="card work-card" tabindex="0" role="button" data-work="' + esc(it.id) + '" aria-label="查看 ' + esc(it.title) + '">' +
-      '<div class="thumb-wrap">' + coverOf(it) +
+      '<span class="wf-tag" aria-hidden="true">Frame · Card</span><div class="thumb-wrap' + (coverOf(it).indexOf("<img") === 0 ? " fig-cover" : "") + '">' + coverOf(it) + (coverOf(it).indexOf("<img") === 0 ? figCue() : "") +
         '<div class="badge-row"><span class="badge ' + CATC[it.category] + '">' + esc(catLabel(it.category)) + "</span>" + (it.status ? '<span class="badge">' + esc(it.status) + "</span>" : "") + "</div>" +
         (n ? '<span class="badge dark screen-n">' + n + " 屏</span>" : "") +
       "</div>" +
@@ -84,7 +84,7 @@
   function renderTree() {
     var tx = DATA.works.taxonomy, all = items(), q = state.treeQ.toLowerCase();
     var segs = [{ k: "all", l: "全部" }].concat(tx.categories.map(function (c) { return { k: c.key, l: c.label }; }));
-    $("#side-seg").innerHTML = segs.map(function (s) { return '<button role="tab" data-cat="' + s.k + '" class="' + (state.cat === s.k ? "active" : "") + '">' + s.l + "</button>"; }).join("");
+    $("#side-seg").innerHTML = segs.map(function (s) { var cn = s.k === "all" ? all.length : all.filter(function (it) { return it.category === s.k; }).length; return '<button role="tab" data-cat="' + s.k + '" class="' + (state.cat === s.k ? "active" : "") + '">' + s.l + '<sup>' + cn + "</sup></button>"; }).join("");
     var scope = inScope();
     var allLabel = state.cat === "all" ? "全部作品" : "全部" + (state.cat === "B" ? " " : "") + catLabel(state.cat);
     var html = '<button class="tn all ' + (!state.group ? "active" : "") + '" data-node="all">' + FOLDER + '<span class="tl">' + esc(allLabel) + '</span><span class="tc">' + scope.length + "</span></button>";
@@ -143,6 +143,7 @@
     intro.textContent = state.cat === "all" && !state.group ? DATA.works.profile.summary + "。" : "";
     intro.hidden = !intro.textContent;
     $("#works-grid").innerHTML = list.map(workCard).join("");
+    syncFigTags(); mountSheep();
     var empty = $("#works-empty");
     empty.hidden = list.length > 0;
     if (!list.length) {
@@ -417,28 +418,222 @@
 
   /* ---------- featured ---------- */
   function workById(id) { return items().filter(function (x) { return x.id === id; })[0]; }
-  function renderFeatured() {
-    var f = DATA.works.featured, h = f.hero, q = state.q;
-    var cases = f.cases.filter(function (c) { return matchQ([c.title, c.kicker, c.desc].concat(c.facts || []), q); });
-    var html = '<section class="hero"><div class="hero-text"><p class="hero-kicker">Portfolio · 2018 — 2026</p><h1>' + esc(h.name) + '<span>' + esc(h.title) + '</span></h1><p class="hero-focus">' + esc(h.focus) + '</p><p class="hero-intro">' + esc(h.intro) + '</p>' +
-      '<div class="hero-cta"><button class="btn primary" data-tab="works">浏览项目成品</button><button class="btn" data-resume>查看在线简历</button></div></div>' +
-      '<div class="hero-facts">' + h.facts.map(function (x) { return '<div class="hf"><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + "</span></div>"; }).join("") + "</div></section>";
-    html += '<div class="sec-head"><h2>核心案例精讲</h2><span>' + cases.length + ' 个案例 · 点击卡片查看精选界面</span></div><div class="case-grid">' + cases.map(function (c) {
-      var ws = c.works.map(workById).filter(Boolean);
-      var n = ws.reduce(function (a, w) { return a + (w.screens || []).length; }, 0);
-      var metrics = c.metrics ? '<div class="case-metrics">' + c.metrics.map(function (m) { return '<div><b>' + esc(m[1]) + '</b><span>' + esc(m[0]) + "</span></div>"; }).join("") + "</div>" : "";
-      var facts = (c.facts || []).length ? '<div class="tags">' + c.facts.map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div>" : "";
-      var links = '<div class="case-links">' + ws.map(function (w) { return '<button class="case-link" data-work="' + esc(w.id) + '">' + esc(w.title.replace(/（.*?）/g, "")) + " · " + (w.screens || []).length + ' 屏<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>'; }).join("") + "</div>";
-      return '<article class="card case-card" tabindex="0" role="button" data-work="' + esc(c.works[0]) + '" aria-label="查看 ' + esc(c.title) + '">' +
-        '<div class="case-cover"><img src="' + esc(c.cover) + '" alt="' + esc(c.title) + '" loading="lazy"><span class="case-no">' + esc(c.no) + '</span><span class="badge dark screen-n">' + n + ' 屏</span></div>' +
-        '<div class="case-body"><p class="case-kicker">' + esc(c.kicker) + '</p><h3>' + esc(c.title) + '</h3><p class="case-desc">' + esc(c.desc) + "</p>" + metrics + facts + links + "</div></article>";
-    }).join("") + "</div>";
-    var sd = f.side;
-    html += '<div class="sec-head"><h2>个人自建副项目</h2><span>业余时间独立搭建并维护</span></div>' +
-      '<a class="card side-card" href="' + esc(sd.url) + '" target="_blank" rel="noopener"><div class="side-mark"><svg viewBox="0 0 24 24"><path d="M12 3.5c-3.6 0-6.5 2.6-6.5 6 0 2 1 3.6 2.5 4.7V17h8v-2.8c1.5-1.1 2.5-2.7 2.5-4.7 0-3.4-2.9-6-6.5-6z"/><path d="M9.5 20h5"/></svg></div>' +
-      '<div class="side-body"><div class="side-title"><h3>' + esc(sd.title) + '</h3><span class="side-badge">' + esc(sd.badge) + '</span></div><p>' + esc(sd.desc) + '</p><div class="tags">' + sd.tags.map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + '</div></div><span class="side-go">访问站点<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></a>';
-    $("#featured").innerHTML = html;
+  /* ---------- v3 · 小羊草地：Hero 游乐场 + Bento ---------- */
+  var STICKERS = [
+    { t: "#8年老司机", c: "s-lime", x: 0.04, y: 0.08, r: -3 },
+    { t: "#AI重度玩家", c: "s-purple", x: 0.86, y: 0.04, r: 2.5 },
+    { t: "#石刻攀岩", c: "s-coral", x: 0.62, y: 0.42, r: -2 },
+    { t: "#VR交互", c: "s-mint", x: 0.08, y: 0.5, r: 3 },
+    { t: "#设计系统控", c: "s-white", x: 0.3, y: 0.92, r: -1.5 },
+    { t: "#正在找有趣的机会", c: "s-ink", x: 0.98, y: 0.9, r: 2 }
+  ];
+  var stickerPos = null;
+  var SHOTS = {
+    wendao: [["门户", "门户首页", "assets/works/wendao-01.webp"], ["教师", "教师工作台", "assets/works/wendao-04.webp"], ["学生", "实训工作台 · AI 助手", "assets/works/wendao-08.webp"], ["管理", "用户与权限管理", "assets/works/wendao-10.webp"]],
+    vsim: [["PC", "废水处理 · DCS 中控画面", "assets/works/wastewater-04.webp"], ["VR", "废水处理 · VR 沉浸设备运行", "assets/works/wastewater-09.webp"], ["仿真矩阵", "炼钢连铸 · 操作实训", "assets/works/vsim-02.webp"]]
+  };
+  var MOODS = ["💡 正在画 AI 交互", "🧗 准备去攀岩", "☕ 咖啡续命中", "🧩 整理组件库中", "🐱 撸鸡腿充电中"];
+  var moodIdx = 0;
+  var ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  function sheepSVG() {
+    var wool = [[34, 58, 17], [46, 38, 17], [66, 34, 17], [84, 48, 17], [88, 68, 16], [72, 84, 16], [48, 84, 16], [32, 74, 15], [60, 60, 26]];
+    var c = function (fill, stroke) { return wool.map(function (w) { return '<circle cx="' + w[0] + '" cy="' + w[1] + '" r="' + w[2] + '"' + (stroke ? ' fill="none" stroke="#142119" stroke-width="5"' : ' fill="' + fill + '"') + "/>"; }).join(""); };
+    return '<svg class="sheep-svg" viewBox="0 0 120 112" aria-hidden="true">' +
+      '<rect x="46" y="92" width="8" height="15" rx="4" fill="#142119"/><rect x="66" y="92" width="8" height="15" rx="4" fill="#142119"/>' +
+      c(null, true) + c("#FFFFFF") +
+      '<ellipse cx="38" cy="62" rx="9" ry="5" transform="rotate(-24 38 62)" fill="#142119"/><ellipse cx="82" cy="62" rx="9" ry="5" transform="rotate(24 82 62)" fill="#142119"/>' +
+      '<rect x="40" y="46" width="40" height="44" rx="19" fill="#142119"/>' +
+      '<g class="eyes-open"><circle cx="52" cy="62" r="7" fill="#FFFFFF"/><circle cx="68" cy="62" r="7" fill="#FFFFFF"/>' +
+      '<circle class="pupil" data-cx="52" data-cy="62" cx="52" cy="62" r="3.4" fill="#142119"/><circle class="pupil" data-cx="68" data-cy="62" cx="68" cy="62" r="3.4" fill="#142119"/></g>' +
+      '<g class="eyes-happy" fill="none" stroke="#FAF9F5" stroke-width="2.6" stroke-linecap="round"><path d="M46.5 63.5q5.5-6 11 0"/><path d="M62.5 63.5q5.5-6 11 0"/></g>' +
+      '<circle cx="47" cy="74" r="2.6" fill="#FF5E3A"/><circle cx="73" cy="74" r="2.6" fill="#FF5E3A"/>' +
+      '<path class="mouth" d="M56.5 77.5q3.5 2.6 7 0" fill="none" stroke="#FAF9F5" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<path class="mouth-happy" d="M54 76q6 6.5 12 0" fill="#FF5E3A" stroke="#FAF9F5" stroke-width="2" stroke-linejoin="round"/>' +
+      '<g transform="rotate(-14 62 30)"><ellipse cx="62" cy="31" rx="24" ry="9" fill="#B8F227" stroke="#142119" stroke-width="3"/><path d="M40 33.5q22 7 44 0" fill="none" stroke="#2CE68B" stroke-width="3.4"/><circle cx="62" cy="21" r="3.6" fill="#142119"/></g>' +
+      "</svg>";
   }
+  function figCue() { return '<span class="fig-frame" aria-hidden="true"><i class="fa f-tl"></i><i class="fa f-tr"></i><i class="fa f-bl"></i><i class="fa f-br"></i><em class="fig-tag">Frame</em></span>'; }
+  function wfTag(t) { return '<span class="wf-tag" aria-hidden="true">' + esc(t) + "</span>"; }
+  function caseOf(id) { return DATA.works.featured.cases.filter(function (c) { return c.id === id; })[0] || {}; }
+  function shotCover(key, workId) {
+    var a = SHOTS[key];
+    return '<div class="b-cover fig-cover shots">' + a.map(function (s, i) { return '<img class="shot' + (i ? "" : " on") + '" src="' + esc(s[2]) + '" alt="' + esc(s[1]) + '" loading="' + (i ? "lazy" : "eager") + '">'; }).join("") + figCue() +
+      '<div class="mini-tabs" role="tablist" aria-label="切换预览">' + a.map(function (s, i) { return '<button type="button" role="tab" class="' + (i ? "" : "on") + '" aria-selected="' + (!i) + '" data-shot="' + key + ":" + i + '">' + esc(s[0]) + "</button>"; }).join("") + "</div>" +
+      '<span class="shot-cap">' + esc(a[0][1]) + "</span></div>";
+  }
+  function phoneCover(imgs, tone) {
+    return '<div class="b-cover fig-cover phones ' + tone + '">' + imgs.map(function (s, i) { return '<span class="phone p' + i + '"><img src="' + esc(s[0]) + '" alt="' + esc(s[1]) + '" loading="lazy"></span>'; }).join("") + figCue() + "</div>";
+  }
+  function screensN(ids) { return ids.map(workById).filter(Boolean).reduce(function (a, w) { return a + (w.screens || []).length; }, 0); }
+  function linksOf(ids) { return '<div class="case-links">' + ids.map(workById).filter(Boolean).map(function (w) { return '<button class="case-link" data-work="' + esc(w.id) + '">' + esc(w.title.replace(/（.*?）/g, "")) + " · " + (w.screens || []).length + ' 屏<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>'; }).join("") + "</div>"; }
+  function chipsOf(list) { return '<div class="b-chips">' + list.map(function (x) { return '<span class="pill ' + (x[1] || "") + '">' + esc(x[0]) + "</span>"; }).join("") + "</div>"; }
+  function projTile(o) {
+    return '<article class="card bento ' + o.cls + '" tabindex="0" role="button" data-work="' + esc(o.work) + '" aria-label="查看 ' + esc(o.title) + '" data-text="' + esc(o.text) + '">' +
+      wfTag(o.wf) + o.cover +
+      '<div class="b-body">' + chipsOf(o.chips) + "<h3>" + esc(o.title) + "</h3>" + (o.desc ? '<p class="b-desc">' + esc(o.desc) + "</p>" : "") + (o.extra || "") +
+      '<div class="b-foot"><span class="b-n">' + o.n + " 屏精选界面</span>" + (o.links || '<span class="b-go">查看界面' + ARROW + "</span>") + "</div></div></article>";
+  }
+  function renderFeatured() {
+    var f = DATA.works.featured, h = f.hero, r = DATA.works.resume, q = state.q;
+    var cw = caseOf("case-wendao"), cv = caseOf("case-vsim"), cx = caseOf("case-xbs"), cm = caseOf("case-meike"), cs = caseOf("case-shike"), sd = f.side;
+    var html = '<section class="hero-play">' +
+      '<div class="hp-text">' +
+        '<p class="hp-kicker"><span class="pill s-ink">Portfolio · 2018 — 2026</span><span class="pill s-coral">开放新机会</span></p>' +
+        '<h1 class="hp-name">' + esc(h.name) + "</h1>" +
+        '<p class="hp-title"><mark>' + esc(h.title) + "</mark></p>" +
+        '<p class="hp-focus">' + esc(h.focus) + "</p>" +
+        '<p class="hp-intro">' + esc(h.intro) + "</p>" +
+        '<div class="hero-cta"><button class="btn primary" data-tab="works">浏览项目成品' + ARROW + '</button><button class="btn" data-resume>查看在线简历</button></div>' +
+      "</div>" +
+      '<div class="playground" id="playground" aria-label="可拖拽贴纸游乐场">' + wfTag("Frame · Playground · pad 24") +
+        '<div class="pg-bar"><span class="pg-dots"><i></i><i></i><i></i></span><span class="pg-title">playground.fig · 拖拽贴纸试试</span><button type="button" class="pg-reset" data-sticker-reset>整理归位</button></div>' +
+        '<div class="pg-board" id="pg-board">' +
+          '<span class="pg-cursor" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 1.5 13.5 7 8 8.4 5.6 14z"/></svg><b>小羊</b></span>' +
+          STICKERS.map(function (s, i) { return '<button type="button" class="sticker ' + s.c + '" data-sticker="' + i + '" style="--r:' + s.r + 'deg">' + esc(s.t) + "</button>"; }).join("") +
+        "</div>" +
+      "</div>" +
+      '<div class="hp-facts">' + wfTag("Auto Layout · H: Fill") + h.facts.map(function (x) { return '<div class="hf"><b>' + esc(x[0]) + "</b><span>" + esc(x[1]) + "</span></div>"; }).join("") + "</div>" +
+    "</section>";
+
+    var tiles = [];
+    tiles.push(projTile({ cls: "b-flag b-wendao", work: "wendao", title: "闻道之萌 AI 新能源实训平台", wf: "Auto Layout · H: Fill · span 7",
+      text: [cw.title, cw.desc, cw.kicker].concat(cw.facts || []).join(" "),
+      cover: shotCover("wendao"), chips: [["B 端 · 0-1 · 四端"], ["2026.12 上线", "s-coral"], ["AI 工作台", "s-purple"]],
+      desc: cw.desc, extra: '<div class="tags">' + (cw.facts || []).slice(0, 2).map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div>", n: screensN(cw.works || ["wendao"]) }));
+    tiles.push({ html: '<article class="card bento b-me" data-text="' + esc(r.name + " " + r.title + " 简历 状态") + '">' + wfTag("Frame · Status Card") +
+      '<div class="me-top"><button type="button" class="me-sheep" data-sheep aria-label="戳一下小羊">' + sheepSVG() + '</button><div class="me-id"><p class="me-kicker">今日状态 · Status</p><h3>' + esc(h.name) + "</h3><p>" + esc(h.title) + "</p></div></div>" +
+      '<div class="me-mood"><span class="me-label">当前心情 / 灵感状态机</span><button type="button" class="mood-btn" data-mood title="点击切换心情">' + esc(MOODS[moodIdx]) + '</button></div>' +
+      '<ul class="me-meta">' + r.meta.map(function (m) { return "<li>" + esc(m) + "</li>"; }).join("") + "</ul>" +
+      '<div class="me-cta"><button class="btn primary" data-resume>打开简历' + ARROW + '</button><button class="btn" data-tab="assets">设计资产</button></div></article>' });
+    tiles.push(projTile({ cls: "b-sq b-xbs", work: "xiaobangshou", title: "小帮手 3.0", wf: "Frame · 375 × Fill",
+      text: [cx.title, cx.desc, cx.kicker, "留存 DAU 找服务耗时"].join(" "),
+      cover: phoneCover([["assets/works/xiaobangshou-01.webp", "小帮手 3.0 首页"], ["assets/works/xiaobangshou-02.webp", "服务分类"], ["assets/works/xiaobangshou-08.webp", "个人中心 3.0"]], "tone-lime"),
+      chips: [["移动端 · 改版"], ["已上线", "s-coral"]],
+      extra: '<div class="b-metrics">' + (cx.metrics || []).map(function (m) { return "<div><b>" + esc(m[1]) + "</b><span>" + esc(m[0]) + "</span></div>"; }).join("") + "</div>", n: screensN(["xiaobangshou"]) }));
+    tiles.push(projTile({ cls: "b-sq b-shike", work: "shike", title: "石刻攀岩小程序", wf: "Frame · 375 × Fill",
+      text: [cs.title, cs.desc, cs.kicker, "售卡 约课 核销 MVP"].join(" "),
+      cover: phoneCover([["assets/works/shike-01.webp", "石刻攀岩小程序首页"], ["assets/works/shike-02.webp", "售卡 · 会员卡列表"], ["assets/works/shike-04.webp", "约课 · 课表"]], "tone-mint"),
+      chips: [["售卡 · 约课 · 核销 MVP", "s-mint"], ["概念方案 · 未上线"]],
+      desc: "为本地攀岩馆独立梳理需求、信息架构与流程，落到规范组件与核心页面。", n: screensN(["shike"]) }));
+    tiles.push(projTile({ cls: "b-sq b-meike", work: "meikejian", title: "每刻检多端检测系统", wf: "Frame · 大屏 + 移动",
+      text: [cm.title, cm.desc, cm.kicker, "受检端 扫描端 大屏端 每刻检"].join(" "),
+      cover: '<div class="b-cover fig-cover duo"><img class="duo-main" src="assets/works/meikejian-07.webp" alt="大屏端 · 数据概览" loading="lazy"><span class="phone duo-phone"><img src="assets/works/meikejian-03.webp" alt="受检端 · 检测结果" loading="lazy"></span>' + figCue() + "</div>",
+      chips: [["受检端 · 扫描端 · 大屏端"], ["已上线", "s-coral"]],
+      desc: "江苏美克 2021.06–2025.04 · 每刻检多端上线；同期皮肤 AI 检测 App 组件复用 80%+。", n: screensN(["meikejian"]) }));
+    tiles.push({ html: '<a class="card bento b-side" href="' + esc(sd.url) + '" target="_blank" rel="noopener" data-text="' + esc([sd.title, sd.desc, sd.badge].concat(sd.tags).join(" ")) + '">' + wfTag("Component · Link Card") +
+      '<div class="bs-win"><span class="pg-dots"><i></i><i></i><i></i></span><span class="bs-url">liliyang0801yy.github.io/brainfog-inspiration</span></div>' +
+      '<div class="bs-main"><div class="side-mark"><svg viewBox="0 0 24 24"><path d="M12 3.5c-3.6 0-6.5 2.6-6.5 6 0 2 1 3.6 2.5 4.7V17h8v-2.8c1.5-1.1 2.5-2.7 2.5-4.7 0-3.4-2.9-6-6.5-6z"/><path d="M9.5 20h5"/></svg></div>' +
+      '<div class="b-chips"><span class="pill s-purple">个人自建副项目</span><span class="pill s-white">' + esc(sd.badge) + "</span></div>" +
+      "<h3>" + esc(sd.title) + '</h3><p class="b-desc">' + esc(sd.desc) + '</p><div class="tags">' + sd.tags.map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div></div>" +
+      '<span class="b-go">访问站点<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></a>' });
+    tiles.push(projTile({ cls: "b-flag b-vsim", work: "wastewater", title: "AI 废水处理 & 高校虚拟仿真矩阵", wf: "Auto Layout · H: Fill · span 7",
+      text: [cv.title, cv.desc, cv.kicker, "AI 废水处理 PC VR"].concat(cv.facts || []).join(" "),
+      cover: shotCover("vsim"), chips: [["B 端 · PC + VR"], ["1 VR + 4 PC 已上线", "s-coral"], ["DCS / HUD", "s-purple"]],
+      desc: cv.desc, links: linksOf(cv.works || ["wastewater", "vsim"]), n: screensN(cv.works || ["wastewater", "vsim"]) }));
+
+    var shown = tiles.map(function (t) { return t.html || t; }).filter(function (t) { if (!q) return true; var m = t.match(/data-text="([^"]*)"/); return matchQ([m ? m[1] : ""], q); });
+    html += '<div class="sec-head bento-head"><h2>精选作品</h2><span>' + (q ? "搜索「" + esc(q) + "」· " + shown.length + " 个结果" : "点击卡片查看精选界面 · 封面小标签可切换预览不同端") + "</span></div>" +
+      (shown.length ? '<div class="bento-grid">' + shown.join("") + "</div>" : '<div class="empty">没有匹配的精选内容，试试「项目成品」里的完整列表。</div>');
+    $("#featured").innerHTML = html;
+    placeStickers();
+    syncFigTags();
+  }
+  function boardInfo() { var b = $("#pg-board"); return b ? { el: b, w: b.clientWidth, h: b.clientHeight } : null; }
+  function placeStickers() {
+    var bi = boardInfo(); if (!bi) return;
+    if (!stickerPos) stickerPos = STICKERS.map(function (s) { return [s.x, s.y]; });
+    $$(".sticker", bi.el).forEach(function (el, i) {
+      var p = stickerPos[i];
+      el.style.left = Math.round(p[0] * Math.max(0, bi.w - el.offsetWidth)) + "px";
+      el.style.top = Math.round(p[1] * Math.max(0, bi.h - el.offsetHeight)) + "px";
+    });
+  }
+  var zTop = 10, drag = null;
+  document.addEventListener("pointerdown", function (e) {
+    var el = e.target.closest && e.target.closest(".sticker"); if (!el || e.button > 0) return;
+    var bi = boardInfo(); if (!bi) return;
+    e.preventDefault();
+    var r = el.getBoundingClientRect();
+    drag = { el: el, i: +el.dataset.sticker, dx: e.clientX - r.left, dy: e.clientY - r.top, bi: bi, id: e.pointerId, moved: false };
+    el.style.zIndex = ++zTop; el.classList.add("dragging");
+    try { el.setPointerCapture(e.pointerId); } catch (x) {}
+  });
+  document.addEventListener("pointermove", function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var br = drag.bi.el.getBoundingClientRect(), el = drag.el;
+    var mx = Math.max(0, drag.bi.w - el.offsetWidth), my = Math.max(0, drag.bi.h - el.offsetHeight);
+    var x = Math.min(mx, Math.max(0, e.clientX - br.left - drag.dx - drag.bi.el.clientLeft));
+    var y = Math.min(my, Math.max(0, e.clientY - br.top - drag.dy - drag.bi.el.clientTop));
+    el.style.left = x + "px"; el.style.top = y + "px"; drag.moved = true;
+    stickerPos[drag.i] = [mx ? x / mx : 0, my ? y / my : 0];
+  });
+  function endDrag() { if (!drag) return; drag.el.classList.remove("dragging"); drag = null; }
+  document.addEventListener("pointerup", endDrag);
+  document.addEventListener("pointercancel", endDrag);
+  window.addEventListener("resize", function () { placeStickers(); });
+  function syncFigTags() {
+    $$(".fig-cover").forEach(function (cv) {
+      var img = cv.querySelector("img.shot.on") || cv.querySelector("img");
+      var tag = cv.querySelector(".fig-tag");
+      if (img && tag && img.complete && img.naturalWidth) tag.textContent = "Frame · " + img.naturalWidth + "×" + img.naturalHeight;
+    });
+  }
+  document.addEventListener("load", function (e) { if (e.target && e.target.tagName === "IMG" && e.target.closest(".fig-cover")) syncFigTags(); }, true);
+
+  /* ---------- v3 · 小羊宠物：追鼠标眼睛 + 心情状态机 ---------- */
+  var eyeRaf = 0, mouse = null;
+  function trackEyes() {
+    eyeRaf = 0; if (!mouse) return;
+    $$(".sheep-svg").forEach(function (svg) {
+      var rc = svg.getBoundingClientRect(); if (!rc.width) return;
+      var k = rc.width / 120;
+      $$(".pupil", svg).forEach(function (p) {
+        var ex = rc.left + (+p.dataset.cx) * k, ey = rc.top + (+p.dataset.cy) * k;
+        var dx = mouse[0] - ex, dy = mouse[1] - ey, d = Math.sqrt(dx * dx + dy * dy) || 1;
+        var m = Math.min(3.2, d / 40);
+        p.style.transform = "translate(" + (dx / d * m).toFixed(2) + "px," + (dy / d * m).toFixed(2) + "px)";
+      });
+    });
+  }
+  document.addEventListener("pointermove", function (e) { mouse = [e.clientX, e.clientY]; if (!eyeRaf) eyeRaf = requestAnimationFrame(trackEyes); }, { passive: true });
+  function mountSheep() { $$("[data-sheep-svg]").forEach(function (x) { if (!x.firstChild) x.innerHTML = sheepSVG(); }); }
+  function setMood(i) {
+    moodIdx = (i + MOODS.length) % MOODS.length;
+    $$("[data-mood]").forEach(function (b) { b.textContent = MOODS[moodIdx]; b.classList.remove("bounce"); void b.offsetWidth; b.classList.add("bounce"); });
+  }
+  function happy(btn) { btn.classList.remove("happy"); void btn.offsetWidth; btn.classList.add("happy"); clearTimeout(btn._h); btn._h = setTimeout(function () { btn.classList.remove("happy"); }, 1100); }
+
+  /* ---------- v3 · 一键切换画风 ---------- */
+  var MODES = { grass: "活力草地", corp: "B 端严谨", wireframe: "Figma 线框" };
+  function figToast(msg) { var t = $("#fig-toast"); if (!t) return; t.querySelector("span").textContent = msg; t.hidden = false; t.classList.remove("show"); void t.offsetWidth; t.classList.add("show"); clearTimeout(figToast._t); figToast._t = setTimeout(function () { t.classList.remove("show"); setTimeout(function () { t.hidden = true; }, 250); }, 2800); }
+  function setMode(m, silent) {
+    if (!MODES[m]) m = "grass";
+    document.documentElement.setAttribute("data-theme", m);
+    try { sessionStorage.setItem("xy-mode", m); } catch (x) {}
+    $$("[data-mode]").forEach(function (b) { var on = b.dataset.mode === m; b.classList.toggle("on", on); b.setAttribute("aria-checked", on); });
+    if (!silent) {
+      if (m === "wireframe") figToast("Figma 线框视角已开启 · 悬停卡片偷看高保真");
+      else figToast("已切换到「" + MODES[m] + "」画风");
+    }
+    requestAnimationFrame(placeStickers);
+  }
+  window.addEventListener("click", function (e) {
+    var t = e.target.closest && e.target.closest("[data-mode],[data-mood],[data-sheep],[data-sticker-reset],[data-shot]");
+    if (!t) return;
+    e.stopPropagation();
+    var ds = t.dataset;
+    if (ds.mode) return setMode(ds.mode);
+    if (t.hasAttribute("data-mood")) return setMood(moodIdx + 1);
+    if (t.hasAttribute("data-sheep")) { happy(t); return; }
+    if (t.hasAttribute("data-sticker-reset")) { stickerPos = null; var b = $("#pg-board"); if (b) { b.classList.add("resetting"); placeStickers(); setTimeout(function () { b.classList.remove("resetting"); }, 450); } return; }
+    if (ds.shot) {
+      var pr = ds.shot.split(":"), i = +pr[1], cv = t.closest(".b-cover");
+      $$(".shot", cv).forEach(function (im, k) { im.classList.toggle("on", k === i); if (k === i) im.loading = "eager"; });
+      $$("[data-shot]", cv).forEach(function (b2, k) { b2.classList.toggle("on", k === i); b2.setAttribute("aria-selected", k === i); });
+      cv.querySelector(".shot-cap").textContent = SHOTS[pr[0]][i][1];
+      return syncFigTags();
+    }
+  }, true);
 
   /* ---------- resume ---------- */
   function openResume() {
@@ -529,7 +724,6 @@
     if (t.hasAttribute("data-close")) return closeModal();
     if (t.id === "works-reset") { state.cat = "all"; state.group = null; state.child = null; state.q = ""; $("#search").value = ""; return renderWorks(); }
   });
-  $("#tree-q").addEventListener("input", function (e) { state.treeQ = e.target.value.trim(); renderTree(); });
   $("#search").addEventListener("input", function (e) { state.q = e.target.value.trim(); render(); });
   document.addEventListener("input", function (e) {
     if (!e.target) return;
@@ -552,6 +746,9 @@
     if (e.key === "/" && document.activeElement.tagName !== "INPUT") { e.preventDefault(); $("#search").focus(); }
   });
   window.addEventListener("hashchange", function () { setTab(location.hash.slice(1)); });
+
+  setMode(document.documentElement.getAttribute("data-theme"), true);
+  mountSheep();
 
   Promise.all(["data/works.json", "data/assets.json", "data/docs.json"].map(function (u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }))
     .then(function (r) {
