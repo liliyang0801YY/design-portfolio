@@ -733,22 +733,28 @@
   var moodIdx = 0;
   var ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   function sheepSVG() {
-    var wool = [[34, 58, 17], [46, 38, 17], [66, 34, 17], [84, 48, 17], [88, 68, 16], [72, 84, 16], [48, 84, 16], [32, 74, 15], [60, 60, 26]];
-    var c = function (fill, stroke) { return wool.map(function (w) { return '<circle cx="' + w[0] + '" cy="' + w[1] + '" r="' + w[2] + '"' + (stroke ? ' fill="none" stroke="#142119" stroke-width="5"' : ' fill="' + fill + '"') + "/>"; }).join(""); };
-    return '<svg class="sheep-svg" viewBox="0 0 120 112" aria-hidden="true">' +
-      '<rect x="46" y="92" width="8" height="15" rx="4" fill="#142119"/><rect x="66" y="92" width="8" height="15" rx="4" fill="#142119"/>' +
-      c(null, true) + c("#FFFFFF") +
-      '<ellipse cx="38" cy="62" rx="9" ry="5" transform="rotate(-24 38 62)" fill="#142119"/><ellipse cx="82" cy="62" rx="9" ry="5" transform="rotate(24 82 62)" fill="#142119"/>' +
-      '<rect x="40" y="46" width="40" height="44" rx="19" fill="#142119"/>' +
-      '<g class="eyes-open"><circle cx="52" cy="62" r="7" fill="#FFFFFF"/><circle cx="68" cy="62" r="7" fill="#FFFFFF"/>' +
-      '<circle class="pupil" data-cx="52" data-cy="62" cx="52" cy="62" r="3.4" fill="#142119"/><circle class="pupil" data-cx="68" data-cy="62" cx="68" cy="62" r="3.4" fill="#142119"/></g>' +
-      '<g class="eyes-happy" fill="none" stroke="#FAF9F5" stroke-width="2.6" stroke-linecap="round"><path d="M46.5 63.5q5.5-6 11 0"/><path d="M62.5 63.5q5.5-6 11 0"/></g>' +
-      '<circle cx="47" cy="74" r="2.6" fill="#FF5E3A"/><circle cx="73" cy="74" r="2.6" fill="#FF5E3A"/>' +
-      '<path class="mouth" d="M56.5 77.5q3.5 2.6 7 0" fill="none" stroke="#FAF9F5" stroke-width="2.2" stroke-linecap="round"/>' +
-      '<path class="mouth-happy" d="M54 76q6 6.5 12 0" fill="#FF5E3A" stroke="#FAF9F5" stroke-width="2" stroke-linejoin="round"/>' +
-      '<g transform="rotate(-14 62 30)"><ellipse cx="62" cy="31" rx="24" ry="9" fill="#B8F227" stroke="#142119" stroke-width="3"/><path d="M40 33.5q22 7 44 0" fill="none" stroke="#2CE68B" stroke-width="3.4"/><circle cx="62" cy="21" r="3.6" fill="#142119"/></g>' +
-      "</svg>";
+    return '<svg xmlns="http://www.w3.org/2000/svg" class="sheep-svg" viewBox="0 0 120 112" aria-hidden="true"><rect x="45" y="92" width="8" height="15" rx="4" fill="#142119"/><rect x="67" y="92" width="8" height="15" rx="4" fill="#142119"/><ellipse cx="24" cy="62" rx="13" ry="6" transform="rotate(-24 24 62)" fill="#142119"/><ellipse cx="96" cy="62" rx="13" ry="6" transform="rotate(24 96 62)" fill="#142119"/><path class="vl-wool" d="M 60 28 C 68.84 20.78 74.72 22.69 77.63 33.73 C 89.03 33.09 92.67 38.09 88.53 48.73 C 98.13 54.91 98.13 61.09 88.53 67.27 C 92.67 77.91 89.03 82.91 77.63 82.27 C 74.72 93.31 68.84 95.22 60 88 C 51.16 95.22 45.28 93.31 42.37 82.27 C 30.97 82.91 27.33 77.91 31.47 67.27 C 21.87 61.09 21.87 54.91 31.47 48.73 C 27.33 38.09 30.97 33.09 42.37 33.73 C 45.28 22.69 51.16 20.78 60 28 Z" fill="#FFFFFF" stroke="#142119" stroke-width="3.2" stroke-linejoin="round"/><path d="M60 42c8.5 0 14 6 14 15.5v7c0 9.5-6 15.5-14 15.5s-14-6-14-15.5v-7C46 48 51.5 42 60 42z" fill="#142119"/><g class="eyes-open"><circle cx="53.5" cy="58" r="5.6" fill="#FFFFFF"/><circle cx="66.5" cy="58" r="5.6" fill="#FFFFFF"/><circle class="pupil" data-cx="53.5" data-cy="58" cx="53.5" cy="58" r="2.8" fill="#142119"/><circle class="pupil" data-cx="66.5" data-cy="58" cx="66.5" cy="58" r="2.8" fill="#142119"/></g><g class="eyes-happy" fill="none" stroke="#FAF9F5" stroke-width="2.4" stroke-linecap="round"><path d="M49 59.5q4.5-5 9 0"/><path d="M62 59.5q4.5-5 9 0"/></g><circle cx="49.5" cy="68" r="2.2" fill="#FF5E3A"/><circle cx="70.5" cy="68" r="2.2" fill="#FF5E3A"/><path class="mouth" d="M56.5 70.5q3.5 2.6 7 0" fill="none" stroke="#FAF9F5" stroke-width="2" stroke-linecap="round"/><path class="mouth-happy" d="M54.5 69.5q5.5 6 11 0" fill="#FF5E3A" stroke="#FAF9F5" stroke-width="1.8" stroke-linejoin="round"/><path class="vl-hline" d="M51.16 20.78 L60 28 L68.84 20.78" fill="none" stroke-width="1.8" stroke-linecap="round"/><circle class="vl-hdot" cx="68.84" cy="20.78" r="3" fill="#FFFFFF" stroke-width="1.8"/><circle class="vl-hdot" cx="51.16" cy="20.78" r="3" fill="#FFFFFF" stroke-width="1.8"/><rect class="vl-node vl-node-on" x="56.4" y="24.4" width="7.2" height="7.2" stroke-width="2"/><rect class="vl-node" x="74.53" y="30.63" width="6.2" height="6.2" stroke-width="2"/><rect class="vl-node" x="85.43" y="45.63" width="6.2" height="6.2" stroke-width="2"/><rect class="vl-node" x="85.43" y="64.17" width="6.2" height="6.2" stroke-width="2"/><rect class="vl-node" x="74.53" y="79.17" width="6.2" height="6.2" stroke-width="2"/><rect class="vl-node" x="56.9" y="84.9" width="6.2" height="6.2" stroke-width="2"/><rect class="vl-node" x="39.27" y="79.17" width="6.2" height="6.2" stroke-width="2"/><rect class="vl-node" x="28.37" y="64.17" width="6.2" height="6.2" stroke-width="2"/><rect class="vl-node" x="28.37" y="45.63" width="6.2" height="6.2" stroke-width="2"/><rect class="vl-node" x="39.27" y="30.63" width="6.2" height="6.2" stroke-width="2"/></svg>';
   }
+  function workById(id) { return items().filter(function (x) { return x.id === id; })[0]; }
+  /* ---------- v3 · 小羊草地：Hero 游乐场 + Bento ---------- */
+  var STICKERS = [
+    { t: "#8年老司机", c: "s-lime", x: 0.04, y: 0.06, r: -3 },
+    { t: "#AI产品×UI", c: "s-purple", x: 0.56, y: 0.05, r: 2 },
+    { t: "#0-1产品与设计", c: "s-mint", x: 0.96, y: 0.14, r: -2.5 },
+    { t: "#AI重度玩家", c: "s-white", x: 0.06, y: 0.44, r: 2.5 },
+    { t: "#石刻攀岩", c: "s-coral", x: 0.52, y: 0.46, r: -2 },
+    { t: "#VR交互", c: "s-lime", x: 0.94, y: 0.52, r: 3 },
+    { t: "#设计系统控", c: "s-white", x: 0.16, y: 0.88, r: -1.5 },
+    { t: "#正在找有趣的机会", c: "s-ink", x: 0.94, y: 0.9, r: 2 }
+  ];
+  var stickerPos = null;
+  var SHOTS = {
+    wendao: [["门户", "门户端 · 首页", "assets/works-v4/wendao-portal/01.webp"], ["教师", "教师端 · 工作台", "assets/works-v4/wendao-teacher/04.webp"], ["学生", "学生端 · 实训项目首页", "assets/works-v4/wendao-student/01.webp"], ["管理", "管理端 · 工作台", "assets/works-v4/wendao-admin/01.webp"]],
+    vsim: [["VR 首页", "基于 VR 眼镜的 A/O 污水处理工艺仿真教学系统 · 首页", "assets/works-v4/vsim-wastewater/01.webp"], ["DCS 中控", "A/O 污水处理 · DCS 监控画面", "assets/works-v4/vsim-wastewater/04.webp"], ["仿真矩阵", "钢铁连铸过程虚拟仿真 · 首页", "assets/works-v4/vsim-steel/03.webp"]]
+  };
+  var MOODS = ["💡 正在画 AI 交互", "🧗 准备去攀岩", "☕ 咖啡续命中", "🧩 整理组件库中", "🐱 撸鸡腿充电中"];
+  var moodIdx = 0;
+  var ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   function workById(id) { return items().filter(function (x) { return x.id === id; })[0]; }
   function caseOf(id) { return DATA.works.featured.cases.filter(function (c) { return c.id === id; })[0] || {}; }
   function screensN(ids) { return ids.map(workById).filter(Boolean).reduce(function (a, w) { return a + (w.screens || []).length; }, 0); }
@@ -1179,7 +1185,7 @@
   setMode(document.documentElement.getAttribute("data-theme"), true);
   mountSheep();
 
-  Promise.all(["data/works.json", "data/assets.json", "data/docs.json", "data/portfolio.json"].map(function (u) { return u + "?v=20261218v7"; }).map(function (u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }))
+  Promise.all(["data/works.json", "data/assets.json", "data/docs.json", "data/portfolio.json"].map(function (u) { return u + "?v=20261218v8"; }).map(function (u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }))
     .then(function (r) {
       DATA.works = r[0]; DATA.assets = r[1]; DATA.docs = r[2]; DATA.pf = r[3];
       setTab(location.hash.slice(1) || "featured");
