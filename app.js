@@ -72,7 +72,7 @@
   function workCard(it) {
     var n = (it.screens || []).length;
     return '<article class="card work-card" tabindex="0" role="button" data-work="' + esc(it.id) + '" aria-label="查看 ' + esc(it.title) + '">' +
-      '<span class="wf-tag" aria-hidden="true">Frame · Card</span><div class="thumb-wrap' + (coverOf(it).indexOf("<img") === 0 ? " fig-cover" : "") + '">' + coverOf(it) + (coverOf(it).indexOf("<img") === 0 ? figCue() : "") +
+      '<div class="thumb-wrap' + (coverOf(it).indexOf("<img") === 0 ? " fig-cover" : "") + '">' + coverOf(it) +
         '<div class="badge-row"><span class="badge ' + CATC[it.category] + '">' + esc(catLabel(it.category)) + "</span>" + (it.status ? '<span class="badge">' + esc(it.status) + "</span>" : "") + "</div>" +
         (n ? '<span class="badge dark screen-n">' + n + " 屏</span>" : "") +
       "</div>" +
@@ -143,7 +143,6 @@
     intro.textContent = state.cat === "all" && !state.group ? DATA.works.profile.summary + "。" : "";
     intro.hidden = !intro.textContent;
     $("#works-grid").innerHTML = list.map(workCard).join("");
-    syncFigTags(); mountSheep();
     var empty = $("#works-empty");
     empty.hidden = list.length > 0;
     if (!list.length) {
@@ -161,7 +160,19 @@
     return a;
   }
   function openWork(id) {
-    var it = items().filter(function (x) { return x.id === id; })[0]; if (!it) return;
+    var it = items().filter(function (x) { return x.id === id; })[0];
+    if (!it && (id === "wendao" || id === "vsim")) {
+      var pref = id === "wendao" ? "wendao-" : "vsim-";
+      var grp = items().filter(function (x) { return x.id.indexOf(pref) === 0; });
+      if (grp.length) {
+        var allSc = [];
+        grp.forEach(function (g) { (g.screens || []).forEach(function (s) { allSc.push({ no: (allSc.length + 1 < 10 ? "0" : "") + (allSc.length + 1), label: s.label, pageType: s.pageType || g.title, image: s.image }); }); });
+        it = id === "wendao"
+          ? { id: "wendao", category: "B", group: "闻道之萌 AI 新能源实训平台", title: "闻道之萌 AI 新能源实训平台（0-1 全端合集）", subtitle: "原型图 + 教师端 + 学生端 + 管理端", role: "产品设计 + UI 设计", timeline: "2025.11 – 2026.12", status: "已上线", curation: "共 " + allSc.length + " 屏精选界面", summary: "0-1 兼任产品与 UI，覆盖原型图、门户/教师/学生/管理多端工作流与 RBAC 权限体系。", tags: ["B 端 0-1", "AI 教学", "产品+UI"], colors: ["#0D9488", "#2563EB", "#10B981", "#142119"], screens: allSc }
+          : { id: "vsim", category: "B", group: "虚拟仿真实训平台", title: "高校虚拟仿真实训平台（5 套合集）", subtitle: "A/O 污水处理 VR、钢铁连铸、冷库、集成电路封装、AI+氢燃料无人机", role: "UI / 交互设计", timeline: "2025 – 2026", status: "5 套已上线", curation: "共 " + allSc.length + " 屏精选界面", summary: "5 套高校工业与环保虚拟仿真教学系统完整合集，覆盖 VR 沉浸界面、DCS 中控与三维实训 HUD。", tags: ["虚拟仿真", "VR / HUD", "已上线"], colors: ["#0D9488", "#0EA5E9", "#EA580C", "#0F172A"], screens: allSc };
+      }
+    }
+    if (!it) return;
     gal = { it: it, pages: pages(it), idx: 0, zoom: false };
     renderGallery(); openModal(); $("#modal").classList.add("gallery-mode");
   }
@@ -172,7 +183,7 @@
     if (!ps.length) {
       stage = '<div class="gcanvas ph-canvas">' + placeholder(it, true) + '</div><div class="gcaption"><span>00 · 项目封面</span><span>' + PENDING + "</span></div>";
     } else {
-      var thumbs = ps.map(function (s, i) { return '<button class="gthumb ' + (i === gal.idx ? "active" : "") + '" data-gidx="' + i + '"><span class="gthumb-img"><img src="' + esc(s.image) + '" alt="' + esc(s.label) + '"></span><span class="gthumb-lb"><b>' + esc(s.no) + "</b>" + esc(s.label) + "</span></button>"; }).join("");
+      var thumbs = ps.map(function (s, i) { return '<button class="gthumb ' + (i === gal.idx ? "active" : "") + '" data-gidx="' + i + '" title="' + esc(s.no + " · " + s.label) + '"><span class="gthumb-img"><img src="' + esc(s.image) + '" alt="' + esc(s.label) + '"></span><span class="gthumb-lb"><b>' + esc(s.no) + "</b>" + esc(s.label) + "</span></button>"; }).join("");
       stage = '<div class="gcanvas' + (gal.zoom ? " zoom" : "") + '" id="gcanvas"><img id="gimg" src="' + esc(p.image) + '" alt="' + esc(it.title + " · " + p.label) + '"></div>' +
         (multi ? '<button class="gnav prev" data-gstep="-1" aria-label="上一页"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><button class="gnav next" data-gstep="1" aria-label="下一页"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>' : "") +
         '<div class="gcaption"><span>' + esc(p.no) + " · " + esc(p.label) + (p.pageType ? " · " + esc(p.pageType) : "") + "</span><span>" + (gal.idx + 1) + " / " + ps.length + (multi ? " · 点击图片放大，← → 切换" : " · 点击图片放大") + "</span></div>" +
@@ -420,17 +431,19 @@
   function workById(id) { return items().filter(function (x) { return x.id === id; })[0]; }
   /* ---------- v3 · 小羊草地：Hero 游乐场 + Bento ---------- */
   var STICKERS = [
-    { t: "#8年老司机", c: "s-lime", x: 0.04, y: 0.08, r: -3 },
-    { t: "#AI重度玩家", c: "s-purple", x: 0.86, y: 0.04, r: 2.5 },
-    { t: "#石刻攀岩", c: "s-coral", x: 0.62, y: 0.42, r: -2 },
-    { t: "#VR交互", c: "s-mint", x: 0.08, y: 0.5, r: 3 },
-    { t: "#设计系统控", c: "s-white", x: 0.3, y: 0.92, r: -1.5 },
-    { t: "#正在找有趣的机会", c: "s-ink", x: 0.98, y: 0.9, r: 2 }
+    { t: "#8年老司机", c: "s-lime", x: 0.04, y: 0.06, r: -3 },
+    { t: "#AI产品×UI", c: "s-purple", x: 0.56, y: 0.05, r: 2 },
+    { t: "#0-1产品与设计", c: "s-mint", x: 0.96, y: 0.14, r: -2.5 },
+    { t: "#AI重度玩家", c: "s-white", x: 0.06, y: 0.44, r: 2.5 },
+    { t: "#石刻攀岩", c: "s-coral", x: 0.52, y: 0.46, r: -2 },
+    { t: "#VR交互", c: "s-lime", x: 0.94, y: 0.52, r: 3 },
+    { t: "#设计系统控", c: "s-white", x: 0.16, y: 0.88, r: -1.5 },
+    { t: "#正在找有趣的机会", c: "s-ink", x: 0.94, y: 0.9, r: 2 }
   ];
   var stickerPos = null;
   var SHOTS = {
-    wendao: [["门户", "门户首页", "assets/works/wendao-01.webp"], ["教师", "教师工作台", "assets/works/wendao-04.webp"], ["学生", "实训工作台 · AI 助手", "assets/works/wendao-08.webp"], ["管理", "用户与权限管理", "assets/works/wendao-10.webp"]],
-    vsim: [["PC", "废水处理 · DCS 中控画面", "assets/works/wastewater-04.webp"], ["VR", "废水处理 · VR 沉浸设备运行", "assets/works/wastewater-09.webp"], ["仿真矩阵", "炼钢连铸 · 操作实训", "assets/works/vsim-02.webp"]]
+    wendao: [["门户", "门户端 · 首页", "assets/works-v4/wendao-portal/01.webp"], ["教师", "教师端 · 工作台", "assets/works-v4/wendao-teacher/04.webp"], ["学生", "学生端 · 实训项目首页", "assets/works-v4/wendao-student/01.webp"], ["管理", "管理端 · 工作台", "assets/works-v4/wendao-admin/01.webp"]],
+    vsim: [["VR 首页", "基于 VR 眼镜的 A/O 污水处理工艺仿真教学系统 · 首页", "assets/works-v4/vsim-wastewater/01.webp"], ["DCS 中控", "A/O 污水处理 · DCS 监控画面", "assets/works-v4/vsim-wastewater/04.webp"], ["仿真矩阵", "钢铁连铸过程虚拟仿真 · 首页", "assets/works-v4/vsim-steel/03.webp"]]
   };
   var MOODS = ["💡 正在画 AI 交互", "🧗 准备去攀岩", "☕ 咖啡续命中", "🧩 整理组件库中", "🐱 撸鸡腿充电中"];
   var moodIdx = 0;
@@ -452,30 +465,34 @@
       '<g transform="rotate(-14 62 30)"><ellipse cx="62" cy="31" rx="24" ry="9" fill="#B8F227" stroke="#142119" stroke-width="3"/><path d="M40 33.5q22 7 44 0" fill="none" stroke="#2CE68B" stroke-width="3.4"/><circle cx="62" cy="21" r="3.6" fill="#142119"/></g>' +
       "</svg>";
   }
-  function figCue() { return '<span class="fig-frame" aria-hidden="true"><i class="fa f-tl"></i><i class="fa f-tr"></i><i class="fa f-bl"></i><i class="fa f-br"></i><em class="fig-tag">Frame</em></span>'; }
-  function wfTag(t) { return '<span class="wf-tag" aria-hidden="true">' + esc(t) + "</span>"; }
+  function workById(id) { return items().filter(function (x) { return x.id === id; })[0]; }
   function caseOf(id) { return DATA.works.featured.cases.filter(function (c) { return c.id === id; })[0] || {}; }
-  function shotCover(key, workId) {
-    var a = SHOTS[key];
-    return '<div class="b-cover fig-cover shots">' + a.map(function (s, i) { return '<img class="shot' + (i ? "" : " on") + '" src="' + esc(s[2]) + '" alt="' + esc(s[1]) + '" loading="' + (i ? "lazy" : "eager") + '">'; }).join("") + figCue() +
-      '<div class="mini-tabs" role="tablist" aria-label="切换预览">' + a.map(function (s, i) { return '<button type="button" role="tab" class="' + (i ? "" : "on") + '" aria-selected="' + (!i) + '" data-shot="' + key + ":" + i + '">' + esc(s[0]) + "</button>"; }).join("") + "</div>" +
-      '<span class="shot-cap">' + esc(a[0][1]) + "</span></div>";
-  }
-  function phoneCover(imgs, tone) {
-    return '<div class="b-cover fig-cover phones ' + (imgs.length === 2 ? "pair " : "") + tone + '">' + imgs.map(function (s, i) { return '<span class="phone p' + i + '"><img src="' + esc(s[0]) + '" alt="' + esc(s[1]) + '" loading="lazy"></span>'; }).join("") + figCue() + "</div>";
-  }
   function screensN(ids) { return ids.map(workById).filter(Boolean).reduce(function (a, w) { return a + (w.screens || []).length; }, 0); }
   function linksOf(ids) { return '<div class="case-links">' + ids.map(workById).filter(Boolean).map(function (w) { return '<button class="case-link" data-work="' + esc(w.id) + '">' + esc(w.title.replace(/（.*?）/g, "")) + " · " + (w.screens || []).length + ' 屏<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>'; }).join("") + "</div>"; }
-  function chipsOf(list) { return '<div class="b-chips">' + list.map(function (x) { return '<span class="pill ' + (x[1] || "") + '">' + esc(x[0]) + "</span>"; }).join("") + "</div>"; }
+  function shotCover(k) {
+    var list = SHOTS[k];
+    return '<div class="b-cover fig-cover shots">' +
+      list.map(function (s, i) { return '<img class="shot' + (i ? "" : " on") + '" src="' + s[2] + '" alt="' + esc(s[1]) + '"' + (i ? ' loading="lazy"' : "") + ">"; }).join("") +
+      '<div class="mini-tabs" role="tablist">' + list.map(function (s, i) { return '<button type="button" role="tab" aria-selected="' + (!i) + '" class="' + (i ? "" : "on") + '" data-shot="' + k + ":" + i + '">' + esc(s[0]) + "</button>"; }).join("") + "</div>" +
+      '<span class="shot-cap">' + esc(list[0][1]) + "</span></div>";
+  }
+  function phoneCover(imgs, tone) {
+    var list = Array.isArray(imgs) ? imgs : [[imgs, ""]];
+    return '<div class="b-cover fig-cover phones ' + (tone || "") + (list.length > 1 ? " pair" : "") + '">' +
+      list.map(function (p, i) { return '<div class="phone p' + i + '"><img src="' + p[0] + '" alt="' + esc(p[1]) + '" loading="lazy"></div>'; }).join("") +
+      "</div>";
+  }
   function projTile(o) {
-    return '<article class="card bento ' + o.cls + '" tabindex="0" role="button" data-work="' + esc(o.work) + '" aria-label="查看 ' + esc(o.title) + '" data-text="' + esc(o.text) + '">' +
-      wfTag(o.wf) + o.cover +
-      '<div class="b-body">' + chipsOf(o.chips) + "<h3>" + esc(o.title) + "</h3>" + (o.desc ? '<p class="b-desc">' + esc(o.desc) + "</p>" : "") + (o.extra || "") +
-      '<div class="b-foot"><span class="b-n">' + o.n + " 屏精选界面</span>" + (o.links || '<span class="b-go">查看界面' + ARROW + "</span>") + "</div></div></article>";
+    return '<article class="card bento ' + o.cls + '" tabindex="0" role="button" data-work="' + esc(o.work) + '" data-text="' + esc(o.text) + '" aria-label="查看 ' + esc(o.title) + '">' +
+      o.cover + '<div class="b-body"><div class="b-chips">' + o.chips.map(function (c) { return '<span class="pill ' + (c[1] || "s-white") + '">' + esc(c[0]) + "</span>"; }).join("") + "</div>" +
+      "<h3>" + esc(o.title) + "</h3>" + (o.desc ? '<p class="b-desc">' + esc(o.desc) + "</p>" : "") + (o.extra || "") +
+      '<div class="b-foot"><span class="b-count">' + o.n + " 屏精选界面</span>" +
+        (o.links ? '<div class="b-links">' + o.links + "</div>" : '<span class="b-go">查看界面' + ARROW + "</span>") +
+      "</div></div></article>";
   }
   function renderFeatured() {
     var f = DATA.works.featured, h = f.hero, r = DATA.works.resume, q = state.q;
-    var cw = caseOf("case-wendao"), cv = caseOf("case-vsim"), cx = caseOf("case-xbs"), cm = caseOf("case-meike"), cs = caseOf("case-shike"), sd = f.side;
+    var cw = caseOf("case-wendao"), cv = caseOf("case-vsim"), cm = caseOf("case-meike"), cs = caseOf("case-shike"), sd = f.side;
     var html = '<section class="hero-play">' +
       '<div class="hp-text">' +
         '<p class="hp-kicker"><span class="pill s-ink">Portfolio · 2018 — 2026</span><span class="pill s-coral">开放新机会</span></p>' +
@@ -485,52 +502,59 @@
         '<p class="hp-intro">' + esc(h.intro) + "</p>" +
         '<div class="hero-cta"><button class="btn primary pf-jump" data-pf-jump>浏览 48 页完整作品集 ↓</button><button class="btn" data-tab="works">项目成品' + ARROW + '</button><button class="btn" data-resume>查看在线简历</button></div>' +
       "</div>" +
-      '<div class="playground" id="playground" aria-label="可拖拽贴纸游乐场">' + wfTag("Frame · Playground · pad 24") +
+      '<div class="playground" id="playground" aria-label="可拖拽贴纸游乐场">' +
         '<div class="pg-bar"><span class="pg-dots"><i></i><i></i><i></i></span><span class="pg-title">playground.fig · 拖拽贴纸试试</span><button type="button" class="pg-reset" data-sticker-reset>整理归位</button></div>' +
         '<div class="pg-board" id="pg-board">' +
-          '<span class="pg-cursor" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 1.5 13.5 7 8 8.4 5.6 14z"/></svg><b>小羊</b></span>' +
+          '<span class="pg-cursor" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 1.5 13.5 7 8 8.4 5.6 14z"/></svg><b>杨丽</b></span>' +
           STICKERS.map(function (s, i) { return '<button type="button" class="sticker ' + s.c + '" data-sticker="' + i + '" style="--r:' + s.r + 'deg">' + esc(s.t) + "</button>"; }).join("") +
         "</div>" +
       "</div>" +
-      '<div class="hp-facts">' + wfTag("Auto Layout · H: Fill") + h.facts.map(function (x) { return '<div class="hf"><b>' + esc(x[0]) + "</b><span>" + esc(x[1]) + "</span></div>"; }).join("") + "</div>" +
+      '<div class="hp-facts">' + h.facts.map(function (x) { return '<div class="hf"><b>' + esc(x[0]) + "</b><span>" + esc(x[1]) + "</span></div>"; }).join("") + "</div>" +
     "</section>";
 
     var tiles = [];
-    tiles.push(projTile({ cls: "b-flag b-wendao", work: "wendao", title: "闻道之萌 AI 新能源实训平台", wf: "Auto Layout · H: Fill · span 7",
+    // Row 1: 闻道之萌 (7 cols) + 个人状态卡 (5 cols)
+    tiles.push(projTile({ cls: "b-flag b-wendao", work: "wendao", title: "闻道之萌 AI 新能源实训平台",
       text: [cw.title, cw.desc, cw.kicker].concat(cw.facts || []).join(" "),
       cover: shotCover("wendao"), chips: [["B 端 · 0-1 · 四端"], ["2026.12 上线", "s-coral"], ["AI 工作台", "s-purple"]],
-      desc: cw.desc, extra: '<div class="tags">' + (cw.facts || []).slice(0, 2).map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div>", n: screensN(cw.works || ["wendao"]) }));
-    tiles.push({ html: '<article class="card bento b-me" data-text="' + esc(r.name + " " + r.title + " 简历 状态") + '">' + wfTag("Frame · Status Card") +
-      '<div class="me-top"><button type="button" class="me-sheep" data-sheep aria-label="戳一下小羊">' + sheepSVG() + '</button><div class="me-id"><p class="me-kicker">今日状态 · Status</p><h3>' + esc(h.name) + "</h3><p>" + esc(h.title) + "</p></div></div>" +
+      desc: cw.desc, extra: '<div class="tags">' + (cw.facts || []).slice(0, 2).map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div>", n: screensN(cw.works || ["wendao-proto", "wendao-teacher", "wendao-student", "wendao-admin"]) }));
+    tiles.push({ html: '<article class="card bento b-me" data-text="' + esc(r.name + " " + r.title + " 简历 状态 设计 产品 AIGC") + '">' +
+      '<div class="me-top"><button type="button" class="me-sheep" data-sheep aria-label="戳一下宠物">' + sheepSVG() + '</button><div class="me-id"><p class="me-kicker">今日状态 · Status</p><h3>' + esc(h.name) + "</h3><p>" + esc(h.title) + "</p></div></div>" +
       '<div class="me-mood"><span class="me-label">当前心情 / 灵感状态机</span><button type="button" class="mood-btn" data-mood title="点击切换心情">' + esc(MOODS[moodIdx]) + '</button></div>' +
       '<ul class="me-meta">' + r.meta.map(function (m) { return "<li>" + esc(m) + "</li>"; }).join("") + "</ul>" +
-      '<div class="me-stats"><div><b>8 年</b><span>B/C 端设计经验</span></div><div><b>48 页</b><span>完整作品集</span></div><div><b>4 端</b><span>0-1 AI 教学平台</span></div></div>' +
-      '<div class="me-cta"><button class="btn primary" data-resume>打开简历' + ARROW + '</button><button class="btn" data-pf-jump>看 48 页作品集 ↓</button></div></article>' });
-    tiles.push(projTile({ cls: "b-sq b-xbs", work: "xiaobangshou", title: "小帮手 3.0", wf: "Frame · 375 × Fill",
-      text: [cx.title, cx.desc, cx.kicker, "留存 DAU 找服务耗时"].join(" "),
-      cover: phoneCover([["assets/works/xiaobangshou-01.webp", "小帮手 3.0 首页"], ["assets/works/xiaobangshou-08.webp", "个人中心 3.0"]], "tone-lime"),
-      chips: [["移动端 · 改版"], ["已上线", "s-coral"]],
-      extra: '<div class="b-metrics">' + (cx.metrics || []).map(function (m) { return "<div><b>" + esc(m[1]) + "</b><span>" + esc(m[0]) + "</span></div>"; }).join("") + "</div>", n: screensN(["xiaobangshou"]) }));
-    tiles.push(projTile({ cls: "b-sq b-shike", work: "shike", title: "石刻攀岩小程序", wf: "Frame · 375 × Fill",
+      '<div class="me-stats"><div><b>UI 设计</b><span>设计系统与多端高保真</span></div><div><b>AI 产品 0-1</b><span>需求梳理 · 原型 · 落地</span></div><div><b>AIGC 工作流</b><span>图标 · 插画 · 视觉赋能</span></div></div>' +
+      '<div class="me-cta"><button class="btn primary" data-resume>打开简历' + ARROW + '</button><button class="btn" data-pf-jump>看完整作品集 ↓</button></div></article>' });
+
+    // Row 2 (图一 — exact 3 side-by-side cards): 1. 石刻攀岩小程序  2. 污水处理虚拟仿真  3. 每刻检
+    tiles.push(projTile({ cls: "b-sq b-shike", work: "shike", title: "石刻攀岩小程序",
       text: [cs.title, cs.desc, cs.kicker, "售卡 约课 核销 MVP"].join(" "),
       cover: phoneCover([["assets/works/shike-01.webp", "石刻攀岩小程序首页"], ["assets/works/shike-05.webp", "课程详情 · 约课"]], "tone-mint"),
       chips: [["售卡 · 约课 · 核销 MVP", "s-mint"], ["概念方案 · 未上线"]],
-      desc: "为本地攀岩馆独立梳理需求、信息架构与流程，落到规范组件与核心页面。", n: screensN(["shike"]) }));
-    tiles.push(projTile({ cls: "b-sq b-meike", work: "meikejian", title: "每刻检多端检测系统", wf: "Frame · 大屏 + 移动",
+      desc: "为本地攀岩馆独立梳理需求与核心交易链路，落地高保真小程序核心页面与视觉规范。", n: screensN(["shike"]) }));
+    tiles.push(projTile({ cls: "b-sq b-ww", work: "vsim-wastewater", title: "基于VR眼镜的A/O污水处理工艺仿真教学系统",
+      text: "污水处理虚拟仿真 A/O VR 眼镜 DCS 中控 环境工程 仿真教学",
+      cover: '<div class="b-cover fig-cover bleed"><img src="assets/works-v4/vsim-wastewater/01.webp" alt="基于VR眼镜的A/O污水处理工艺仿真教学系统 · 首页" loading="lazy"><span class="bleed-cap">VR 污水处理 · 系统首页</span></div>',
+      chips: [["虚拟仿真 · VR / PC"], ["已上线", "s-coral"]],
+      desc: "面向环境工程专业的 A/O 污水处理全流程仿真教学，覆盖工艺建模、DCS 中控与 VR 沉浸实训考核。", n: screensN(["vsim-wastewater"]) }));
+    tiles.push(projTile({ cls: "b-sq b-meike", work: "meikejian", title: "每刻检多端检测系统",
       text: [cm.title, cm.desc, cm.kicker, "受检端 扫描端 大屏端 每刻检"].join(" "),
-      cover: '<div class="b-cover fig-cover bleed"><img src="assets/works/meikejian-07.webp" alt="每刻检 · 大屏端数据概览" loading="lazy"><span class="bleed-cap">大屏端 · 数据概览</span>' + figCue() + "</div>",
+      cover: '<div class="b-cover fig-cover bleed"><img src="assets/works-v4/meikejian/13.webp" alt="每刻检 · 数据概览大屏" loading="lazy"><span class="bleed-cap">大屏端 · 数据概览</span></div>',
       chips: [["受检端 · 扫描端 · 大屏端"], ["已上线", "s-coral"]],
-      desc: "江苏美克 2021.06–2025.04 · 每刻检多端上线；同期皮肤 AI 检测 App 组件复用 80%+。", n: screensN(["meikejian"]) }));
-    tiles.push({ html: '<a class="card bento b-side" href="' + esc(sd.url) + '" target="_blank" rel="noopener" data-text="' + esc([sd.title, sd.desc, sd.badge].concat(sd.tags).join(" ")) + '">' + wfTag("Component · Link Card") +
+      desc: "江苏美克 2021.06–2025.04 · 负责受检端、扫描端与实时数据大屏多端检测系统设计与上线。", n: screensN(["meikejian"]) }));
+
+    // Row 3 (图二): 脑雾灵感库 (5 cols) + 虚拟仿真大卡 (7 cols, default cover = VR A/O 污水处理首页!)
+    tiles.push({ html: '<a class="card bento b-side" href="' + esc(sd.url) + '" target="_blank" rel="noopener" data-text="' + esc([sd.title, sd.desc, sd.badge].concat(sd.tags).join(" ")) + '">' +
       '<div class="bs-win"><span class="pg-dots"><i></i><i></i><i></i></span><span class="bs-url">liliyang0801yy.github.io/brainfog-inspiration</span></div>' +
       '<div class="bs-main"><div class="side-mark"><svg viewBox="0 0 24 24"><path d="M12 3.5c-3.6 0-6.5 2.6-6.5 6 0 2 1 3.6 2.5 4.7V17h8v-2.8c1.5-1.1 2.5-2.7 2.5-4.7 0-3.4-2.9-6-6.5-6z"/><path d="M9.5 20h5"/></svg></div>' +
       '<div class="b-chips"><span class="pill s-purple">个人自建副项目</span><span class="pill s-white">' + esc(sd.badge) + "</span></div>" +
       "<h3>" + esc(sd.title) + '</h3><p class="b-desc">' + esc(sd.desc) + '</p><div class="tags">' + sd.tags.map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div></div>" +
       '<span class="b-go">访问站点<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></a>' });
-    tiles.push(projTile({ cls: "b-flag b-vsim", work: "wastewater", title: "AI 废水处理 & 高校虚拟仿真矩阵", wf: "Auto Layout · H: Fill · span 7",
-      text: [cv.title, cv.desc, cv.kicker, "AI 废水处理 PC VR"].concat(cv.facts || []).join(" "),
-      cover: shotCover("vsim"), chips: [["B 端 · PC + VR"], ["1 VR + 4 PC 已上线", "s-coral"], ["DCS / HUD", "s-purple"]],
-      desc: cv.desc, links: linksOf(cv.works || ["wastewater", "vsim"]), n: screensN(cv.works || ["wastewater", "vsim"]) }));
+    tiles.push(projTile({ cls: "b-flag b-vsim", work: "vsim-wastewater", title: "基于VR眼镜的A/O污水处理工艺仿真 & 虚拟仿真矩阵",
+      text: [cv.title, cv.desc, cv.kicker, "AI 废水处理 污水处理 VR 虚拟仿真"].concat(cv.facts || []).join(" "),
+      cover: shotCover("vsim"), chips: [["虚拟仿真"], ["5 套已上线", "s-coral"], ["DCS / HUD", "s-purple"]],
+      desc: cv.desc,
+      links: '<button class="mini-btn" data-work="vsim-wastewater">A/O 污水处理 VR 仿真 · 15 屏 ›</button><button class="mini-btn" data-work="vsim">全部 5 套虚拟仿真 · ' + screensN(cv.works || []) + ' 屏 ›</button>',
+      n: screensN(cv.works || ["vsim-wastewater", "vsim-steel", "vsim-cold", "vsim-ic", "vsim-drone"]) }));
 
     var shown = tiles.map(function (t) { return t.html || t; }).filter(function (t) { if (!q) return true; var m = t.match(/data-text="([^"]*)"/); return matchQ([m ? m[1] : ""], q); });
     html += '<div class="sec-head bento-head"><h2>精选作品</h2><span>' + (q ? "搜索「" + esc(q) + "」· " + shown.length + " 个结果" : "点击卡片查看精选界面 · 封面小标签可切换预览不同端") + "</span></div>" +
@@ -539,7 +563,6 @@
     $("#featured").innerHTML = html;
     renderPf();
     placeStickers();
-    syncFigTags();
   }
   function boardInfo() { var b = $("#pg-board"); return b ? { el: b, w: b.clientWidth, h: b.clientHeight } : null; }
   function placeStickers() {
@@ -574,14 +597,6 @@
   document.addEventListener("pointerup", endDrag);
   document.addEventListener("pointercancel", endDrag);
   window.addEventListener("resize", function () { placeStickers(); });
-  function syncFigTags() {
-    $$(".fig-cover").forEach(function (cv) {
-      var img = cv.querySelector("img.shot.on") || cv.querySelector("img");
-      var tag = cv.querySelector(".fig-tag");
-      if (img && tag && img.complete && img.naturalWidth) tag.textContent = "Frame · " + img.naturalWidth + "×" + img.naturalHeight;
-    });
-  }
-  document.addEventListener("load", function (e) { if (e.target && e.target.tagName === "IMG" && e.target.closest(".fig-cover")) syncFigTags(); }, true);
 
   /* ---------- v3 · 小羊宠物：追鼠标眼睛 + 心情状态机 ---------- */
   var eyeRaf = 0, mouse = null;
@@ -607,7 +622,7 @@
   function happy(btn) { btn.classList.remove("happy"); void btn.offsetWidth; btn.classList.add("happy"); clearTimeout(btn._h); btn._h = setTimeout(function () { btn.classList.remove("happy"); }, 1100); }
 
   /* ---------- v3 · 一键切换画风 ---------- */
-  var MODES = { grass: "活力草地", corp: "B 端严谨", wireframe: "Figma 线框" };
+  var MODES = { grass: "活力草地", corp: "B 端严谨" };
   function figToast(msg) { var t = $("#fig-toast"); if (!t) return; t.querySelector("span").textContent = msg; t.hidden = false; t.classList.remove("show"); void t.offsetWidth; t.classList.add("show"); clearTimeout(figToast._t); figToast._t = setTimeout(function () { t.classList.remove("show"); setTimeout(function () { t.hidden = true; }, 250); }, 2800); }
   function setMode(m, silent) {
     if (!MODES[m]) m = "grass";
@@ -615,8 +630,7 @@
     try { sessionStorage.setItem("xy-mode", m); } catch (x) {}
     $$("[data-mode]").forEach(function (b) { var on = b.dataset.mode === m; b.classList.toggle("on", on); b.setAttribute("aria-checked", on); });
     if (!silent) {
-      if (m === "wireframe") figToast("Figma 线框视角已开启 · 悬停卡片偷看高保真");
-      else figToast("已切换到「" + MODES[m] + "」画风");
+      figToast("已切换到「" + MODES[m] + "」画风");
     }
     requestAnimationFrame(placeStickers);
   }
@@ -634,7 +648,6 @@
       $$(".shot", cv).forEach(function (im, k) { im.classList.toggle("on", k === i); if (k === i) im.loading = "eager"; });
       $$("[data-shot]", cv).forEach(function (b2, k) { b2.classList.toggle("on", k === i); b2.setAttribute("aria-selected", k === i); });
       cv.querySelector(".shot-cap").textContent = SHOTS[pr[0]][i][1];
-      return syncFigTags();
     }
   }, true);
 
@@ -643,7 +656,7 @@
   function pfPages() { var P = (DATA.pf && DATA.pf.pages) || []; return pf.chap === "all" ? P : P.filter(function (p) { return p.chapter === pf.chap; }); }
   function pfSection() {
     var d = DATA.pf; if (!d) return "";
-    return '<section class="pf48" id="pf48" aria-labelledby="pf48-title">' + wfTag("Section · Reader · " + d.total + " frames") +
+    return '<section class="pf48" id="pf48" aria-labelledby="pf48-title">' +
       '<div class="pf-head"><div class="pf-htext"><p class="pf-kicker"><span class="pill s-ink">Full Portfolio</span><span class="pill">' + esc(d.source) + '</span></p>' +
       '<h2 id="pf48-title">完整作品集 · 全 ' + d.total + ' 页</h2>' +
       '<p class="pf-sub">从封面、目录到 5 大章节与封尾，Figma 原稿高清导出、一页不落。点击任意一页进入大屏演示，支持 ← / → 翻页、跳页与缩放。</p></div>' +
@@ -796,7 +809,7 @@
     var list = illList(), x = list[lbIdx], c = DATA.assets.illustrations;
     $("#lb-body").innerHTML = '<div class="lb-stage"><img src="' + esc(x.image) + '" alt="' + esc(x.title) + '"><button class="gnav prev" data-lb="-1" aria-label="上一张"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><button class="gnav next" data-lb="1" aria-label="下一张"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div>' +
       '<aside class="lb-info"><p class="case-kicker">插画 ' + (lbIdx + 1) + " / " + list.length + '</p><h2>' + esc(x.title) + '</h2><dl class="gmeta"><dt>风格</dt><dd>' + esc(c.style) + '</dd><dt>场景</dt><dd>' + esc(x.scene) + '</dd><dt>对应</dt><dd>' + esc(x.theme) + '</dd><dt>配色</dt><dd><span class="lb-pal">' + x.palette.map(function (p) { return '<i style="background:' + esc(p) + '"></i>' + esc(p); }).join("") + "</span></dd></dl>" +
-      '<p class="gmuted">统一美术方向：清爽建筑几何、浅色摄影棚底、薄荷绿 / 天空蓝 / 珊瑚粉 / 淡紫，无文字与水印。</p></aside>';
+      '<p class="gmuted">统一美术方向：医疗健康与生活风扁平矢量插画，柔和低饱和色块，简洁清爽。</p></aside>';
   }
   function closeLightbox() { $("#lightbox").hidden = true; document.body.style.overflow = ""; }
 
@@ -886,5 +899,5 @@
       $("#updated").textContent = "最近更新：" + DATA.works.updatedAt;
       setTab(location.hash.slice(1) || "featured");
     })
-    .catch(function () { document.querySelector("main").innerHTML = '<div class="empty">数据加载失败，请刷新重试。</div>'; });
+    .catch(function (err) { console.error("BOOT_ERR:", err && err.stack || err); document.querySelector("main").innerHTML = '<div class="empty">数据加载失败，请刷新重试。</div>'; });
 })();
