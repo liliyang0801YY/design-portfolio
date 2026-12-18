@@ -487,7 +487,7 @@
     return '<article class="card bento ' + o.cls + '" tabindex="0" role="button" data-work="' + esc(o.work) + '" data-text="' + esc(o.text) + '" aria-label="查看 ' + esc(o.title) + '">' +
       o.cover + '<div class="b-body"><div class="b-chips">' + o.chips.map(function (c) { return '<span class="pill ' + (c[1] || "s-white") + '">' + esc(c[0]) + "</span>"; }).join("") + "</div>" +
       "<h3>" + esc(o.title) + "</h3>" + (o.desc ? '<p class="b-desc">' + esc(o.desc) + "</p>" : "") + (o.extra || "") +
-      '<div class="b-foot"><span class="b-count">' + o.n + " 屏精选界面</span>" +
+      '<div class="b-foot"><span class="b-count">' + o.n + (o.unit ? " " + esc(o.unit) : " 屏精选界面") + "</span>" +
         (o.links ? '<div class="b-links">' + o.links + "</div>" : '<span class="b-go">查看界面' + ARROW + "</span>") +
       "</div></div></article>";
   }
@@ -526,17 +526,17 @@
       '<div class="me-stats"><div><b>UI 设计</b><span>设计系统与多端高保真</span></div><div><b>AI 产品 0-1</b><span>需求梳理 · 原型 · 落地</span></div><div><b>AIGC 工作流</b><span>图标 · 插画 · 视觉赋能</span></div></div>' +
       '<div class="me-cta"><button class="btn primary" data-resume>打开简历' + ARROW + '</button><button class="btn" data-pf-jump>看完整作品集 ↓</button></div></article>' });
 
-    // Row 2 (图一 — exact 3 side-by-side cards): 1. 石刻攀岩小程序  2. 小帮手 3.0  3. 每刻检
+    // Row 2 (图一 — exact 3 side-by-side cards): 1. 石刻攀岩小程序  2. 运营视觉设计  3. 每刻检
     tiles.push(projTile({ cls: "b-sq b-shike", work: "shike", title: "石刻攀岩小程序",
       text: [cs.title, cs.desc, cs.kicker, "售卡 约课 核销 MVP"].join(" "),
       cover: phoneCover([["assets/works-v4/shike/01.webp", "石刻攀岩小程序首页"], ["assets/works-v4/shike/05.webp", "课程详情 · 约课"]], "tone-mint"),
       chips: [["售卡 · 约课 · 核销 MVP", "s-mint"], ["概念方案 · 未上线"]],
       desc: "为本地攀岩馆独立梳理需求与核心交易链路，落地高保真小程序核心页面与视觉规范。", n: screensN(["shike"]) }));
-    tiles.push(projTile({ cls: "b-sq b-xbs", work: "xiaobangshou", title: "小帮手 3.0",
-      text: [cx.title, cx.desc, cx.kicker, "留存 DAU 找服务耗时 小帮手"].join(" "),
-      cover: phoneCover([["assets/works-v4/xiaobangshou/01.webp", "小帮手 3.0 首页"], ["assets/works-v4/xiaobangshou/08.webp", "好友帮点"]], "tone-lime"),
-      chips: [["移动端 · 改版"], ["已上线", "s-coral"]],
-      extra: '<div class="b-metrics">' + (cx.metrics || []).map(function (m) { return "<div><b>" + esc(m[1]) + "</b><span>" + esc(m[0]) + "</span></div>"; }).join("") + "</div>", n: screensN(["xiaobangshou"]) }));
+    tiles.push(projTile({ cls: "b-sq b-ops", work: "posters", title: "运营视觉设计",
+      text: "运营 平面 节日海报 易拉宝 金钞设计 品牌物料 五一 端午 国庆 元旦",
+      cover: '<div class="b-cover fig-cover bleed"><img src="assets/works-v4/posters/cover-bento.webp" alt="运营视觉 · 节日海报：五一、端午、元旦" loading="lazy"><span class="bleed-cap">节日海报 · 易拉宝 · 金钞设计</span></div>',
+      chips: [["平面 · 运营"], ["海报 · 易拉宝 · 金钞", "s-coral"]],
+      desc: "节日海报、展会易拉宝、金钞设计与品牌运营物料，统一品牌调性并延展到多场景传播。", n: screensN(["posters"]), unit: "张运营设计" }));
     tiles.push(projTile({ cls: "b-sq b-meike", work: "meikejian", title: "每刻检多端检测系统",
       text: [cm.title, cm.desc, cm.kicker, "受检端 扫描端 大屏端 每刻检"].join(" "),
       cover: '<div class="b-cover fig-cover bleed"><img src="assets/works-v4/meikejian/13.webp" alt="每刻检 · 数据概览大屏" loading="lazy"><span class="bleed-cap">大屏端 · 数据概览</span></div>',
