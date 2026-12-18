@@ -1323,3 +1323,8 @@ body.pres-open{overflow:hidden}
 .tn .tl{min-width:0;flex:1;text-align:left;line-height:1.35}
 .tn.kid .tl{white-space:normal;word-break:break-word}
 .hp-facts .hf span{line-height:1.45;display:block}
+
+/* ===== v5 · 详情弹窗缩略图文案硬锁定（草地 / B 端通用，兼容 Safari 按钮裁切差异） ===== */
+.modal .gthumbs .gthumb{flex:0 0 112px!important;width:112px!important;max-width:112px!important;min-width:0!important;overflow:hidden!important;box-sizing:border-box!important}
+.modal .gthumbs .gthumb .gthumb-img{width:100%!important;max-width:100%!important;box-sizing:border-box}
+.modal .gthumbs .gthumb .gthumb-lb{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;text-align:center!important;box-sizing:border-box!important;contain:paint}

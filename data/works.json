@@ -113,129 +113,150 @@
       "screens": [
         {
           "no": "01",
-          "label": "学生端-首页（已加入班级）",
+          "label": "学生端·已加入班级",
           "pageType": "原型图",
-          "image": "assets/works-v4/wendao-proto/01.webp"
+          "image": "assets/works-v4/wendao-proto/01.webp",
+          "full": "学生端-首页（已加入班级）"
         },
         {
           "no": "02",
-          "label": "教师端-首页",
+          "label": "教师端·首页",
           "pageType": "原型图",
-          "image": "assets/works-v4/wendao-proto/02.webp"
+          "image": "assets/works-v4/wendao-proto/02.webp",
+          "full": "教师端-首页"
         },
         {
           "no": "03",
-          "label": "管理端-首页",
+          "label": "管理端·首页",
           "pageType": "原型图",
-          "image": "assets/works-v4/wendao-proto/03.webp"
+          "image": "assets/works-v4/wendao-proto/03.webp",
+          "full": "管理端-首页"
         },
         {
           "no": "04",
-          "label": "首页",
+          "label": "门户·首页",
           "pageType": "原型图",
-          "image": "assets/works-v4/wendao-proto/04.webp"
+          "image": "assets/works-v4/wendao-proto/04.webp",
+          "full": "首页"
         },
         {
           "no": "05",
-          "label": "学生端-首页（未加入班级）",
+          "label": "学生端·未加入班级",
           "pageType": "原型图",
-          "image": "assets/works-v4/wendao-proto/05.webp"
+          "image": "assets/works-v4/wendao-proto/05.webp",
+          "full": "学生端-首页（未加入班级）"
         },
         {
           "no": "06",
-          "label": "学生端-我的提交与评价-详情-已评价",
+          "label": "提交评价·已评价",
           "pageType": "原型图",
-          "image": "assets/works-v4/wendao-proto/06.webp"
+          "image": "assets/works-v4/wendao-proto/06.webp",
+          "full": "学生端-我的提交与评价-详情-已评价"
         },
         {
           "no": "07",
-          "label": "学生端-课程详情",
+          "label": "学生端·课程详情",
           "pageType": "原型图",
-          "image": "assets/works-v4/wendao-proto/07.webp"
+          "image": "assets/works-v4/wendao-proto/07.webp",
+          "full": "学生端-课程详情"
         },
         {
           "no": "08",
-          "label": "学生端-项目-工作台-提交成果-提交成功",
+          "label": "提交成果·成功",
           "pageType": "原型图",
-          "image": "assets/works-v4/wendao-proto/08.webp"
+          "image": "assets/works-v4/wendao-proto/08.webp",
+          "full": "学生端-项目-工作台-提交成果-提交成功"
         },
         {
           "no": "09",
-          "label": "学生端-项目-进行中",
+          "label": "项目·进行中",
           "pageType": "原型图",
-          "image": "assets/works-v4/wendao-proto/09.webp"
+          "image": "assets/works-v4/wendao-proto/09.webp",
+          "full": "学生端-项目-进行中"
         },
         {
           "no": "10",
-          "label": "教师端 -学习进度",
+          "label": "教师端·学习进度",
           "pageType": "原型图",
-          "image": "assets/works-v4/wendao-proto/10.webp"
+          "image": "assets/works-v4/wendao-proto/10.webp",
+          "full": "教师端 -学习进度"
         },
         {
           "no": "11",
-          "label": "教师端-实训项目",
+          "label": "教师端·实训项目",
           "pageType": "原型图",
-          "image": "assets/works-v4/wendao-proto/11.webp"
+          "image": "assets/works-v4/wendao-proto/11.webp",
+          "full": "教师端-实训项目"
         },
         {
           "no": "12",
-          "label": "教师端-提交与评价详情",
+          "label": "提交与评价详情",
           "pageType": "原型图",
-          "image": "assets/works-v4/wendao-proto/12.webp"
+          "image": "assets/works-v4/wendao-proto/12.webp",
+          "full": "教师端-提交与评价详情"
         },
         {
           "no": "13",
-          "label": "教师端-教学班 -班级详情",
+          "label": "教学班·班级详情",
           "pageType": "原型图",
-          "image": "assets/works-v4/wendao-proto/13.webp"
+          "image": "assets/works-v4/wendao-proto/13.webp",
+          "full": "教师端-教学班 -班级详情"
         },
         {
           "no": "14",
-          "label": "教师端-课程资料",
+          "label": "教师端·课程资料",
           "pageType": "原型图",
-          "image": "assets/works-v4/wendao-proto/14.webp"
+          "image": "assets/works-v4/wendao-proto/14.webp",
+          "full": "教师端-课程资料"
         },
         {
           "no": "15",
-          "label": "数据（详情）2",
+          "label": "数据·详情 2",
           "pageType": "原型图",
-          "image": "assets/works-v4/wendao-proto/15.webp"
+          "image": "assets/works-v4/wendao-proto/15.webp",
+          "full": "数据（详情）2"
         },
         {
           "no": "16",
-          "label": "管理端-用户管理-教师",
+          "label": "用户管理·教师",
           "pageType": "原型图",
-          "image": "assets/works-v4/wendao-proto/16.webp"
+          "image": "assets/works-v4/wendao-proto/16.webp",
+          "full": "管理端-用户管理-教师"
         },
         {
           "no": "17",
-          "label": "管理端-行政班详情",
+          "label": "管理端·行政班详情",
           "pageType": "原型图",
-          "image": "assets/works-v4/wendao-proto/17.webp"
+          "image": "assets/works-v4/wendao-proto/17.webp",
+          "full": "管理端-行政班详情"
         },
         {
           "no": "18",
-          "label": "课程",
+          "label": "门户·课程",
           "pageType": "原型图",
-          "image": "assets/works-v4/wendao-proto/18.webp"
+          "image": "assets/works-v4/wendao-proto/18.webp",
+          "full": "课程"
         },
         {
           "no": "19",
-          "label": "课程",
+          "label": "门户·课程 2",
           "pageType": "原型图",
-          "image": "assets/works-v4/wendao-proto/19.webp"
+          "image": "assets/works-v4/wendao-proto/19.webp",
+          "full": "课程"
         },
         {
           "no": "20",
-          "label": "项目 （详情） 2",
+          "label": "项目·详情 2",
           "pageType": "原型图",
-          "image": "assets/works-v4/wendao-proto/20.webp"
+          "image": "assets/works-v4/wendao-proto/20.webp",
+          "full": "项目 （详情） 2"
         },
         {
           "no": "21",
-          "label": "项目(详情）3",
+          "label": "项目·详情 3",
           "pageType": "原型图",
-          "image": "assets/works-v4/wendao-proto/21.webp"
+          "image": "assets/works-v4/wendao-proto/21.webp",
+          "full": "项目(详情）3"
         }
       ]
     },
@@ -272,69 +293,80 @@
       "screens": [
         {
           "no": "01",
-          "label": "首页 -已登录",
+          "label": "首页·已登录",
           "pageType": "门户端",
-          "image": "assets/works-v4/wendao-portal/01.webp"
+          "image": "assets/works-v4/wendao-portal/01.webp",
+          "full": "首页 -已登录"
         },
         {
           "no": "02",
-          "label": "首页 1",
+          "label": "首页",
           "pageType": "门户端",
-          "image": "assets/works-v4/wendao-portal/02.webp"
+          "image": "assets/works-v4/wendao-portal/02.webp",
+          "full": "首页 1"
         },
         {
           "no": "03",
-          "label": "数据详情-已登录· 关联项目 · 多个展开（修改 2026.12.4）",
+          "label": "详情·多项目展开",
           "pageType": "门户端",
-          "image": "assets/works-v4/wendao-portal/03.webp"
+          "image": "assets/works-v4/wendao-portal/03.webp",
+          "full": "数据详情-已登录· 关联项目 · 多个展开（修改 2026.12.4）"
         },
         {
           "no": "04",
-          "label": "数据详情-已登录· 关联项目 · 默认（2 个）（修改 2026.12.4）",
+          "label": "数据详情·默认",
           "pageType": "门户端",
-          "image": "assets/works-v4/wendao-portal/04.webp"
+          "image": "assets/works-v4/wendao-portal/04.webp",
+          "full": "数据详情-已登录· 关联项目 · 默认（2 个）（修改 2026.12.4）"
         },
         {
           "no": "05",
-          "label": "数据详情-未登录",
+          "label": "数据详情·未登录",
           "pageType": "门户端",
-          "image": "assets/works-v4/wendao-portal/05.webp"
+          "image": "assets/works-v4/wendao-portal/05.webp",
+          "full": "数据详情-未登录"
         },
         {
           "no": "06",
-          "label": "登录页-中文",
+          "label": "登录页·中文",
           "pageType": "门户端",
-          "image": "assets/works-v4/wendao-portal/06.webp"
+          "image": "assets/works-v4/wendao-portal/06.webp",
+          "full": "登录页-中文"
         },
         {
           "no": "07",
-          "label": "课程详情 （未登录不可看）",
+          "label": "课程详情·不可看",
           "pageType": "门户端",
-          "image": "assets/works-v4/wendao-portal/07.webp"
+          "image": "assets/works-v4/wendao-portal/07.webp",
+          "full": "课程详情 （未登录不可看）"
         },
         {
           "no": "08",
-          "label": "课程详情 （未登录试看)",
+          "label": "课程详情·试看",
           "pageType": "门户端",
-          "image": "assets/works-v4/wendao-portal/08.webp"
+          "image": "assets/works-v4/wendao-portal/08.webp",
+          "full": "课程详情 （未登录试看)"
         },
         {
           "no": "09",
-          "label": "项目详情-已登录",
+          "label": "项目详情·已登录",
           "pageType": "门户端",
-          "image": "assets/works-v4/wendao-portal/09.webp"
+          "image": "assets/works-v4/wendao-portal/09.webp",
+          "full": "项目详情-已登录"
         },
         {
           "no": "10",
-          "label": "课程-全部",
+          "label": "课程·全部",
           "pageType": "门户端",
-          "image": "assets/works-v4/wendao-portal/10.webp"
+          "image": "assets/works-v4/wendao-portal/10.webp",
+          "full": "课程-全部"
         },
         {
           "no": "11",
-          "label": "课程详情 （预览)",
+          "label": "课程详情·预览",
           "pageType": "门户端",
-          "image": "assets/works-v4/wendao-portal/11.webp"
+          "image": "assets/works-v4/wendao-portal/11.webp",
+          "full": "课程详情 （预览)"
         },
         {
           "no": "12",
@@ -377,111 +409,129 @@
       "screens": [
         {
           "no": "01",
-          "label": "资源库 · 首页（共享给我）",
+          "label": "资源库·共享给我",
           "pageType": "教师端",
-          "image": "assets/works-v4/wendao-teacher/01.webp"
+          "image": "assets/works-v4/wendao-teacher/01.webp",
+          "full": "资源库 · 首页（共享给我）"
         },
         {
           "no": "02",
-          "label": "资源库 · 首页（批量处理-删除）",
+          "label": "资源库·批量删除",
           "pageType": "教师端",
-          "image": "assets/works-v4/wendao-teacher/02.webp"
+          "image": "assets/works-v4/wendao-teacher/02.webp",
+          "full": "资源库 · 首页（批量处理-删除）"
         },
         {
           "no": "03",
-          "label": "资源库 · 首页（批量处理）",
+          "label": "资源库·批量处理",
           "pageType": "教师端",
-          "image": "assets/works-v4/wendao-teacher/03.webp"
+          "image": "assets/works-v4/wendao-teacher/03.webp",
+          "full": "资源库 · 首页（批量处理）"
         },
         {
           "no": "04",
-          "label": "工作台 1",
+          "label": "工作台",
           "pageType": "教师端",
-          "image": "assets/works-v4/wendao-teacher/04.webp"
+          "image": "assets/works-v4/wendao-teacher/04.webp",
+          "full": "工作台 1"
         },
         {
           "no": "05",
-          "label": "学习进度-满态-（ai 助手展开）",
+          "label": "学习进度·AI 助手",
           "pageType": "教师端",
-          "image": "assets/works-v4/wendao-teacher/05.webp"
+          "image": "assets/works-v4/wendao-teacher/05.webp",
+          "full": "学习进度-满态-（ai 助手展开）"
         },
         {
           "no": "06",
-          "label": "学习进度-详情（待评）",
+          "label": "学习进度·待评",
           "pageType": "教师端",
-          "image": "assets/works-v4/wendao-teacher/06.webp"
+          "image": "assets/works-v4/wendao-teacher/06.webp",
+          "full": "学习进度-详情（待评）"
         },
         {
           "no": "07",
-          "label": "实训项目-满态",
+          "label": "实训项目·满态",
           "pageType": "教师端",
-          "image": "assets/works-v4/wendao-teacher/07.webp"
+          "image": "assets/works-v4/wendao-teacher/07.webp",
+          "full": "实训项目-满态"
         },
         {
           "no": "08",
-          "label": "实训项目-配置详情",
+          "label": "实训项目·配置",
           "pageType": "教师端",
-          "image": "assets/works-v4/wendao-teacher/08.webp"
+          "image": "assets/works-v4/wendao-teacher/08.webp",
+          "full": "实训项目-配置详情"
         },
         {
           "no": "09",
-          "label": "提交与评价-进行中班级",
+          "label": "提交评价·进行中",
           "pageType": "教师端",
-          "image": "assets/works-v4/wendao-teacher/09.webp"
+          "image": "assets/works-v4/wendao-teacher/09.webp",
+          "full": "提交与评价-进行中班级"
         },
         {
           "no": "10",
-          "label": "教学数据-详情-在用",
+          "label": "教学数据·详情",
           "pageType": "教师端",
-          "image": "assets/works-v4/wendao-teacher/10.webp"
+          "image": "assets/works-v4/wendao-teacher/10.webp",
+          "full": "教学数据-详情-在用"
         },
         {
           "no": "11",
-          "label": "教学班-详情-未发布班级",
+          "label": "教学班·未发布",
           "pageType": "教师端",
-          "image": "assets/works-v4/wendao-teacher/11.webp"
+          "image": "assets/works-v4/wendao-teacher/11.webp",
+          "full": "教学班-详情-未发布班级"
         },
         {
           "no": "12",
-          "label": "教师端-课程资料-章节练习题-AI 生成-1",
+          "label": "练习题·AI 生成",
           "pageType": "教师端",
-          "image": "assets/works-v4/wendao-teacher/12.webp"
+          "image": "assets/works-v4/wendao-teacher/12.webp",
+          "full": "教师端-课程资料-章节练习题-AI 生成-1"
         },
         {
           "no": "13",
-          "label": "教师端-课程资料-章节练习题-从题库增加",
+          "label": "练习题·从题库加",
           "pageType": "教师端",
-          "image": "assets/works-v4/wendao-teacher/13.webp"
+          "image": "assets/works-v4/wendao-teacher/13.webp",
+          "full": "教师端-课程资料-章节练习题-从题库增加"
         },
         {
           "no": "14",
-          "label": "教师端-课程资料-章节练习题-新建题目（空白）",
+          "label": "练习题·新建题目",
           "pageType": "教师端",
-          "image": "assets/works-v4/wendao-teacher/14.webp"
+          "image": "assets/works-v4/wendao-teacher/14.webp",
+          "full": "教师端-课程资料-章节练习题-新建题目（空白）"
         },
         {
           "no": "15",
-          "label": "教师端-课程资料-章节练习题·题目列表-搜索为空",
+          "label": "题目列表·搜索为空",
           "pageType": "教师端",
-          "image": "assets/works-v4/wendao-teacher/15.webp"
+          "image": "assets/works-v4/wendao-teacher/15.webp",
+          "full": "教师端-课程资料-章节练习题·题目列表-搜索为空"
         },
         {
           "no": "16",
-          "label": "教师端-课程资料-章节练习题·题目列表-未发布（包含题目不足）",
+          "label": "题目列表·未发布",
           "pageType": "教师端",
-          "image": "assets/works-v4/wendao-teacher/16.webp"
+          "image": "assets/works-v4/wendao-teacher/16.webp",
+          "full": "教师端-课程资料-章节练习题·题目列表-未发布（包含题目不足）"
         },
         {
           "no": "17",
-          "label": "教师端-课程资料-章节练习题规则",
+          "label": "章节练习题规则",
           "pageType": "教师端",
-          "image": "assets/works-v4/wendao-teacher/17.webp"
+          "image": "assets/works-v4/wendao-teacher/17.webp",
+          "full": "教师端-课程资料-章节练习题规则"
         },
         {
           "no": "18",
-          "label": "教师端-课程资料-详情总览",
+          "label": "课程资料·总览",
           "pageType": "教师端",
-          "image": "assets/works-v4/wendao-teacher/18.webp"
+          "image": "assets/works-v4/wendao-teacher/18.webp",
+          "full": "教师端-课程资料-详情总览"
         },
         {
           "no": "19",
@@ -491,69 +541,80 @@
         },
         {
           "no": "20",
-          "label": "缺页不可保存",
+          "label": "缺页·不可保存",
           "pageType": "教师端",
-          "image": "assets/works-v4/wendao-teacher/20.webp"
+          "image": "assets/works-v4/wendao-teacher/20.webp",
+          "full": "缺页不可保存"
         },
         {
           "no": "21",
-          "label": "课程资料-满态",
+          "label": "课程资料·满态",
           "pageType": "教师端",
-          "image": "assets/works-v4/wendao-teacher/21.webp"
+          "image": "assets/works-v4/wendao-teacher/21.webp",
+          "full": "课程资料-满态"
         },
         {
           "no": "22",
-          "label": "资源库 - 题库·我的",
+          "label": "题库·我的",
           "pageType": "教师端",
-          "image": "assets/works-v4/wendao-teacher/22.webp"
+          "image": "assets/works-v4/wendao-teacher/22.webp",
+          "full": "资源库 - 题库·我的"
         },
         {
           "no": "23",
-          "label": "资源库 - 题库·批量操作",
+          "label": "题库·批量操作",
           "pageType": "教师端",
-          "image": "assets/works-v4/wendao-teacher/23.webp"
+          "image": "assets/works-v4/wendao-teacher/23.webp",
+          "full": "资源库 - 题库·批量操作"
         },
         {
           "no": "24",
-          "label": "资源库 · 上传异常+指定老师 2",
+          "label": "上传异常·指定老师",
           "pageType": "教师端",
-          "image": "assets/works-v4/wendao-teacher/24.webp"
+          "image": "assets/works-v4/wendao-teacher/24.webp",
+          "full": "资源库 · 上传异常+指定老师 2"
         },
         {
           "no": "25",
-          "label": "资源库 · 引用",
+          "label": "资源库·引用",
           "pageType": "教师端",
-          "image": "assets/works-v4/wendao-teacher/25.webp"
+          "image": "assets/works-v4/wendao-teacher/25.webp",
+          "full": "资源库 · 引用"
         },
         {
           "no": "26",
-          "label": "资源库 · 指定老师-选择老师",
+          "label": "指定老师·选择",
           "pageType": "教师端",
-          "image": "assets/works-v4/wendao-teacher/26.webp"
+          "image": "assets/works-v4/wendao-teacher/26.webp",
+          "full": "资源库 · 指定老师-选择老师"
         },
         {
           "no": "27",
-          "label": "资源库 · 预览-我的 （PPTX）",
+          "label": "预览·我的 PPTX",
           "pageType": "教师端",
-          "image": "assets/works-v4/wendao-teacher/27.webp"
+          "image": "assets/works-v4/wendao-teacher/27.webp",
+          "full": "资源库 · 预览-我的 （PPTX）"
         },
         {
           "no": "28",
-          "label": "资源库 · 预览-查看全部使用情况",
+          "label": "预览·使用情况",
           "pageType": "教师端",
-          "image": "assets/works-v4/wendao-teacher/28.webp"
+          "image": "assets/works-v4/wendao-teacher/28.webp",
+          "full": "资源库 · 预览-查看全部使用情况"
         },
         {
           "no": "29",
-          "label": "资源库-题库-预览·他人原题，仅可查看",
+          "label": "题库预览·仅查看",
           "pageType": "教师端",
-          "image": "assets/works-v4/wendao-teacher/29.webp"
+          "image": "assets/works-v4/wendao-teacher/29.webp",
+          "full": "资源库-题库-预览·他人原题，仅可查看"
         },
         {
           "no": "30",
-          "label": "题库筛选为空",
+          "label": "题库筛选·为空",
           "pageType": "教师端",
-          "image": "assets/works-v4/wendao-teacher/30.webp"
+          "image": "assets/works-v4/wendao-teacher/30.webp",
+          "full": "题库筛选为空"
         }
       ],
       "cover": "assets/works-v4/wendao-teacher/04.webp"
@@ -591,9 +652,10 @@
       "screens": [
         {
           "no": "01",
-          "label": "实训项目-首页",
+          "label": "实训项目·首页",
           "pageType": "学生端",
-          "image": "assets/works-v4/wendao-student/01.webp"
+          "image": "assets/works-v4/wendao-student/01.webp",
+          "full": "实训项目-首页"
         },
         {
           "no": "02",
@@ -603,117 +665,136 @@
         },
         {
           "no": "03",
-          "label": "首页-加入多个班级（查看）",
+          "label": "首页·多个班级",
           "pageType": "学生端",
-          "image": "assets/works-v4/wendao-student/03.webp"
+          "image": "assets/works-v4/wendao-student/03.webp",
+          "full": "首页-加入多个班级（查看）"
         },
         {
           "no": "04",
-          "label": "首页-首次加入班级-班级信息",
+          "label": "首次加入·班级信息",
           "pageType": "学生端",
-          "image": "assets/works-v4/wendao-student/04.webp"
+          "image": "assets/works-v4/wendao-student/04.webp",
+          "full": "首页-首次加入班级-班级信息"
         },
         {
           "no": "05",
-          "label": "首页-首次加入班级（候选）",
+          "label": "首次加入·候选",
           "pageType": "学生端",
-          "image": "assets/works-v4/wendao-student/05.webp"
+          "image": "assets/works-v4/wendao-student/05.webp",
+          "full": "首页-首次加入班级（候选）"
         },
         {
           "no": "06",
-          "label": "学生端·错题本列表·首页",
+          "label": "错题本·列表首页",
           "pageType": "学生端",
-          "image": "assets/works-v4/wendao-student/06.webp"
+          "image": "assets/works-v4/wendao-student/06.webp",
+          "full": "学生端·错题本列表·首页"
         },
         {
           "no": "07",
-          "label": "首页-未加入班级",
+          "label": "首页·未加入班级",
           "pageType": "学生端",
-          "image": "assets/works-v4/wendao-student/07.webp"
+          "image": "assets/works-v4/wendao-student/07.webp",
+          "full": "首页-未加入班级"
         },
         {
           "no": "08",
-          "label": "学生端·错题本·连续重做小结（已无错题）",
+          "label": "重做小结·已无错题",
           "pageType": "学生端",
-          "image": "assets/works-v4/wendao-student/08.webp"
+          "image": "assets/works-v4/wendao-student/08.webp",
+          "full": "学生端·错题本·连续重做小结（已无错题）"
         },
         {
           "no": "09",
-          "label": "学生端·错题本·连续重做小结（还有错题）",
+          "label": "重做小结·还有错题",
           "pageType": "学生端",
-          "image": "assets/works-v4/wendao-student/09.webp"
+          "image": "assets/works-v4/wendao-student/09.webp",
+          "full": "学生端·错题本·连续重做小结（还有错题）"
         },
         {
           "no": "10",
-          "label": "学生端·错题本列表·待订正空态",
+          "label": "错题本·待订正空态",
           "pageType": "学生端",
-          "image": "assets/works-v4/wendao-student/10.webp"
+          "image": "assets/works-v4/wendao-student/10.webp",
+          "full": "学生端·错题本列表·待订正空态"
         },
         {
           "no": "11",
-          "label": "学生端·错题本列表·错题解析",
+          "label": "错题本·错题解析",
           "pageType": "学生端",
-          "image": "assets/works-v4/wendao-student/11.webp"
+          "image": "assets/works-v4/wendao-student/11.webp",
+          "full": "学生端·错题本列表·错题解析"
         },
         {
           "no": "12",
-          "label": "学生端·（本章练习入口）-判断题（答对解析）",
+          "label": "判断题·答对解析",
           "pageType": "学生端",
-          "image": "assets/works-v4/wendao-student/12.webp"
+          "image": "assets/works-v4/wendao-student/12.webp",
+          "full": "学生端·（本章练习入口）-判断题（答对解析）"
         },
         {
           "no": "13",
-          "label": "学生端·（本章练习入口）-单选题（包含选中）",
+          "label": "单选题·选中",
           "pageType": "学生端",
-          "image": "assets/works-v4/wendao-student/13.webp"
+          "image": "assets/works-v4/wendao-student/13.webp",
+          "full": "学生端·（本章练习入口）-单选题（包含选中）"
         },
         {
           "no": "14",
-          "label": "学生端·（本章练习入口）-单选题（提交+解析）",
+          "label": "单选题·提交解析",
           "pageType": "学生端",
-          "image": "assets/works-v4/wendao-student/14.webp"
+          "image": "assets/works-v4/wendao-student/14.webp",
+          "full": "学生端·（本章练习入口）-单选题（提交+解析）"
         },
         {
           "no": "15",
-          "label": "学生端·（本章练习入口）-待练习",
+          "label": "本章练习·待练习",
           "pageType": "学生端",
-          "image": "assets/works-v4/wendao-student/15.webp"
+          "image": "assets/works-v4/wendao-student/15.webp",
+          "full": "学生端·（本章练习入口）-待练习"
         },
         {
           "no": "16",
-          "label": "学生端·（本章练习入口）-结算页",
+          "label": "本章练习·结算页",
           "pageType": "学生端",
-          "image": "assets/works-v4/wendao-student/16.webp"
+          "image": "assets/works-v4/wendao-student/16.webp",
+          "full": "学生端·（本章练习入口）-结算页"
         },
         {
           "no": "17",
-          "label": "学生端·（本章练习入口）填空题（做错解析）+最后一题",
+          "label": "填空题·做错解析",
           "pageType": "学生端",
-          "image": "assets/works-v4/wendao-student/17.webp"
+          "image": "assets/works-v4/wendao-student/17.webp",
+          "full": "学生端·（本章练习入口）填空题（做错解析）+最后一题"
         },
         {
           "no": "18",
-          "label": "实训项目-训练工作台-展开 ai 助手",
+          "label": "训练工作台·AI 助手",
           "pageType": "学生端",
-          "image": "assets/works-v4/wendao-student/18.webp"
+          "image": "assets/works-v4/wendao-student/18.webp",
+          "full": "实训项目-训练工作台-展开 ai 助手"
         },
         {
           "no": "19",
-          "label": "我的提交与评价-满态",
+          "label": "我的提交·满态",
           "pageType": "学生端",
-          "image": "assets/works-v4/wendao-student/19.webp"
+          "image": "assets/works-v4/wendao-student/19.webp",
+          "full": "我的提交与评价-满态"
         },
         {
           "no": "20",
-          "label": "我的提交与评价-详情-已评价",
+          "label": "提交详情·已评价",
           "pageType": "学生端",
-          "image": "assets/works-v4/wendao-student/20.webp"
+          "image": "assets/works-v4/wendao-student/20.webp",
+          "full": "我的提交与评价-详情-已评价"
         },
         {
           "no": "21",
-          "label": "我的提交与评价-详情-预览",
+          "label": "提交详情·预览",
           "pageType": "学生端",
-          "image": "assets/works-v4/wendao-student/21.webp"
+          "image": "assets/works-v4/wendao-student/21.webp",
+          "full": "我的提交与评价-详情-预览"
         },
         {
           "no": "22",
@@ -762,9 +843,10 @@
       "screens": [
         {
           "no": "01",
-          "label": "管理端-工作台-满态",
+          "label": "工作台·满态",
           "pageType": "管理端",
-          "image": "assets/works-v4/wendao-admin/01.webp"
+          "image": "assets/works-v4/wendao-admin/01.webp",
+          "full": "管理端-工作台-满态"
         },
         {
           "no": "02",
@@ -774,39 +856,45 @@
         },
         {
           "no": "03",
-          "label": "管理端-工作台-空态",
+          "label": "工作台·空态",
           "pageType": "管理端",
-          "image": "assets/works-v4/wendao-admin/03.webp"
+          "image": "assets/works-v4/wendao-admin/03.webp",
+          "full": "管理端-工作台-空态"
         },
         {
           "no": "04",
-          "label": "管理端-用户管理-学生",
+          "label": "用户管理·学生",
           "pageType": "管理端",
-          "image": "assets/works-v4/wendao-admin/04.webp"
+          "image": "assets/works-v4/wendao-admin/04.webp",
+          "full": "管理端-用户管理-学生"
         },
         {
           "no": "05",
-          "label": "管理端-用户管理-教师",
+          "label": "用户管理·教师",
           "pageType": "管理端",
-          "image": "assets/works-v4/wendao-admin/05.webp"
+          "image": "assets/works-v4/wendao-admin/05.webp",
+          "full": "管理端-用户管理-教师"
         },
         {
           "no": "06",
-          "label": "管理端-用户管理-空态",
+          "label": "用户管理·空态",
           "pageType": "管理端",
-          "image": "assets/works-v4/wendao-admin/06.webp"
+          "image": "assets/works-v4/wendao-admin/06.webp",
+          "full": "管理端-用户管理-空态"
         },
         {
           "no": "07",
-          "label": "管理端-行政班",
+          "label": "行政班",
           "pageType": "管理端",
-          "image": "assets/works-v4/wendao-admin/07.webp"
+          "image": "assets/works-v4/wendao-admin/07.webp",
+          "full": "管理端-行政班"
         },
         {
           "no": "08",
-          "label": "管理端-行政班详情",
+          "label": "行政班详情",
           "pageType": "管理端",
-          "image": "assets/works-v4/wendao-admin/08.webp"
+          "image": "assets/works-v4/wendao-admin/08.webp",
+          "full": "管理端-行政班详情"
         }
       ]
     },
@@ -849,9 +937,10 @@
         },
         {
           "no": "02",
-          "label": "建议 4.0.1（安全规范流程完成）",
+          "label": "安全规范·完成",
           "pageType": "AI+氢燃料无人机虚拟仿真",
-          "image": "assets/works-v4/vsim-drone/02.webp"
+          "image": "assets/works-v4/vsim-drone/02.webp",
+          "full": "建议 4.0.1（安全规范流程完成）"
         },
         {
           "no": "03",
@@ -861,9 +950,10 @@
         },
         {
           "no": "04",
-          "label": "拆装 3.1.1.1.1",
+          "label": "拆装 3.1.1",
           "pageType": "AI+氢燃料无人机虚拟仿真",
-          "image": "assets/works-v4/vsim-drone/04.webp"
+          "image": "assets/works-v4/vsim-drone/04.webp",
+          "full": "拆装 3.1.1.1.1"
         },
         {
           "no": "05",
@@ -879,9 +969,10 @@
         },
         {
           "no": "07",
-          "label": "理论学习 1.1.1",
+          "label": "理论学习 1.1",
           "pageType": "AI+氢燃料无人机虚拟仿真",
-          "image": "assets/works-v4/vsim-drone/07.webp"
+          "image": "assets/works-v4/vsim-drone/07.webp",
+          "full": "理论学习 1.1.1"
         },
         {
           "no": "08",
@@ -897,15 +988,17 @@
         },
         {
           "no": "10",
-          "label": "设计与性能 2.1",
+          "label": "设计与性能",
           "pageType": "AI+氢燃料无人机虚拟仿真",
-          "image": "assets/works-v4/vsim-drone/10.webp"
+          "image": "assets/works-v4/vsim-drone/10.webp",
+          "full": "设计与性能 2.1"
         },
         {
           "no": "11",
-          "label": "评价-提交",
+          "label": "评价·提交",
           "pageType": "AI+氢燃料无人机虚拟仿真",
-          "image": "assets/works-v4/vsim-drone/11.webp"
+          "image": "assets/works-v4/vsim-drone/11.webp",
+          "full": "评价-提交"
         },
         {
           "no": "12",
@@ -954,9 +1047,10 @@
       "screens": [
         {
           "no": "01",
-          "label": "首页（2026.6.8）",
+          "label": "首页",
           "pageType": "集成电路封装虚拟仿真",
-          "image": "assets/works-v4/vsim-ic/01.webp"
+          "image": "assets/works-v4/vsim-ic/01.webp",
+          "full": "首页（2026.6.8）"
         },
         {
           "no": "02",
@@ -966,9 +1060,10 @@
         },
         {
           "no": "03",
-          "label": "目录2",
+          "label": "目录 2",
           "pageType": "集成电路封装虚拟仿真",
-          "image": "assets/works-v4/vsim-ic/03.webp"
+          "image": "assets/works-v4/vsim-ic/03.webp",
+          "full": "目录2"
         },
         {
           "no": "04",
@@ -984,15 +1079,17 @@
         },
         {
           "no": "06",
-          "label": "流程图-弹窗",
+          "label": "流程图·弹窗",
           "pageType": "集成电路封装虚拟仿真",
-          "image": "assets/works-v4/vsim-ic/06.webp"
+          "image": "assets/works-v4/vsim-ic/06.webp",
+          "full": "流程图-弹窗"
         },
         {
           "no": "07",
-          "label": "生产实习-设备操作及参数调整",
+          "label": "设备操作与参数",
           "pageType": "集成电路封装虚拟仿真",
-          "image": "assets/works-v4/vsim-ic/07.webp"
+          "image": "assets/works-v4/vsim-ic/07.webp",
+          "full": "生产实习-设备操作及参数调整"
         },
         {
           "no": "08",
@@ -1002,21 +1099,24 @@
         },
         {
           "no": "09",
-          "label": "认知学习-封装工艺",
+          "label": "认知学习·封装工艺",
           "pageType": "集成电路封装虚拟仿真",
-          "image": "assets/works-v4/vsim-ic/09.webp"
+          "image": "assets/works-v4/vsim-ic/09.webp",
+          "full": "认知学习-封装工艺"
         },
         {
           "no": "10",
-          "label": "认知学习-考核",
+          "label": "认知学习·考核",
           "pageType": "集成电路封装虚拟仿真",
-          "image": "assets/works-v4/vsim-ic/10.webp"
+          "image": "assets/works-v4/vsim-ic/10.webp",
+          "full": "认知学习-考核"
         },
         {
           "no": "11",
-          "label": "课程拓展-成功页面",
+          "label": "课程拓展·成功",
           "pageType": "集成电路封装虚拟仿真",
-          "image": "assets/works-v4/vsim-ic/11.webp"
+          "image": "assets/works-v4/vsim-ic/11.webp",
+          "full": "课程拓展-成功页面"
         },
         {
           "no": "12",
@@ -1065,15 +1165,17 @@
       "screens": [
         {
           "no": "01",
-          "label": "首页 1.0",
+          "label": "首页",
           "pageType": "基于VR眼镜的A/O污水处理工艺仿真教学系统",
-          "image": "assets/works-v4/vsim-wastewater/01.webp"
+          "image": "assets/works-v4/vsim-wastewater/01.webp",
+          "full": "首页 1.0"
         },
         {
           "no": "02",
-          "label": "专项实训二级目录",
+          "label": "专项实训·目录",
           "pageType": "基于VR眼镜的A/O污水处理工艺仿真教学系统",
-          "image": "assets/works-v4/vsim-wastewater/02.webp"
+          "image": "assets/works-v4/vsim-wastewater/02.webp",
+          "full": "专项实训二级目录"
         },
         {
           "no": "03",
@@ -1083,45 +1185,52 @@
         },
         {
           "no": "04",
-          "label": "DCS 监控画面 1",
+          "label": "DCS 监控画面",
           "pageType": "基于VR眼镜的A/O污水处理工艺仿真教学系统",
-          "image": "assets/works-v4/vsim-wastewater/04.webp"
+          "image": "assets/works-v4/vsim-wastewater/04.webp",
+          "full": "DCS 监控画面 1"
         },
         {
           "no": "05",
-          "label": "专项实训-认知实习",
+          "label": "专项实训·认知",
           "pageType": "基于VR眼镜的A/O污水处理工艺仿真教学系统",
-          "image": "assets/works-v4/vsim-wastewater/05.webp"
+          "image": "assets/works-v4/vsim-wastewater/05.webp",
+          "full": "专项实训-认知实习"
         },
         {
           "no": "06",
-          "label": "专项实训-运行仿真-弹窗",
+          "label": "运行仿真·弹窗",
           "pageType": "基于VR眼镜的A/O污水处理工艺仿真教学系统",
-          "image": "assets/works-v4/vsim-wastewater/06.webp"
+          "image": "assets/works-v4/vsim-wastewater/06.webp",
+          "full": "专项实训-运行仿真-弹窗"
         },
         {
           "no": "07",
-          "label": "净化设施搭建 -处理结果",
+          "label": "设施搭建·处理结果",
           "pageType": "基于VR眼镜的A/O污水处理工艺仿真教学系统",
-          "image": "assets/works-v4/vsim-wastewater/07.webp"
+          "image": "assets/works-v4/vsim-wastewater/07.webp",
+          "full": "净化设施搭建 -处理结果"
         },
         {
           "no": "08",
-          "label": "净化设施搭建 -自定义水质",
+          "label": "搭建·自定义水质",
           "pageType": "基于VR眼镜的A/O污水处理工艺仿真教学系统",
-          "image": "assets/works-v4/vsim-wastewater/08.webp"
+          "image": "assets/works-v4/vsim-wastewater/08.webp",
+          "full": "净化设施搭建 -自定义水质"
         },
         {
           "no": "09",
-          "label": "净化设施搭建 -运行设置 -运行监控 1",
+          "label": "运行设置·运行监控",
           "pageType": "基于VR眼镜的A/O污水处理工艺仿真教学系统",
-          "image": "assets/works-v4/vsim-wastewater/09.webp"
+          "image": "assets/works-v4/vsim-wastewater/09.webp",
+          "full": "净化设施搭建 -运行设置 -运行监控 1"
         },
         {
           "no": "10",
-          "label": "净化设施搭建 -运行设置 1",
+          "label": "设施搭建·运行设置",
           "pageType": "基于VR眼镜的A/O污水处理工艺仿真教学系统",
-          "image": "assets/works-v4/vsim-wastewater/10.webp"
+          "image": "assets/works-v4/vsim-wastewater/10.webp",
+          "full": "净化设施搭建 -运行设置 1"
         },
         {
           "no": "11",
@@ -1131,15 +1240,17 @@
         },
         {
           "no": "12",
-          "label": "焦点模式和参数设置",
+          "label": "焦点模式·参数",
           "pageType": "基于VR眼镜的A/O污水处理工艺仿真教学系统",
-          "image": "assets/works-v4/vsim-wastewater/12.webp"
+          "image": "assets/works-v4/vsim-wastewater/12.webp",
+          "full": "焦点模式和参数设置"
         },
         {
           "no": "13",
-          "label": "生产实习-软件简介",
+          "label": "生产实习·软件简介",
           "pageType": "基于VR眼镜的A/O污水处理工艺仿真教学系统",
-          "image": "assets/works-v4/vsim-wastewater/13.webp"
+          "image": "assets/works-v4/vsim-wastewater/13.webp",
+          "full": "生产实习-软件简介"
         },
         {
           "no": "14",
@@ -1188,9 +1299,10 @@
       "screens": [
         {
           "no": "01",
-          "label": "首页(2026.6.26)",
+          "label": "首页",
           "pageType": "冷库虚拟仿真",
-          "image": "assets/works-v4/vsim-cold/01.webp"
+          "image": "assets/works-v4/vsim-cold/01.webp",
+          "full": "首页(2026.6.26)"
         },
         {
           "no": "02",
@@ -1200,21 +1312,24 @@
         },
         {
           "no": "03",
-          "label": "主页-实验说明",
+          "label": "主页·实验说明",
           "pageType": "冷库虚拟仿真",
-          "image": "assets/works-v4/vsim-cold/03.webp"
+          "image": "assets/works-v4/vsim-cold/03.webp",
+          "full": "主页-实验说明"
         },
         {
           "no": "04",
-          "label": "主页-当前数据-详情-停止",
+          "label": "当前数据·停止",
           "pageType": "冷库虚拟仿真",
-          "image": "assets/works-v4/vsim-cold/04.webp"
+          "image": "assets/works-v4/vsim-cold/04.webp",
+          "full": "主页-当前数据-详情-停止"
         },
         {
           "no": "05",
-          "label": "主页-系统原理图",
+          "label": "主页·系统原理图",
           "pageType": "冷库虚拟仿真",
-          "image": "assets/works-v4/vsim-cold/05.webp"
+          "image": "assets/works-v4/vsim-cold/05.webp",
+          "full": "主页-系统原理图"
         },
         {
           "no": "06",
@@ -1230,21 +1345,24 @@
         },
         {
           "no": "08",
-          "label": "融霜实验-压缩机",
+          "label": "融霜实验·压缩机",
           "pageType": "冷库虚拟仿真",
-          "image": "assets/works-v4/vsim-cold/08.webp"
+          "image": "assets/works-v4/vsim-cold/08.webp",
+          "full": "融霜实验-压缩机"
         },
         {
           "no": "09",
-          "label": "融霜实验-液泵",
+          "label": "融霜实验·液泵",
           "pageType": "冷库虚拟仿真",
-          "image": "assets/works-v4/vsim-cold/09.webp"
+          "image": "assets/works-v4/vsim-cold/09.webp",
+          "full": "融霜实验-液泵"
         },
         {
           "no": "10",
-          "label": "设备定位的选择切换",
+          "label": "设备定位切换",
           "pageType": "冷库虚拟仿真",
-          "image": "assets/works-v4/vsim-cold/10.webp"
+          "image": "assets/works-v4/vsim-cold/10.webp",
+          "full": "设备定位的选择切换"
         }
       ]
     },
@@ -1281,15 +1399,17 @@
       "screens": [
         {
           "no": "01",
-          "label": "认知实习-转炉炼钢流程（首页）",
+          "label": "转炉炼钢·首页",
           "pageType": "钢铁连铸过程虚拟仿真",
-          "image": "assets/works-v4/vsim-steel/01.webp"
+          "image": "assets/works-v4/vsim-steel/01.webp",
+          "full": "认知实习-转炉炼钢流程（首页）"
         },
         {
           "no": "02",
-          "label": "认知实习-高炉炼铁流程（首页）",
+          "label": "高炉炼铁·首页",
           "pageType": "钢铁连铸过程虚拟仿真",
-          "image": "assets/works-v4/vsim-steel/02.webp"
+          "image": "assets/works-v4/vsim-steel/02.webp",
+          "full": "认知实习-高炉炼铁流程（首页）"
         },
         {
           "no": "03",
@@ -1299,39 +1419,45 @@
         },
         {
           "no": "04",
-          "label": "供氧系统 pid 动态调整实验-说明",
+          "label": "供氧 PID·说明",
           "pageType": "钢铁连铸过程虚拟仿真",
-          "image": "assets/works-v4/vsim-steel/04.webp"
+          "image": "assets/works-v4/vsim-steel/04.webp",
+          "full": "供氧系统 pid 动态调整实验-说明"
         },
         {
           "no": "05",
-          "label": "供氧系统 pid 动态调整实验-说明（2）",
+          "label": "供氧 PID·说明 2",
           "pageType": "钢铁连铸过程虚拟仿真",
-          "image": "assets/works-v4/vsim-steel/05.webp"
+          "image": "assets/works-v4/vsim-steel/05.webp",
+          "full": "供氧系统 pid 动态调整实验-说明（2）"
         },
         {
           "no": "06",
-          "label": "供氧系统 pid 动态调整实验-连接&编程",
+          "label": "供氧 PID·连接编程",
           "pageType": "钢铁连铸过程虚拟仿真",
-          "image": "assets/works-v4/vsim-steel/06.webp"
+          "image": "assets/works-v4/vsim-steel/06.webp",
+          "full": "供氧系统 pid 动态调整实验-连接&编程"
         },
         {
           "no": "07",
-          "label": "功能页面（1.4）",
+          "label": "功能页面",
           "pageType": "钢铁连铸过程虚拟仿真",
-          "image": "assets/works-v4/vsim-steel/07.webp"
+          "image": "assets/works-v4/vsim-steel/07.webp",
+          "full": "功能页面（1.4）"
         },
         {
           "no": "08",
-          "label": "认知实习-高炉炼铁流程（动画运行）",
+          "label": "高炉炼铁·动画",
           "pageType": "钢铁连铸过程虚拟仿真",
-          "image": "assets/works-v4/vsim-steel/08.webp"
+          "image": "assets/works-v4/vsim-steel/08.webp",
+          "full": "认知实习-高炉炼铁流程（动画运行）"
         },
         {
           "no": "09",
-          "label": "认知实习-高炉炼铁流程（设备认知）",
+          "label": "高炉炼铁·设备认知",
           "pageType": "钢铁连铸过程虚拟仿真",
-          "image": "assets/works-v4/vsim-steel/09.webp"
+          "image": "assets/works-v4/vsim-steel/09.webp",
+          "full": "认知实习-高炉炼铁流程（设备认知）"
         },
         {
           "no": "10",
@@ -1396,15 +1522,17 @@
       "screens": [
         {
           "no": "01",
-          "label": "首页3.0",
+          "label": "首页 3.0",
           "pageType": "小帮手 3.0",
-          "image": "assets/works-v4/xiaobangshou/01.webp"
+          "image": "assets/works-v4/xiaobangshou/01.webp",
+          "full": "首页3.0"
         },
         {
           "no": "02",
-          "label": "首页复制扩展",
+          "label": "首页·扩展",
           "pageType": "小帮手 3.0",
-          "image": "assets/works-v4/xiaobangshou/02.webp"
+          "image": "assets/works-v4/xiaobangshou/02.webp",
+          "full": "首页复制扩展"
         },
         {
           "no": "03",
@@ -1432,9 +1560,10 @@
         },
         {
           "no": "07",
-          "label": "好友帮点-好友未参加",
+          "label": "好友帮点·未参加",
           "pageType": "小帮手 3.0",
-          "image": "assets/works-v4/xiaobangshou/07.webp"
+          "image": "assets/works-v4/xiaobangshou/07.webp",
+          "full": "好友帮点-好友未参加"
         },
         {
           "no": "08",
@@ -1444,9 +1573,10 @@
         },
         {
           "no": "09",
-          "label": "师傅入驻页面1",
+          "label": "师傅入驻",
           "pageType": "小帮手 3.0",
-          "image": "assets/works-v4/xiaobangshou/09.webp"
+          "image": "assets/works-v4/xiaobangshou/09.webp",
+          "full": "师傅入驻页面1"
         },
         {
           "no": "10",
@@ -1456,15 +1586,17 @@
         },
         {
           "no": "11",
-          "label": "待服务 工程师",
+          "label": "待服务·工程师",
           "pageType": "小帮手 3.0",
-          "image": "assets/works-v4/xiaobangshou/11.webp"
+          "image": "assets/works-v4/xiaobangshou/11.webp",
+          "full": "待服务 工程师"
         },
         {
           "no": "12",
-          "label": "服务管理删除",
+          "label": "服务管理·删除",
           "pageType": "小帮手 3.0",
-          "image": "assets/works-v4/xiaobangshou/12.webp"
+          "image": "assets/works-v4/xiaobangshou/12.webp",
+          "full": "服务管理删除"
         },
         {
           "no": "13",
@@ -1474,9 +1606,10 @@
         },
         {
           "no": "14",
-          "label": "积分-（已完成）",
+          "label": "积分·已完成",
           "pageType": "小帮手 3.0",
-          "image": "assets/works-v4/xiaobangshou/14.webp"
+          "image": "assets/works-v4/xiaobangshou/14.webp",
+          "full": "积分-（已完成）"
         },
         {
           "no": "15",
@@ -1492,9 +1625,10 @@
         },
         {
           "no": "17",
-          "label": "订单筛选后",
+          "label": "订单·筛选后",
           "pageType": "小帮手 3.0",
-          "image": "assets/works-v4/xiaobangshou/17.webp"
+          "image": "assets/works-v4/xiaobangshou/17.webp",
+          "full": "订单筛选后"
         }
       ],
       "cover": null,
@@ -1612,9 +1746,10 @@
         },
         {
           "no": "02",
-          "label": "登录页2",
+          "label": "登录页 2",
           "pageType": "每刻检",
-          "image": "assets/works-v4/meikejian/02.webp"
+          "image": "assets/works-v4/meikejian/02.webp",
+          "full": "登录页2"
         },
         {
           "no": "03",
@@ -1624,51 +1759,59 @@
         },
         {
           "no": "04",
-          "label": "上报结果2",
+          "label": "上报结果 2",
           "pageType": "每刻检",
-          "image": "assets/works-v4/meikejian/04.webp"
+          "image": "assets/works-v4/meikejian/04.webp",
+          "full": "上报结果2"
         },
         {
           "no": "05",
-          "label": "上报结果4",
+          "label": "上报结果 4",
           "pageType": "每刻检",
-          "image": "assets/works-v4/meikejian/05.webp"
+          "image": "assets/works-v4/meikejian/05.webp",
+          "full": "上报结果4"
         },
         {
           "no": "06",
-          "label": "实时统计3-点击拍照",
+          "label": "实时统计·拍照",
           "pageType": "每刻检",
-          "image": "assets/works-v4/meikejian/06.webp"
+          "image": "assets/works-v4/meikejian/06.webp",
+          "full": "实时统计3-点击拍照"
         },
         {
           "no": "07",
-          "label": "微信授权1",
+          "label": "微信授权",
           "pageType": "每刻检",
-          "image": "assets/works-v4/meikejian/07.webp"
+          "image": "assets/works-v4/meikejian/07.webp",
+          "full": "微信授权1"
         },
         {
           "no": "08",
-          "label": "快速登记1",
+          "label": "快速登记 1",
           "pageType": "每刻检",
-          "image": "assets/works-v4/meikejian/08.webp"
+          "image": "assets/works-v4/meikejian/08.webp",
+          "full": "快速登记1"
         },
         {
           "no": "09",
-          "label": "快速登记2",
+          "label": "快速登记 2",
           "pageType": "每刻检",
-          "image": "assets/works-v4/meikejian/09.webp"
+          "image": "assets/works-v4/meikejian/09.webp",
+          "full": "快速登记2"
         },
         {
           "no": "10",
-          "label": "我的2",
+          "label": "我的 2",
           "pageType": "每刻检",
-          "image": "assets/works-v4/meikejian/10.webp"
+          "image": "assets/works-v4/meikejian/10.webp",
+          "full": "我的2"
         },
         {
           "no": "11",
-          "label": "我的4",
+          "label": "我的 4",
           "pageType": "每刻检",
-          "image": "assets/works-v4/meikejian/11.webp"
+          "image": "assets/works-v4/meikejian/11.webp",
+          "full": "我的4"
         },
         {
           "no": "12",
@@ -1678,9 +1821,10 @@
         },
         {
           "no": "13",
-          "label": "数据概览-新增地图2",
+          "label": "数据概览·地图",
           "pageType": "每刻检",
-          "image": "assets/works-v4/meikejian/13.webp"
+          "image": "assets/works-v4/meikejian/13.webp",
+          "full": "数据概览-新增地图2"
         },
         {
           "no": "14",
@@ -1690,21 +1834,24 @@
         },
         {
           "no": "15",
-          "label": "检测结果2-1",
+          "label": "检测结果 2-1",
           "pageType": "每刻检",
-          "image": "assets/works-v4/meikejian/15.webp"
+          "image": "assets/works-v4/meikejian/15.webp",
+          "full": "检测结果2-1"
         },
         {
           "no": "16",
-          "label": "检测结果2-2",
+          "label": "检测结果 2-2",
           "pageType": "每刻检",
-          "image": "assets/works-v4/meikejian/16.webp"
+          "image": "assets/works-v4/meikejian/16.webp",
+          "full": "检测结果2-2"
         },
         {
           "no": "17",
-          "label": "检测结果2",
+          "label": "检测结果 2",
           "pageType": "每刻检",
-          "image": "assets/works-v4/meikejian/17.webp"
+          "image": "assets/works-v4/meikejian/17.webp",
+          "full": "检测结果2"
         },
         {
           "no": "18",
@@ -1742,39 +1889,45 @@
       "screens": [
         {
           "no": "01",
-          "label": "2026.5.1",
+          "label": "2026 五一",
           "pageType": "运营",
-          "image": "assets/works-v4/posters/01.webp"
+          "image": "assets/works-v4/posters/01.webp",
+          "full": "2026.5.1"
         },
         {
           "no": "02",
-          "label": "2026.端午",
+          "label": "2026 端午",
           "pageType": "运营",
-          "image": "assets/works-v4/posters/02.webp"
+          "image": "assets/works-v4/posters/02.webp",
+          "full": "2026.端午"
         },
         {
           "no": "03",
-          "label": "2026.端午（2）",
+          "label": "2026 端午 2",
           "pageType": "运营",
-          "image": "assets/works-v4/posters/03.webp"
+          "image": "assets/works-v4/posters/03.webp",
+          "full": "2026.端午（2）"
         },
         {
           "no": "04",
-          "label": "2026国庆",
+          "label": "2026 国庆",
           "pageType": "运营",
-          "image": "assets/works-v4/posters/04.webp"
+          "image": "assets/works-v4/posters/04.webp",
+          "full": "2026国庆"
         },
         {
           "no": "05",
-          "label": "2027. 元旦",
+          "label": "2027 元旦",
           "pageType": "运营",
-          "image": "assets/works-v4/posters/05.webp"
+          "image": "assets/works-v4/posters/05.webp",
+          "full": "2027. 元旦"
         },
         {
           "no": "06",
-          "label": "AI+虚拟仿真实验教学项目省级、国家级",
+          "label": "AI 仿真·省级国家级",
           "pageType": "运营",
-          "image": "assets/works-v4/posters/06.webp"
+          "image": "assets/works-v4/posters/06.webp",
+          "full": "AI+虚拟仿真实验教学项目省级、国家级"
         },
         {
           "no": "07",
@@ -1784,15 +1937,17 @@
         },
         {
           "no": "08",
-          "label": "易拉宝-OBE",
+          "label": "易拉宝·OBE",
           "pageType": "运营",
-          "image": "assets/works-v4/posters/08.webp"
+          "image": "assets/works-v4/posters/08.webp",
+          "full": "易拉宝-OBE"
         },
         {
           "no": "09",
-          "label": "易拉宝-集成电路(2026.7.8)",
+          "label": "易拉宝·集成电路",
           "pageType": "运营",
-          "image": "assets/works-v4/posters/09.webp"
+          "image": "assets/works-v4/posters/09.webp",
+          "full": "易拉宝-集成电路(2026.7.8)"
         },
         {
           "no": "10",
@@ -1814,9 +1969,10 @@
         },
         {
           "no": "13",
-          "label": "自定义预设 6",
+          "label": "自定义预设",
           "pageType": "运营",
-          "image": "assets/works-v4/posters/13.webp"
+          "image": "assets/works-v4/posters/13.webp",
+          "full": "自定义预设 6"
         },
         {
           "no": "14",
@@ -1826,9 +1982,10 @@
         },
         {
           "no": "15",
-          "label": "金钞设计-终稿",
+          "label": "金钞设计·终稿",
           "pageType": "运营",
-          "image": "assets/works-v4/posters/15.webp"
+          "image": "assets/works-v4/posters/15.webp",
+          "full": "金钞设计-终稿"
         }
       ],
       "cover": null,
@@ -2039,27 +2196,31 @@
       "screens": [
         {
           "no": "01",
-          "label": "3D 粘土与磨砂玻璃图标集",
+          "label": "3D 粘土图标集",
           "pageType": "3D 质感",
-          "image": "assets/works/icons-3d-01.webp"
+          "image": "assets/works/icons-3d-01.webp",
+          "full": "3D 粘土与磨砂玻璃图标集"
         },
         {
           "no": "02",
-          "label": "扁平双色业务图标集",
+          "label": "扁平双色图标集",
           "pageType": "扁平",
-          "image": "assets/works/icons-flat-01.webp"
+          "image": "assets/works/icons-flat-01.webp",
+          "full": "扁平双色业务图标集"
         },
         {
           "no": "03",
-          "label": "线性 & 面性双态规范对照",
+          "label": "线性 & 面性对照",
           "pageType": "线性 / 面性",
-          "image": "assets/works/icons-linfill-01.webp"
+          "image": "assets/works/icons-linfill-01.webp",
+          "full": "线性 & 面性双态规范对照"
         },
         {
           "no": "04",
-          "label": "启蒙 App 图标规范与落地（作品集原稿）",
+          "label": "启蒙 App 图标原稿",
           "pageType": "App 落地",
-          "image": "assets/works/icons-qimeng-01.webp"
+          "image": "assets/works/icons-qimeng-01.webp",
+          "full": "启蒙 App 图标规范与落地（作品集原稿）"
         }
       ]
     },
@@ -2106,9 +2267,10 @@
         },
         {
           "no": "03",
-          "label": "居家舒缓与健康日常",
+          "label": "居家健康日常",
           "pageType": "生活方式",
-          "image": "assets/illustrations/flat-ill-03-wellness.webp"
+          "image": "assets/illustrations/flat-ill-03-wellness.webp",
+          "full": "居家舒缓与健康日常"
         },
         {
           "no": "04",
@@ -2124,9 +2286,10 @@
         },
         {
           "no": "06",
-          "label": "医疗健康与人物原稿总览（作品集）",
+          "label": "医疗健康·原稿",
           "pageType": "作品集原稿",
-          "image": "assets/illustrations/flat-ill-06-portfolio.webp"
+          "image": "assets/illustrations/flat-ill-06-portfolio.webp",
+          "full": "医疗健康与人物原稿总览（作品集）"
         }
       ]
     },
@@ -2161,39 +2324,45 @@
       "screens": [
         {
           "no": "01",
-          "label": "石刻抱石馆室内空间概念",
+          "label": "抱石馆空间概念",
           "pageType": "空间概念",
-          "image": "assets/works/aigc-shike-01.webp"
+          "image": "assets/works/aigc-shike-01.webp",
+          "full": "石刻抱石馆室内空间概念"
         },
         {
           "no": "02",
-          "label": "「小石」IP 盲盒手办概念",
+          "label": "小石·盲盒手办",
           "pageType": "IP 潮玩",
-          "image": "assets/works/aigc-shike-02.webp"
+          "image": "assets/works/aigc-shike-02.webp",
+          "full": "「小石」IP 盲盒手办概念"
         },
         {
           "no": "03",
-          "label": "品牌文创周边与会员礼盒",
+          "label": "文创周边·会员礼盒",
           "pageType": "文创物料",
-          "image": "assets/works/aigc-shike-03.webp"
+          "image": "assets/works/aigc-shike-03.webp",
+          "full": "品牌文创周边与会员礼盒"
         },
         {
           "no": "04",
-          "label": "「小石」夏日户外野攀主视觉",
+          "label": "小石·夏日野攀",
           "pageType": "主题视觉",
-          "image": "assets/works/aigc-shike-04.webp"
+          "image": "assets/works/aigc-shike-04.webp",
+          "full": "「小石」夏日户外野攀主视觉"
         },
         {
           "no": "05",
-          "label": "「小石」荧光夜攀派对视觉",
+          "label": "小石·夜攀派对",
           "pageType": "活动视觉",
-          "image": "assets/works/aigc-shike-05.webp"
+          "image": "assets/works/aigc-shike-05.webp",
+          "full": "「小石」荧光夜攀派对视觉"
         },
         {
           "no": "06",
-          "label": "圣诞 / 新春 / 挑战赛三部曲（作品集原稿）",
+          "label": "节日三部曲·原稿",
           "pageType": "作品集原稿",
-          "image": "assets/works/aigc-shike-06.webp"
+          "image": "assets/works/aigc-shike-06.webp",
+          "full": "圣诞 / 新春 / 挑战赛三部曲（作品集原稿）"
         }
       ]
     }

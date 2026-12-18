@@ -183,7 +183,7 @@
     if (!ps.length) {
       stage = '<div class="gcanvas ph-canvas">' + placeholder(it, true) + '</div><div class="gcaption"><span>00 · 项目封面</span><span>' + PENDING + "</span></div>";
     } else {
-      var thumbs = ps.map(function (s, i) { return '<button class="gthumb ' + (i === gal.idx ? "active" : "") + '" data-gidx="' + i + '" title="' + esc(s.no + " · " + s.label) + '"><span class="gthumb-img"><img src="' + esc(s.image) + '" alt="' + esc(s.label) + '"></span><span class="gthumb-lb"><b>' + esc(s.no) + "</b>" + esc(s.label) + "</span></button>"; }).join("");
+      var thumbs = ps.map(function (s, i) { return '<button class="gthumb ' + (i === gal.idx ? "active" : "") + '" data-gidx="' + i + '" title="' + esc(s.no + " · " + (s.full || s.label)) + '"><span class="gthumb-img"><img src="' + esc(s.image) + '" alt="' + esc(s.label) + '"></span><span class="gthumb-lb"><b>' + esc(s.no) + "</b>" + esc(s.label) + "</span></button>"; }).join("");
       stage = '<div class="gcanvas' + (gal.zoom ? " zoom" : "") + '" id="gcanvas"><img id="gimg" src="' + esc(p.image) + '" alt="' + esc(it.title + " · " + p.label) + '"></div>' +
         (multi ? '<button class="gnav prev" data-gstep="-1" aria-label="上一页"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><button class="gnav next" data-gstep="1" aria-label="下一页"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>' : "") +
         '<div class="gcaption"><span>' + esc(p.no) + " · " + esc(p.label) + (p.pageType ? " · " + esc(p.pageType) : "") + "</span><span>" + (gal.idx + 1) + " / " + ps.length + (multi ? " · 点击图片放大，← → 切换" : " · 点击图片放大") + "</span></div>" +
@@ -893,10 +893,9 @@
   setMode(document.documentElement.getAttribute("data-theme"), true);
   mountSheep();
 
-  Promise.all(["data/works.json", "data/assets.json", "data/docs.json", "data/portfolio.json"].map(function (u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }))
+  Promise.all(["data/works.json", "data/assets.json", "data/docs.json", "data/portfolio.json"].map(function (u) { return u + "?v=20261218v5"; }).map(function (u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }))
     .then(function (r) {
       DATA.works = r[0]; DATA.assets = r[1]; DATA.docs = r[2]; DATA.pf = r[3];
-      $("#updated").textContent = "最近更新：" + DATA.works.updatedAt;
       setTab(location.hash.slice(1) || "featured");
     })
     .catch(function (err) { console.error("BOOT_ERR:", err && err.stack || err); document.querySelector("main").innerHTML = '<div class="empty">数据加载失败，请刷新重试。</div>'; });
