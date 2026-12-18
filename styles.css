@@ -1734,3 +1734,9 @@ html[data-theme="corp"] .eg-congrats::before,html[data-theme="corp"] .eg-cg-x{ba
 
 /* v11 图片防拖拽保存 */
 img{-webkit-user-drag:none;-webkit-touch-callout:none}
+
+/* ===== v14 · 公开引流版隐藏简历与48页完整作品集 ===== */
+html[data-mode="public"] [data-resume],
+html[data-mode="public"] [data-pf-jump],
+html[data-mode="public"] .eg-dl,
+html[data-mode="public"] .pf48 { display: none !important; }

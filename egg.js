@@ -1,6 +1,7 @@
 /* ===== v13 · 互动彩蛋（盖章 + 便签墙 + 投喂小羊 + 建联卡 · Supabase 云端互通） ===== */
 (function () {
   "use strict";
+  var IS_PUB = document.documentElement.getAttribute("data-mode") === "public" || !!window.__IS_PUBLIC__;
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
@@ -94,7 +95,7 @@
   ];
   var PRESETS = [
     "作品集很扎实，想约时间聊聊 👋",
-    "对你的 AI/VR 项目很感兴趣，求发 PDF 简历",
+    IS_PUB ? "对你的 AI/VR 项目很感兴趣，想深入交流一下！" : "对你的 AI/VR 项目很感兴趣，求发 PDF 简历",
     "审美和交互细节很赞，已加入重点关注！"
   ];
   var COLORS = [["lime", "#B8F227", "荧光绿"], ["sky", "#93C5FD", "晴空蓝"], ["yellow", "#FDE047", "奶油黄"]];
@@ -273,7 +274,7 @@
       el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite");
       el.innerHTML = '<button type="button" class="eg-cg-x" aria-label="关闭">✕</button>' +
         '<div class="eg-cg-ic" aria-hidden="true">🎉</div>' +
-        '<h3>🎉 恭喜通关！谢谢你耐心看完杨丽的作品集</h3>' +
+        (IS_PUB ? '<h3>🎉 恭喜通关！谢谢你耐心看完小羊的作品集</h3>' : '<h3>🎉 恭喜通关！谢谢你耐心看完杨丽的作品集</h3>') +
         '<p>你的便签已稳稳贴上白板！奉上一波满屏青草与续命咖啡，祝今天能量满格，期待和你聊聊～</p>';
       document.body.appendChild(el);
       el.querySelector(".eg-cg-x").addEventListener("click", function () { hideCongrats(); });
@@ -348,8 +349,8 @@
     var root = $("#egg-root"); if (!root || mounted) return;
     mounted = true;
     root.innerHTML =
-      '<header class="eg-head"><div><p class="eg-kicker"><i></i>For HR &amp; Hiring Team · 互动白板</p><h1>互动彩蛋</h1><p class="eg-sub">看完作品，盖个章、贴张便签，或者投喂一下小羊。盖章、便签和投喂记录云端同步，所有访客都能看到。</p></div>' +
-      '<div class="eg-legend" aria-hidden="true"><span class="eg-cursor c1"><svg viewBox="0 0 24 24"><path d="M4 3l16 7-7 2.5L10.5 20z"/></svg><b>HR</b></span><span class="eg-cursor c2"><svg viewBox="0 0 24 24"><path d="M4 3l16 7-7 2.5L10.5 20z"/></svg><b>杨丽</b></span></div></header>' +
+      '<header class="eg-head"><div><p class="eg-kicker"><i></i>' + (IS_PUB ? 'For Visitors &amp; Friends' : 'For HR &amp; Hiring Team') + ' · 互动白板</p><h1>互动彩蛋</h1><p class="eg-sub">看完作品，盖个章、贴张便签，或者投喂一下小羊。盖章、便签和投喂记录云端同步，所有访客都能看到。</p></div>' +
+      '<div class="eg-legend" aria-hidden="true"><span class="eg-cursor c1"><svg viewBox="0 0 24 24"><path d="M4 3l16 7-7 2.5L10.5 20z"/></svg><b>' + (IS_PUB ? '访客' : 'HR') + '</b></span><span class="eg-cursor c2"><svg viewBox="0 0 24 24"><path d="M4 3l16 7-7 2.5L10.5 20z"/></svg><b>' + (IS_PUB ? '小羊' : '杨丽') + '</b></span></div></header>' +
       '<div class="eg-grid">' +
         '<section class="eg-left">' +
           '<div class="eg-card eg-stamps"><div class="eg-card-h"><span class="eg-no">01</span><div><h2>一键盖章</h2><p>不用打字，点一下就好</p></div></div>' +
@@ -376,9 +377,9 @@
             '<div class="eg-egg" id="eg-egg"><span>隐藏彩蛋</span><p id="eg-egg-t">点一下「投喂小羊」，看看藏了什么 👀</p></div></div>' +
           '<div class="eg-card eg-contact"><div class="eg-status"><i></i>目前可随时沟通 · 南京</div>' +
             '<h2>期待和你聊聊</h2><p class="eg-contact-sub">AI 产品 · B/C 端 UI · 0-1 产品与设计</p>' +
-            '<a class="eg-btn eg-dl" href="assets/resume/yangli-resume.pdf" download="杨丽-简历.pdf" target="_blank" rel="noopener">📄 下载 PDF 完整简历</a>' +
+            (IS_PUB ? '' : '<a class="eg-btn eg-dl" href="assets/resume/yangli-resume.pdf" download="杨丽-简历.pdf" target="_blank" rel="noopener">📄 下载 PDF 完整简历</a>') +
             '<button type="button" class="eg-btn eg-ghost" id="eg-goto-note">📝 去左侧贴张便签</button>' +
-            '<p class="eg-contact-note">如需微信/邮箱，欢迎通过招聘平台私信或在左侧留便签</p>' +
+            '<p class="eg-contact-note">' + (IS_PUB ? '如需完整简历或交流合作，欢迎通过平台私信或在左侧留便签' : '如需微信/邮箱，欢迎通过招聘平台私信或在左侧留便签') + '</p>' +
             '</div>' +
         '</aside>' +
       '</div>';

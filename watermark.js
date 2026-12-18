@@ -25,7 +25,7 @@
     return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
   }
   var who = param();
-  var LINE1 = who ? "杨丽原创 · 仅供 " + who + " 面试评估" : "杨丽原创 · 仅供受邀访客面试评估";
+  var LINE1 = who ? "杨丽原创 · 仅供 " + who + " 面试评估" : "小羊原创 · 仅供交流展示";
   var LINE2 = today() + " · 严禁转载盗用";
 
   function theme() { return document.documentElement.getAttribute("data-theme") === "corp" ? "corp" : "grass"; }

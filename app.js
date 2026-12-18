@@ -1,5 +1,64 @@
 (function () {
   "use strict";
+  var IS_PUB = document.documentElement.getAttribute("data-mode") === "public" || !!window.__IS_PUBLIC__;
+  var PUB_REPL = [
+    ["闻道之萌 AI 赋能教学实训平台", "AI 赋能智慧教学实训平台"],
+    ["闻道之萌 AI 新能源实训平台", "AI 赋能新能源实训平台"],
+    ["闻道之萌 AI 实训平台", "AI 赋能实训平台"],
+    ["闻道之萌 · ", "AI 实训平台 · "],
+    ["闻道之萌", "AI 实训平台"],
+    ["闻道系", "AI 实训系"],
+    ["每刻检多端检测系统（江苏美克）", "医疗多端检测系统"],
+    ["每刻检多端检测系统", "医疗多端检测系统"],
+    ["江苏美克多端医疗检测体系", "医疗多端检测系统"],
+    ["江苏美克 2021.06–2025.04 · ", "2021.06–2025.04 · "],
+    ["江苏美克", "某医疗科技企业"],
+    ["每刻检", "医疗多端检测系统"],
+    ["石刻攀岩微信小程序（售卡-约课-核销 MVP）", "室内攀岩馆小程序（售卡-约课-核销 MVP）"],
+    ["石刻攀岩微信小程序", "室内攀岩馆小程序"],
+    ["石刻攀岩小程序", "室内攀岩馆小程序"],
+    ["石刻攀岩", "室内攀岩馆"],
+    ["石刻系", "攀岩小程序系"],
+    ["小帮手 3.0 社区生活服务 App", "本地生活到家服务 App"],
+    ["小帮手 3.0", "本地生活到家服务 App"],
+    ["小帮手系", "到家服务系"],
+    ["小帮手", "本地生活到家服务 App"],
+    ["信业能源", "能源行业设计系统"],
+    ["南京信息工程大学 · 本科", "设计专业 · 本科"],
+    ["南京信息工程大学", "本科院校"],
+    ["杨丽", "小羊"]
+  ];
+  function pubText(v) {
+    if (!IS_PUB || typeof v !== "string") return v;
+    for (var i = 0; i < PUB_REPL.length; i++) {
+      if (v.indexOf(PUB_REPL[i][0]) !== -1) v = v.split(PUB_REPL[i][0]).join(PUB_REPL[i][1]);
+    }
+    return v;
+  }
+  function pubImg(src) {
+    if (!IS_PUB || typeof src !== "string") return src;
+    if (src === "assets/works-v4/wendao-portal/06.webp") return src;
+    return src.replace(/^assets\/works-v4\/(wendao-(?:portal|teacher|student|admin))\//, "assets/works-v4-pub/$1/");
+  }
+  function sanitizeNode(val) {
+    if (typeof val === "string") return pubText(pubImg(val));
+    if (Array.isArray(val)) return val.map(sanitizeNode);
+    if (val && typeof val === "object") {
+      var out = {};
+      Object.keys(val).forEach(function (k) { out[k] = sanitizeNode(val[k]); });
+      return out;
+    }
+    return val;
+  }
+  if (!IS_PUB) {
+    var bEl = document.querySelector(".brand");
+    if (bEl) bEl.setAttribute("aria-label", "杨丽 · 设计档案首页");
+    var bsEl = document.querySelector(".brand-text strong");
+    if (bsEl) bsEl.textContent = "杨丽 · 设计档案";
+    var ftEl = document.querySelector("footer.site-footer span");
+    if (ftEl) ftEl.textContent = "© 2027 杨丽 · 原创设计作品集，仅供招聘评估，严禁任何形式的转载、洗稿或商业用途。";
+  }
+
   var state = { tab: "featured", q: "", cat: "all", group: null, child: null, treeQ: "" };
   var collapsed = {};
   var gal = null;
@@ -169,7 +228,7 @@
         var allSc = [];
         grp.forEach(function (g) { (g.screens || []).forEach(function (s) { allSc.push({ no: (allSc.length + 1 < 10 ? "0" : "") + (allSc.length + 1), label: s.label, pageType: s.pageType || g.title, image: s.image }); }); });
         it = id === "wendao"
-          ? { id: "wendao", category: "B", group: "闻道之萌 AI 新能源实训平台", title: "闻道之萌 AI 新能源实训平台（0-1 全端合集）", subtitle: "原型图 + 教师端 + 学生端 + 管理端", role: "产品设计 + UI 设计", timeline: "2025.11 – 2026.12", status: "已上线", curation: "共 " + allSc.length + " 屏精选界面", summary: "0-1 兼任产品与 UI，覆盖原型图、门户/教师/学生/管理多端工作流与 RBAC 权限体系。", tags: ["B 端 0-1", "AI 教学", "产品+UI"], colors: ["#0D9488", "#2563EB", "#10B981", "#142119"], screens: allSc }
+          ? { id: "wendao", category: "B", group: pubText("闻道之萌 AI 新能源实训平台"), title: pubText("闻道之萌 AI 新能源实训平台（0-1 全端合集）"), subtitle: "原型图 + 教师端 + 学生端 + 管理端", role: "产品设计 + UI 设计", timeline: "2025.11 – 2026.12", status: "已上线", curation: "共 " + allSc.length + " 屏精选界面", summary: "0-1 兼任产品与 UI，覆盖原型图、门户/教师/学生/管理多端工作流与 RBAC 权限体系。", tags: ["B 端 0-1", "AI 教学", "产品+UI"], colors: ["#0D9488", "#2563EB", "#10B981", "#142119"], screens: allSc }
           : { id: "vsim", category: "B", group: "虚拟仿真实训平台", title: "高校虚拟仿真实训平台（5 套合集）", subtitle: "A/O 污水处理 VR、钢铁连铸、冷库、集成电路封装、AI+氢燃料无人机", role: "UI / 交互设计", timeline: "2025 – 2026", status: "5 套已上线", curation: "共 " + allSc.length + " 屏精选界面", summary: "5 套高校工业与环保虚拟仿真教学系统完整合集，覆盖 VR 沉浸界面、DCS 中控与三维实训 HUD。", tags: ["虚拟仿真", "VR / HUD", "已上线"], colors: ["#0D9488", "#0EA5E9", "#EA580C", "#0F172A"], screens: allSc };
       }
     }
@@ -720,7 +779,7 @@
     { t: "#AI产品×UI", c: "s-purple", x: 0.56, y: 0.05, r: 2 },
     { t: "#0-1产品与设计", c: "s-mint", x: 0.96, y: 0.14, r: -2.5 },
     { t: "#AI重度玩家", c: "s-white", x: 0.06, y: 0.44, r: 2.5 },
-    { t: "#石刻攀岩", c: "s-coral", x: 0.52, y: 0.46, r: -2 },
+    { t: IS_PUB ? "#攀岩小程序" : "#石刻攀岩", c: "s-coral", x: 0.52, y: 0.46, r: -2 },
     { t: "#VR交互", c: "s-lime", x: 0.94, y: 0.52, r: 3 },
     { t: "#设计系统控", c: "s-white", x: 0.16, y: 0.88, r: -1.5 },
     { t: "#正在找有趣的机会", c: "s-ink", x: 0.94, y: 0.9, r: 2 }
@@ -743,7 +802,7 @@
     { t: "#AI产品×UI", c: "s-purple", x: 0.56, y: 0.05, r: 2 },
     { t: "#0-1产品与设计", c: "s-mint", x: 0.96, y: 0.14, r: -2.5 },
     { t: "#AI重度玩家", c: "s-white", x: 0.06, y: 0.44, r: 2.5 },
-    { t: "#石刻攀岩", c: "s-coral", x: 0.52, y: 0.46, r: -2 },
+    { t: IS_PUB ? "#攀岩小程序" : "#石刻攀岩", c: "s-coral", x: 0.52, y: 0.46, r: -2 },
     { t: "#VR交互", c: "s-lime", x: 0.94, y: 0.52, r: 3 },
     { t: "#设计系统控", c: "s-white", x: 0.16, y: 0.88, r: -1.5 },
     { t: "#正在找有趣的机会", c: "s-ink", x: 0.94, y: 0.9, r: 2 }
@@ -763,7 +822,7 @@
   function shotCover(k) {
     var list = SHOTS[k];
     return '<div class="b-cover fig-cover shots">' +
-      list.map(function (s, i) { return '<img class="shot' + (i ? "" : " on") + '" src="' + s[2] + '" alt="' + esc(s[1]) + '"' + (i ? ' loading="lazy"' : "") + ">"; }).join("") +
+      list.map(function (s, i) { return '<img class="shot' + (i ? "" : " on") + '" src="' + pubImg(s[2]) + '" alt="' + esc(s[1]) + '"' + (i ? ' loading="lazy"' : "") + ">"; }).join("") +
       '<div class="mini-tabs" role="tablist">' + list.map(function (s, i) { return '<button type="button" role="tab" aria-selected="' + (!i) + '" class="' + (i ? "" : "on") + '" data-shot="' + k + ":" + i + '">' + esc(s[0]) + "</button>"; }).join("") + "</div>" +
       '<span class="shot-cap">' + esc(list[0][1]) + "</span></div>";
   }
@@ -791,12 +850,12 @@
         '<p class="hp-title"><mark>' + esc(h.title) + "</mark></p>" +
         '<p class="hp-focus">' + esc(h.focus) + "</p>" +
         '<p class="hp-intro">' + esc(h.intro) + "</p>" +
-        '<div class="hero-cta"><button class="btn primary pf-jump" data-pf-jump>浏览 48 页完整作品集 ↓</button><button class="btn" data-tab="works">项目成品' + ARROW + '</button><button class="btn" data-resume>查看在线简历</button></div>' +
+        (IS_PUB ? '<div class="hero-cta"><button class="btn primary" data-tab="works">浏览项目成品' + ARROW + '</button><button class="btn" data-tab="egg">互动彩蛋 · 留张便签</button></div>' : '<div class="hero-cta"><button class="btn primary pf-jump" data-pf-jump>浏览 48 页完整作品集 ↓</button><button class="btn" data-tab="works">项目成品' + ARROW + '</button><button class="btn" data-resume>查看在线简历</button></div>') +
       "</div>" +
       '<div class="playground" id="playground" aria-label="可拖拽贴纸游乐场">' +
         '<div class="pg-bar"><span class="pg-dots"><i></i><i></i><i></i></span><span class="pg-title">playground.fig · 拖拽贴纸试试</span><button type="button" class="pg-reset" data-sticker-reset>整理归位</button></div>' +
         '<div class="pg-board" id="pg-board">' +
-          '<span class="pg-cursor" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 1.5 13.5 7 8 8.4 5.6 14z"/></svg><b>杨丽</b></span>' +
+          '<span class="pg-cursor" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 1.5 13.5 7 8 8.4 5.6 14z"/></svg><b>' + (IS_PUB ? '小羊' : '杨丽') + '</b></span>' +
           STICKERS.map(function (s, i) { return '<button type="button" class="sticker ' + s.c + '" data-sticker="' + i + '" style="--r:' + s.r + 'deg">' + esc(s.t) + "</button>"; }).join("") +
         "</div>" +
       "</div>" +
@@ -805,7 +864,7 @@
 
     var tiles = [];
     // Row 1: 闻道之萌 (7 cols) + 个人状态卡 (5 cols)
-    tiles.push(projTile({ cls: "b-flag b-wendao", work: "wendao", title: "闻道之萌 AI 新能源实训平台",
+    tiles.push(projTile({ cls: "b-flag b-wendao", work: "wendao", title: pubText("闻道之萌 AI 新能源实训平台"),
       text: [cw.title, cw.desc, cw.kicker].concat(cw.facts || []).join(" "),
       cover: shotCover("wendao"), chips: [["B 端 · 0-1 · 四端"], ["2026.12 上线", "s-coral"], ["AI 工作台", "s-purple"]],
       desc: cw.desc, extra: '<div class="tags">' + (cw.facts || []).slice(0, 2).map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div>", n: screensN(cw.works || ["wendao-proto", "wendao-teacher", "wendao-student", "wendao-admin"]) }));
@@ -814,12 +873,12 @@
       '<div class="me-mood"><span class="me-label">当前心情 / 灵感状态机</span><button type="button" class="mood-btn" data-mood title="点击切换心情">' + esc(MOODS[moodIdx]) + '</button></div>' +
       '<ul class="me-meta">' + r.meta.map(function (m) { return "<li>" + esc(m) + "</li>"; }).join("") + "</ul>" +
       '<div class="me-stats"><div><b>UI 设计</b><span>设计系统与多端高保真</span></div><div><b>AI 产品 0-1</b><span>需求梳理 · 原型 · 落地</span></div><div><b>AIGC 工作流</b><span>图标 · 插画 · 视觉赋能</span></div></div>' +
-      '<div class="me-cta"><button class="btn primary" data-resume>打开简历' + ARROW + '</button><button class="btn" data-pf-jump>看完整作品集 ↓</button></div></article>' });
+      (IS_PUB ? '<div class="me-cta"><button class="btn primary" data-tab="works">查看项目成品' + ARROW + '</button><button class="btn" data-tab="egg">去互动彩蛋留便签</button></div></article>' : '<div class="me-cta"><button class="btn primary" data-resume>打开简历' + ARROW + '</button><button class="btn" data-pf-jump>看完整作品集 ↓</button></div></article>') });
 
     // Row 2 (图一 — exact 3 side-by-side cards): 1. 石刻攀岩小程序  2. 运营视觉设计  3. 每刻检
-    tiles.push(projTile({ cls: "b-sq b-shike", work: "shike", title: "石刻攀岩小程序",
+    tiles.push(projTile({ cls: "b-sq b-shike", work: "shike", title: pubText("石刻攀岩小程序"),
       text: [cs.title, cs.desc, cs.kicker, "售卡 约课 核销 MVP"].join(" "),
-      cover: phoneCover([["assets/works-v4/shike/01.webp", "石刻攀岩小程序首页"], ["assets/works-v4/shike/05.webp", "课程详情 · 约课"]], "tone-mint"),
+      cover: phoneCover([["assets/works-v4/shike/01.webp", pubText("石刻攀岩小程序首页")], ["assets/works-v4/shike/05.webp", "课程详情 · 约课"]], "tone-mint"),
       chips: [["售卡 · 约课 · 核销 MVP", "s-mint"], ["概念方案 · 未上线"]],
       desc: "为本地攀岩馆独立梳理需求与核心交易链路，落地高保真小程序核心页面与视觉规范。", n: screensN(["shike"]) }));
     tiles.push(projTile({ cls: "b-sq b-ops", work: "posters", title: "运营视觉设计",
@@ -827,11 +886,11 @@
       cover: '<div class="b-cover fig-cover bleed"><img src="assets/works-v4/posters/cover-bento.webp" alt="运营视觉 · 节日海报：五一、端午、元旦" loading="lazy"><span class="bleed-cap">节日海报 · 易拉宝 · 金钞设计</span></div>',
       chips: [["平面 · 运营"], ["海报 · 易拉宝 · 金钞", "s-coral"]],
       desc: "节日海报、展会易拉宝、金钞设计与品牌运营物料，统一品牌调性并延展到多场景传播。", n: screensN(["posters"]), unit: "张运营设计" }));
-    tiles.push(projTile({ cls: "b-sq b-meike", work: "meikejian", title: "每刻检多端检测系统",
-      text: [cm.title, cm.desc, cm.kicker, "受检端 扫描端 大屏端 每刻检"].join(" "),
-      cover: '<div class="b-cover fig-cover bleed"><img src="assets/works-v4/meikejian/13.webp" alt="每刻检 · 数据概览大屏" loading="lazy"><span class="bleed-cap">大屏端 · 数据概览</span></div>',
+    tiles.push(projTile({ cls: "b-sq b-meike", work: "meikejian", title: pubText("每刻检多端检测系统"),
+      text: [cm.title, cm.desc, cm.kicker, pubText("受检端 扫描端 大屏端 每刻检")].join(" "),
+      cover: '<div class="b-cover fig-cover bleed"><img src="assets/works-v4/meikejian/13.webp" alt="' + pubText('每刻检 · 数据概览大屏') + '" loading="lazy"><span class="bleed-cap">大屏端 · 数据概览</span></div>',
       chips: [["受检端 · 扫描端 · 大屏端"], ["已上线", "s-coral"]],
-      desc: "江苏美克 2021.06–2025.04 · 负责受检端、扫描端与实时数据大屏多端检测系统设计与上线。", n: screensN(["meikejian"]) }));
+      desc: pubText("江苏美克 2021.06–2025.04 · 负责受检端、扫描端与实时数据大屏多端检测系统设计与上线。"), n: screensN(["meikejian"]) }));
 
     // Row 3 (图二): 脑雾灵感库 (5 cols) + 虚拟仿真大卡 (7 cols, default cover = VR A/O 污水处理首页!)
     tiles.push({ html: '<a class="card bento b-side" href="' + esc(sd.url) + '" target="_blank" rel="noopener" data-text="' + esc([sd.title, sd.desc, sd.badge].concat(sd.tags).join(" ")) + '">' +
@@ -850,9 +909,9 @@
     var shown = tiles.map(function (t) { return t.html || t; }).filter(function (t) { if (!q) return true; var m = t.match(/data-text="([^"]*)"/); return matchQ([m ? m[1] : ""], q); });
     html += '<div class="sec-head bento-head"><h2>精选作品</h2><span>' + (q ? "搜索「" + esc(q) + "」· " + shown.length + " 个结果" : "点击卡片查看精选界面 · 封面小标签可切换预览不同端") + "</span></div>" +
       (shown.length ? '<div class="bento-grid">' + shown.join("") + "</div>" : '<div class="empty">没有匹配的精选内容，试试「项目成品」里的完整列表。</div>');
-    html += pfSection();
+    if (!IS_PUB) html += pfSection();
     $("#featured").innerHTML = html;
-    renderPf();
+    if (!IS_PUB) renderPf();
     placeStickers();
   }
   function boardInfo() { var b = $("#pg-board"); return b ? { el: b, w: b.clientWidth, h: b.clientHeight } : null; }
@@ -926,7 +985,7 @@
     requestAnimationFrame(placeStickers);
   }
   window.addEventListener("click", function (e) {
-    var t = e.target.closest && e.target.closest("[data-mode],[data-mood],[data-sheep],[data-sticker-reset],[data-shot]");
+    var t = e.target.closest && e.target.closest("button[data-mode],[data-mood],[data-sheep],[data-sticker-reset],[data-shot]");
     if (!t) return;
     e.stopPropagation();
     var ds = t.dataset;
@@ -1072,6 +1131,7 @@
 
   /* ---------- resume ---------- */
   function openResume() {
+    if (IS_PUB) return;
     var r = DATA.pf && DATA.pf.resume, name = (DATA.works.resume && DATA.works.resume.name) || "杨丽";
     if (!r) return toast("简历加载中，请稍后再试");
     $("#modal-body").innerHTML = '<div class="resume rs-a4"><header class="rs-head"><div><h2 id="modal-title">' + esc(name) + ' · 正式版简历</h2><p class="rs-note-top"><i aria-hidden="true">🔒</i>' + esc(r.note) + '</p></div>' +
@@ -1186,9 +1246,15 @@
   setMode(document.documentElement.getAttribute("data-theme"), true);
   mountSheep();
 
-  Promise.all(["data/works.json", "data/assets.json", "data/docs.json", "data/portfolio.json"].map(function (u) { return u + "?v=20261218v13"; }).map(function (u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }))
+  Promise.all(["data/works.json", "data/assets.json", "data/docs.json", "data/portfolio.json"].map(function (u) { return u + "?v=20261218v14"; }).map(function (u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }))
     .then(function (r) {
-      DATA.works = r[0]; DATA.assets = r[1]; DATA.docs = r[2]; DATA.pf = r[3];
+      DATA.works = IS_PUB ? sanitizeNode(r[0]) : r[0];
+      if (IS_PUB && DATA.works && Array.isArray(DATA.works.items)) {
+        DATA.works.items = DATA.works.items.filter(function (it) { return it.id !== "brochure"; });
+      }
+      DATA.assets = IS_PUB ? sanitizeNode(r[1]) : r[1];
+      DATA.docs = IS_PUB ? sanitizeNode(r[2]) : r[2];
+      DATA.pf = r[3];
       setTab(location.hash.slice(1) || "featured");
     })
     .catch(function (err) { console.error("BOOT_ERR:", err && err.stack || err); document.querySelector("main").innerHTML = '<div class="empty">数据加载失败，请刷新重试。</div>'; });
