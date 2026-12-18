@@ -239,13 +239,15 @@
   }
   function renderGallery() {
     var it = gal.it, ps = gal.pages, p = ps[gal.idx], multi = ps.length > 1;
+    var prevStrip = $(".gthumbs"), prevThumbScroll = prevStrip && gal.stripFor === it ? prevStrip.scrollLeft : 0;
+    gal.stripFor = it;
     var crumb = [catLabel(it.category), it.group].concat(state.child ? [state.child] : []).filter(function (v, i, a) { return v && a.indexOf(v) === i; }).map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("<i>›</i>");
     var stage;
     if (!ps.length) {
       stage = '<div class="gcanvas ph-canvas">' + placeholder(it, true) + '</div><div class="gcaption"><span>00 · 项目封面</span><span>' + PENDING + "</span></div>";
     } else {
-      var thumbs = ps.map(function (s, i) { return '<button class="gthumb ' + (i === gal.idx ? "active" : "") + '" data-gidx="' + i + '" title="' + esc(s.no + " · " + (s.full || s.label)) + '"><span class="gthumb-img"><img src="' + esc(s.image) + '" alt="' + esc(s.label) + '"></span><span class="gthumb-lb"><b>' + esc(s.no) + "</b>" + esc(s.label) + "</span></button>"; }).join("");
-      stage = '<div class="gcanvas' + (gal.zoom ? " zoom" : "") + (isTall(p) ? " tall" : "") + '" id="gcanvas"><img id="gimg" src="' + esc(p.image) + '" alt="' + esc(it.title + " · " + p.label) + '"></div>' +
+      var thumbs = ps.map(function (s, i) { return '<button class="gthumb ' + (i === gal.idx ? "active" : "") + '" data-gidx="' + i + '" title="' + esc(s.no + " · " + (s.full || s.label)) + '"><span class="gthumb-img"><img data-src="' + esc(s.image) + '" alt="' + esc(s.label) + '" loading="lazy" decoding="async" fetchpriority="low"></span><span class="gthumb-lb"><b>' + esc(s.no) + "</b>" + esc(s.label) + "</span></button>"; }).join("");
+      stage = '<div class="gcanvas' + (gal.zoom ? " zoom" : "") + (isTall(p) ? " tall" : "") + '" id="gcanvas"><img id="gimg" class="gimg-pending" src="' + esc(p.image) + '" alt="' + esc(it.title + " · " + p.label) + '" fetchpriority="high" decoding="async"></div>' +
         (multi ? '<button class="gnav prev" data-gstep="-1" aria-label="上一页"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><button class="gnav next" data-gstep="1" aria-label="下一页"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>' : "") +
         '<div class="gcaption"><span>' + esc(p.no) + " · " + esc(p.label) + (p.pageType ? " · " + esc(p.pageType) : "") + "</span><span>" + (gal.idx + 1) + " / " + ps.length + (multi ? " · 点击图片放大，← → 切换" : " · 点击图片放大") + "</span></div>" +
         (multi ? '<div class="gthumbs">' + thumbs + "</div>" : "");
@@ -267,6 +269,99 @@
         (colors.length ? '<div class="gblock"><p class="block-title">配色 · 点击复制</p>' + sw + "</div>" : "") +
         ((it.tags || []).length ? '<div class="gblock"><p class="block-title">标签</p><div class="tags">' + it.tags.map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div></div>" : "") +
       "</aside></div>";
+    if (ps.length) { bindMainImage(); setupThumbLazy(prevThumbScroll); preloadNext(); }
+  }
+
+  /* ---------- v16: gallery image loading (lazy thumbs, main-image priority, retry) ---------- */
+  var thumbIO = null, thumbScrollHandler = null;
+  function loadThumb(img) {
+    if (!img || img.hasAttribute("src")) return;
+    var src = img.getAttribute("data-src");
+    if (src) img.setAttribute("src", src);
+  }
+  function fallbackThumbs(strip) {
+    if (!strip || !gal) return;
+    var sr = strip.getBoundingClientRect();
+    $$(".gthumb", strip).forEach(function (b) {
+      var i = +b.getAttribute("data-gidx"), r = b.getBoundingClientRect();
+      var near = Math.abs(i - gal.idx) <= 6;
+      var visible = sr.width > 0 && r.width > 0 && r.right >= sr.left - 240 && r.left <= sr.right + 240;
+      if (near || visible) loadThumb(b.querySelector("img"));
+    });
+  }
+  function setupThumbLazy(prevScroll) {
+    if (thumbIO) { thumbIO.disconnect(); thumbIO = null; }
+    var strip = $(".gthumbs");
+    if (!strip) return;
+    if (prevScroll) strip.scrollLeft = prevScroll;
+    var active = $(".gthumb.active", strip);
+    if (active && active.scrollIntoView) { try { active.scrollIntoView({ block: "nearest", inline: "nearest" }); } catch (e) { active.scrollIntoView(false); } }
+    var imgs = $$("img[data-src]", strip);
+    if ("IntersectionObserver" in window) {
+      thumbIO = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (en) { if (en.isIntersecting) { loadThumb(en.target); obs.unobserve(en.target); } });
+      }, { root: strip, rootMargin: "0px 240px", threshold: 0 });
+      imgs.forEach(function (im) { thumbIO.observe(im); });
+    } else {
+      fallbackThumbs(strip);
+      requestAnimationFrame(function () { fallbackThumbs(strip); });
+      if (thumbScrollHandler) strip.removeEventListener("scroll", thumbScrollHandler);
+      thumbScrollHandler = function () { fallbackThumbs(strip); };
+      strip.addEventListener("scroll", thumbScrollHandler, { passive: true });
+    }
+  }
+  function preloadNext() {
+    if (!gal || gal.pages.length < 2) return;
+    [1, -1].forEach(function (d) {
+      var n = gal.pages[(gal.idx + d + gal.pages.length) % gal.pages.length];
+      if (n && n.image) { var im = new Image(); im.decoding = "async"; im.src = n.image; }
+    });
+  }
+  function bindMainImage() {
+    var c = $("#gcanvas"), img = $("#gimg");
+    if (!c || !img) return;
+    var base = img.getAttribute("src"), tries = 0;
+    function ready() {
+      c.classList.remove("is-loading", "is-error");
+      img.classList.remove("gimg-pending");
+      var l = $(".gload", c); if (l) l.remove();
+      var r = $(".gretry", c); if (r) r.remove();
+    }
+    function showLoading() {
+      if (c.classList.contains("is-loading")) return;
+      c.classList.add("is-loading");
+      if (!$(".gload", c)) c.insertAdjacentHTML("beforeend", '<div class="gload" role="status" aria-live="polite"><i aria-hidden="true"></i><span>图片加载中…</span></div>');
+    }
+    function failed() {
+      c.classList.remove("is-loading");
+      c.classList.add("is-error");
+      var l = $(".gload", c); if (l) l.remove();
+      if (!$(".gretry", c)) c.insertAdjacentHTML("beforeend", '<button type="button" class="gretry" data-gretry>国内访问较慢，点击重试加载</button>');
+    }
+    img.onload = ready;
+    img.onerror = function () {
+      if (tries < 1) {
+        tries++;
+        showLoading();
+        setTimeout(function () {
+          if ($("#gimg") !== img) return;
+          img.src = base + (base.indexOf("?") >= 0 ? "&" : "?") + "retry=" + Date.now();
+        }, 600);
+        return;
+      }
+      failed();
+    };
+    img._gretry = function () {
+      tries = 0;
+      c.classList.remove("is-error");
+      var r = $(".gretry", c); if (r) r.remove();
+      showLoading();
+      img.src = base + (base.indexOf("?") >= 0 ? "&" : "?") + "retry=" + Date.now();
+    };
+    if (img.complete && img.naturalWidth > 0) { ready(); return; }
+    if (img.complete && img.naturalWidth === 0 && base) { img.onerror(); return; }
+    // 只有加载超过 120ms 才显示骨架屏，已缓存的图片不会闪烁
+    setTimeout(function () { if ($("#gimg") === img && !(img.complete && img.naturalWidth > 0) && !c.classList.contains("is-error")) showLoading(); }, 120);
   }
   function isTall(p) { var im = p && p.image || ""; return /works-v4\/(shike|xiaobangshou|meikejian)\//.test(im) && p.w && p.h ? p.h / p.w > 2.05 : /works-v4\/shike\//.test(im); }
   function gstep(d) { if (!gal || gal.pages.length < 2) return; gal.idx = (gal.idx + d + gal.pages.length) % gal.pages.length; gal.zoom = false; renderGallery(); }
@@ -1180,7 +1275,7 @@
 
   /* ---------- events ---------- */
   document.addEventListener("click", function (e) {
-    var t = e.target.closest("[data-cg-spec],[data-cg-page],[data-cg-seg],[data-cg-tab],[data-cg-chip],[data-cg-toast],[data-cg-modal],[data-cg-close],[data-cg-confirm],[data-cg-reset],[data-cg-copy],[data-cscene],[data-comp-open],[data-cm-close],[data-tab],[data-res],[data-svg],[data-cat],[data-fold],[data-node],[data-group],[data-child],[data-iscene],[data-work],[data-icon-open],[data-copy-set],[data-doc],[data-pw-mod],[data-pw-dec],[data-hex],[data-gidx],[data-gstep],[data-copy-md],[data-copy-code],[data-close],#gcanvas,#drawer-btn,#side-close,#side-backdrop,#works-reset,[data-resume],[data-print],[data-ill],[data-lb],[data-lb-close]");
+    var t = e.target.closest("[data-cg-spec],[data-cg-page],[data-cg-seg],[data-cg-tab],[data-cg-chip],[data-cg-toast],[data-cg-modal],[data-cg-close],[data-cg-confirm],[data-cg-reset],[data-cg-copy],[data-cscene],[data-comp-open],[data-cm-close],[data-tab],[data-res],[data-svg],[data-cat],[data-fold],[data-node],[data-group],[data-child],[data-iscene],[data-work],[data-icon-open],[data-copy-set],[data-doc],[data-pw-mod],[data-pw-dec],[data-hex],[data-gidx],[data-gstep],[data-gretry],[data-copy-md],[data-copy-code],[data-close],#gcanvas,#drawer-btn,#side-close,#side-backdrop,#works-reset,[data-resume],[data-print],[data-ill],[data-lb],[data-lb-close]");
     if (!t) return;
     var ds = t.dataset;
     if (t.hasAttribute("data-resume")) return openResume();
@@ -1220,6 +1315,7 @@
     var pd = t.closest("[data-pw-dec]"); if (pd) { PW.dec = pd.dataset.pwDec; renderThinking(); return; }
     if (ds.gidx != null && gal) { gal.idx = +ds.gidx; gal.zoom = false; return renderGallery(); }
     if (ds.gstep && gal) return gstep(+ds.gstep);
+    if (t.hasAttribute("data-gretry")) { var gi = $("#gimg"); if (gi && gi._gretry) gi._gretry(); return; }
     if (t.id === "gcanvas" && gal) { gal.zoom = !gal.zoom; t.classList.toggle("zoom", gal.zoom); return; }
     if (ds.hex) return copy(ds.hex, "已复制色值 " + ds.hex);
     if (t.id === "drawer-btn") { $("#side").classList.add("open"); $("#side-backdrop").hidden = false; t.setAttribute("aria-expanded", "true"); return; }
@@ -1255,7 +1351,7 @@
   setMode(document.documentElement.getAttribute("data-theme"), true);
   mountSheep();
 
-  Promise.all(["data/works.json", "data/assets.json", "data/docs.json", "data/portfolio.json"].map(function (u) { return u + "?v=20261218v15"; }).map(function (u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }))
+  Promise.all(["data/works.json", "data/assets.json", "data/docs.json", "data/portfolio.json"].map(function (u) { return u + "?v=20261218v16"; }).map(function (u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }))
     .then(function (r) {
       DATA.works = IS_PUB ? sanitizeNode(r[0]) : r[0];
       if (IS_PUB && DATA.works && Array.isArray(DATA.works.items)) {
