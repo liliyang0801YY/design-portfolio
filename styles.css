@@ -1740,3 +1740,10 @@ html[data-mode="public"] [data-resume],
 html[data-mode="public"] [data-pf-jump],
 html[data-mode="public"] .eg-dl,
 html[data-mode="public"] .pf48 { display: none !important; }
+
+/* v15 · 公开版首页「本地生活到家服务 App」封面暖橙色调 */
+.phones.tone-coral{background:radial-gradient(120% 90% at 50% 0%,#FFF1E8 0%,#FFDCC9 62%,#FFC9AE 100%)}
+
+/* v15 · 公开引流版隐藏脑雾灵感库入口，虚拟仿真大卡占满整行，不留空洞 */
+html[data-mode="public"] .b-side, html[data-mode="public"] a[href*="brainfog-inspiration"] { display: none !important; }
+html[data-mode="public"] .b-vsim { grid-column: span 12; }

@@ -26,6 +26,7 @@
     ["信业能源", "能源行业设计系统"],
     ["南京信息工程大学 · 本科", "设计专业 · 本科"],
     ["南京信息工程大学", "本科院校"],
+    ["B 端平台、虚拟仿真与移动端精选核心页展示；平面运营、品牌画册、Icon、扁平插画与 AIGC 视觉完整收录", "B 端平台、虚拟仿真与移动端精选核心页展示"],
     ["杨丽", "小羊"]
   ];
   function pubText(v) {
@@ -881,11 +882,19 @@
       cover: phoneCover([["assets/works-v4/shike/01.webp", pubText("石刻攀岩小程序首页")], ["assets/works-v4/shike/05.webp", "课程详情 · 约课"]], "tone-mint"),
       chips: [["售卡 · 约课 · 核销 MVP", "s-mint"], ["概念方案 · 未上线"]],
       desc: "为本地攀岩馆独立梳理需求与核心交易链路，落地高保真小程序核心页面与视觉规范。", n: screensN(["shike"]) }));
+    if (IS_PUB) {
+    tiles.push(projTile({ cls: "b-sq b-xbs", work: "xiaobangshou", title: pubText("小帮手 3.0 社区生活服务 App"),
+      text: [cx.title, cx.desc, cx.kicker, "到家服务 社区生活 留存 DAU"].join(" "),
+      cover: phoneCover([["assets/works-v4/xiaobangshou/01.webp", "到家服务 App 首页"], ["assets/works-v4/xiaobangshou/13.webp", "清洗套餐 · 服务列表"]], "tone-coral"),
+      chips: [["移动端 · 到家服务"], ["3.0 改版 · 已上线", "s-coral"]],
+      desc: (cx.desc || "") + " 上线后留存 +12%、DAU +57%、找服务耗时 -14%。", n: screensN(["xiaobangshou"]) }));
+    } else {
     tiles.push(projTile({ cls: "b-sq b-ops", work: "posters", title: "运营视觉设计",
       text: "运营 平面 节日海报 易拉宝 金钞设计 品牌物料 五一 端午 国庆 元旦",
       cover: '<div class="b-cover fig-cover bleed"><img src="assets/works-v4/posters/cover-bento.webp" alt="运营视觉 · 节日海报：五一、端午、元旦" loading="lazy"><span class="bleed-cap">节日海报 · 易拉宝 · 金钞设计</span></div>',
       chips: [["平面 · 运营"], ["海报 · 易拉宝 · 金钞", "s-coral"]],
       desc: "节日海报、展会易拉宝、金钞设计与品牌运营物料，统一品牌调性并延展到多场景传播。", n: screensN(["posters"]), unit: "张运营设计" }));
+    }
     tiles.push(projTile({ cls: "b-sq b-meike", work: "meikejian", title: pubText("每刻检多端检测系统"),
       text: [cm.title, cm.desc, cm.kicker, pubText("受检端 扫描端 大屏端 每刻检")].join(" "),
       cover: '<div class="b-cover fig-cover bleed"><img src="assets/works-v4/meikejian/13.webp" alt="' + pubText('每刻检 · 数据概览大屏') + '" loading="lazy"><span class="bleed-cap">大屏端 · 数据概览</span></div>',
@@ -893,7 +902,7 @@
       desc: pubText("江苏美克 2021.06–2025.04 · 负责受检端、扫描端与实时数据大屏多端检测系统设计与上线。"), n: screensN(["meikejian"]) }));
 
     // Row 3 (图二): 脑雾灵感库 (5 cols) + 虚拟仿真大卡 (7 cols, default cover = VR A/O 污水处理首页!)
-    tiles.push({ html: '<a class="card bento b-side" href="' + esc(sd.url) + '" target="_blank" rel="noopener" data-text="' + esc([sd.title, sd.desc, sd.badge].concat(sd.tags).join(" ")) + '">' +
+    if (!IS_PUB) tiles.push({ html: '<a class="card bento b-side" href="' + esc(sd.url) + '" target="_blank" rel="noopener" data-text="' + esc([sd.title, sd.desc, sd.badge].concat(sd.tags).join(" ")) + '">' +
       '<div class="bs-win"><span class="pg-dots"><i></i><i></i><i></i></span><span class="bs-url">liliyang0801yy.github.io/brainfog-inspiration</span></div>' +
       '<div class="bs-main"><div class="side-mark"><svg viewBox="0 0 24 24"><path d="M12 3.5c-3.6 0-6.5 2.6-6.5 6 0 2 1 3.6 2.5 4.7V17h8v-2.8c1.5-1.1 2.5-2.7 2.5-4.7 0-3.4-2.9-6-6.5-6z"/><path d="M9.5 20h5"/></svg></div>' +
       '<div class="b-chips"><span class="pill s-purple">个人自建副项目</span><span class="pill s-white">' + esc(sd.badge) + "</span></div>" +
@@ -1246,11 +1255,18 @@
   setMode(document.documentElement.getAttribute("data-theme"), true);
   mountSheep();
 
-  Promise.all(["data/works.json", "data/assets.json", "data/docs.json", "data/portfolio.json"].map(function (u) { return u + "?v=20261218v14"; }).map(function (u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }))
+  Promise.all(["data/works.json", "data/assets.json", "data/docs.json", "data/portfolio.json"].map(function (u) { return u + "?v=20261218v15"; }).map(function (u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }))
     .then(function (r) {
       DATA.works = IS_PUB ? sanitizeNode(r[0]) : r[0];
       if (IS_PUB && DATA.works && Array.isArray(DATA.works.items)) {
-        DATA.works.items = DATA.works.items.filter(function (it) { return it.id !== "brochure"; });
+        /* v15 · 公开引流版：隐藏整个「平面」分类（运营海报 / 品牌画册 / Icon / 插画 / AIGC） */
+        DATA.works.items = DATA.works.items.filter(function (it) { return it.category !== "P"; });
+        if (DATA.works.taxonomy && Array.isArray(DATA.works.taxonomy.categories)) {
+          DATA.works.taxonomy.categories = DATA.works.taxonomy.categories.filter(function (c) { return c.key !== "P"; });
+        }
+        if (DATA.works.featured && Array.isArray(DATA.works.featured.cases)) {
+          DATA.works.featured.cases = DATA.works.featured.cases.filter(function (c) { return !(c.works || []).some(function (w) { return /^(posters|brochure|graphic-)/.test(w); }); });
+        }
       }
       DATA.assets = IS_PUB ? sanitizeNode(r[1]) : r[1];
       DATA.docs = IS_PUB ? sanitizeNode(r[2]) : r[2];
