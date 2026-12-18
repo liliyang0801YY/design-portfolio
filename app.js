@@ -184,7 +184,7 @@
       stage = '<div class="gcanvas ph-canvas">' + placeholder(it, true) + '</div><div class="gcaption"><span>00 · 项目封面</span><span>' + PENDING + "</span></div>";
     } else {
       var thumbs = ps.map(function (s, i) { return '<button class="gthumb ' + (i === gal.idx ? "active" : "") + '" data-gidx="' + i + '" title="' + esc(s.no + " · " + (s.full || s.label)) + '"><span class="gthumb-img"><img src="' + esc(s.image) + '" alt="' + esc(s.label) + '"></span><span class="gthumb-lb"><b>' + esc(s.no) + "</b>" + esc(s.label) + "</span></button>"; }).join("");
-      stage = '<div class="gcanvas' + (gal.zoom ? " zoom" : "") + '" id="gcanvas"><img id="gimg" src="' + esc(p.image) + '" alt="' + esc(it.title + " · " + p.label) + '"></div>' +
+      stage = '<div class="gcanvas' + (gal.zoom ? " zoom" : "") + (isTall(p) ? " tall" : "") + '" id="gcanvas"><img id="gimg" src="' + esc(p.image) + '" alt="' + esc(it.title + " · " + p.label) + '"></div>' +
         (multi ? '<button class="gnav prev" data-gstep="-1" aria-label="上一页"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><button class="gnav next" data-gstep="1" aria-label="下一页"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>' : "") +
         '<div class="gcaption"><span>' + esc(p.no) + " · " + esc(p.label) + (p.pageType ? " · " + esc(p.pageType) : "") + "</span><span>" + (gal.idx + 1) + " / " + ps.length + (multi ? " · 点击图片放大，← → 切换" : " · 点击图片放大") + "</span></div>" +
         (multi ? '<div class="gthumbs">' + thumbs + "</div>" : "");
@@ -207,6 +207,7 @@
         ((it.tags || []).length ? '<div class="gblock"><p class="block-title">标签</p><div class="tags">' + it.tags.map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div></div>" : "") +
       "</aside></div>";
   }
+  function isTall(p) { var im = p && p.image || ""; return /works-v4\/(shike|xiaobangshou|meikejian)\//.test(im) && p.w && p.h ? p.h / p.w > 2.05 : /works-v4\/shike\//.test(im); }
   function gstep(d) { if (!gal || gal.pages.length < 2) return; gal.idx = (gal.idx + d + gal.pages.length) % gal.pages.length; gal.zoom = false; renderGallery(); }
   function closeDrawer() { var sd = $("#side"); if (!sd) return; sd.classList.remove("open"); $("#side-backdrop").hidden = true; $("#drawer-btn").setAttribute("aria-expanded", "false"); }
 
@@ -492,7 +493,7 @@
   }
   function renderFeatured() {
     var f = DATA.works.featured, h = f.hero, r = DATA.works.resume, q = state.q;
-    var cw = caseOf("case-wendao"), cv = caseOf("case-vsim"), cm = caseOf("case-meike"), cs = caseOf("case-shike"), sd = f.side;
+    var cw = caseOf("case-wendao"), cv = caseOf("case-vsim"), cm = caseOf("case-meike"), cs = caseOf("case-shike"), cx = caseOf("case-xbs"), sd = f.side;
     var html = '<section class="hero-play">' +
       '<div class="hp-text">' +
         '<p class="hp-kicker"><span class="pill s-ink">Portfolio · 2018 — 2026</span><span class="pill s-coral">开放新机会</span></p>' +
@@ -525,17 +526,17 @@
       '<div class="me-stats"><div><b>UI 设计</b><span>设计系统与多端高保真</span></div><div><b>AI 产品 0-1</b><span>需求梳理 · 原型 · 落地</span></div><div><b>AIGC 工作流</b><span>图标 · 插画 · 视觉赋能</span></div></div>' +
       '<div class="me-cta"><button class="btn primary" data-resume>打开简历' + ARROW + '</button><button class="btn" data-pf-jump>看完整作品集 ↓</button></div></article>' });
 
-    // Row 2 (图一 — exact 3 side-by-side cards): 1. 石刻攀岩小程序  2. 污水处理虚拟仿真  3. 每刻检
+    // Row 2 (图一 — exact 3 side-by-side cards): 1. 石刻攀岩小程序  2. 小帮手 3.0  3. 每刻检
     tiles.push(projTile({ cls: "b-sq b-shike", work: "shike", title: "石刻攀岩小程序",
       text: [cs.title, cs.desc, cs.kicker, "售卡 约课 核销 MVP"].join(" "),
-      cover: phoneCover([["assets/works/shike-01.webp", "石刻攀岩小程序首页"], ["assets/works/shike-05.webp", "课程详情 · 约课"]], "tone-mint"),
+      cover: phoneCover([["assets/works-v4/shike/01.webp", "石刻攀岩小程序首页"], ["assets/works-v4/shike/05.webp", "课程详情 · 约课"]], "tone-mint"),
       chips: [["售卡 · 约课 · 核销 MVP", "s-mint"], ["概念方案 · 未上线"]],
       desc: "为本地攀岩馆独立梳理需求与核心交易链路，落地高保真小程序核心页面与视觉规范。", n: screensN(["shike"]) }));
-    tiles.push(projTile({ cls: "b-sq b-ww", work: "vsim-wastewater", title: "基于VR眼镜的A/O污水处理工艺仿真教学系统",
-      text: "污水处理虚拟仿真 A/O VR 眼镜 DCS 中控 环境工程 仿真教学",
-      cover: '<div class="b-cover fig-cover bleed"><img src="assets/works-v4/vsim-wastewater/01.webp" alt="基于VR眼镜的A/O污水处理工艺仿真教学系统 · 首页" loading="lazy"><span class="bleed-cap">VR 污水处理 · 系统首页</span></div>',
-      chips: [["虚拟仿真 · VR / PC"], ["已上线", "s-coral"]],
-      desc: "面向环境工程专业的 A/O 污水处理全流程仿真教学，覆盖工艺建模、DCS 中控与 VR 沉浸实训考核。", n: screensN(["vsim-wastewater"]) }));
+    tiles.push(projTile({ cls: "b-sq b-xbs", work: "xiaobangshou", title: "小帮手 3.0",
+      text: [cx.title, cx.desc, cx.kicker, "留存 DAU 找服务耗时 小帮手"].join(" "),
+      cover: phoneCover([["assets/works-v4/xiaobangshou/01.webp", "小帮手 3.0 首页"], ["assets/works-v4/xiaobangshou/08.webp", "好友帮点"]], "tone-lime"),
+      chips: [["移动端 · 改版"], ["已上线", "s-coral"]],
+      extra: '<div class="b-metrics">' + (cx.metrics || []).map(function (m) { return "<div><b>" + esc(m[1]) + "</b><span>" + esc(m[0]) + "</span></div>"; }).join("") + "</div>", n: screensN(["xiaobangshou"]) }));
     tiles.push(projTile({ cls: "b-sq b-meike", work: "meikejian", title: "每刻检多端检测系统",
       text: [cm.title, cm.desc, cm.kicker, "受检端 扫描端 大屏端 每刻检"].join(" "),
       cover: '<div class="b-cover fig-cover bleed"><img src="assets/works-v4/meikejian/13.webp" alt="每刻检 · 数据概览大屏" loading="lazy"><span class="bleed-cap">大屏端 · 数据概览</span></div>',
@@ -893,7 +894,7 @@
   setMode(document.documentElement.getAttribute("data-theme"), true);
   mountSheep();
 
-  Promise.all(["data/works.json", "data/assets.json", "data/docs.json", "data/portfolio.json"].map(function (u) { return u + "?v=20261218v5"; }).map(function (u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }))
+  Promise.all(["data/works.json", "data/assets.json", "data/docs.json", "data/portfolio.json"].map(function (u) { return u + "?v=20261218v6"; }).map(function (u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }))
     .then(function (r) {
       DATA.works = r[0]; DATA.assets = r[1]; DATA.docs = r[2]; DATA.pf = r[3];
       setTab(location.hash.slice(1) || "featured");

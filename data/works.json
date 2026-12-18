@@ -1637,18 +1637,18 @@
     {
       "id": "shike",
       "title": "石刻攀岩微信小程序（售卡-约课-核销 MVP）",
-      "subtitle": "首页 / 售卡 / 卡详情 / 约课 / 课程详情 + 信息架构、流程与规范",
+      "subtitle": "首页 / 售卡 / 卡详情 / 约课 / 课程详情 / 我的 / 入馆码等 15 屏小程序界面",
       "category": "C",
       "group": "石刻攀岩小程序",
       "subgroups": [],
       "status": "概念方案 · 未上线",
       "role": "需求梳理 + 产品与 UI 设计（独立接单）",
       "timeline": "副业项目 · 概念方案",
-      "summary": "为本地攀岩馆梳理「售卡 - 约课 - 核销」最小可用闭环：会员卡售卖、课程预约与到店核销，输出信息架构、关键用户流程、规范组件与核心页面。",
+      "summary": "为本地攀岩馆梳理「售卡 - 约课 - 核销」最小可用闭环：会员卡售卖、课程预约与到店核销，覆盖首页、门店、搜索、订单、消息、教练、确认订单、支付结果与预约详情等 15 屏高保真界面。",
       "highlights": [
         "以售卡 / 约课 / 核销三条主流程定义 MVP 边界",
         "紫色品牌 #765BCE + 黄色强调 #FFDC52，运动感又不刺眼",
-        "IA、流程、规范组件三张设计板支撑开发交接"
+        "15 屏完整覆盖售卡、约课、核销与个人中心等核心链路"
       ],
       "tags": [
         "小程序",
@@ -1665,47 +1665,127 @@
         "#F6F4FB"
       ],
       "source": "Figma",
-      "curation": "精选 5 屏核心小程序界面",
+      "curation": "全量 15 屏小程序界面（3x 高清）",
       "screens": [
         {
           "no": "01",
-          "label": "小程序首页",
-          "pageType": "首页",
-          "image": "assets/works/shike-01.webp",
-          "w": 375,
-          "h": 1856
+          "label": "首页",
+          "pageType": "小程序界面",
+          "image": "assets/works-v4/shike/01.webp",
+          "w": 1125,
+          "h": 5568
         },
         {
           "no": "02",
-          "label": "售卡 · 会员卡列表",
-          "pageType": "售卡",
-          "image": "assets/works/shike-02.webp",
-          "w": 375,
-          "h": 1271
+          "label": "售卡",
+          "pageType": "小程序界面",
+          "image": "assets/works-v4/shike/02.webp",
+          "w": 1125,
+          "h": 3813
         },
         {
           "no": "03",
-          "label": "卡详情 · 购买",
-          "pageType": "售卡",
-          "image": "assets/works/shike-03.webp",
-          "w": 375,
-          "h": 869
+          "label": "卡详情",
+          "pageType": "小程序界面",
+          "image": "assets/works-v4/shike/03.webp",
+          "w": 1125,
+          "h": 2607
         },
         {
           "no": "04",
-          "label": "约课 · 课表",
-          "pageType": "约课",
-          "image": "assets/works/shike-04.webp",
-          "w": 375,
-          "h": 1039
+          "label": "约课",
+          "pageType": "小程序界面",
+          "image": "assets/works-v4/shike/04.webp",
+          "w": 1125,
+          "h": 3117
         },
         {
           "no": "05",
-          "label": "课程详情 · 预约",
-          "pageType": "约课",
-          "image": "assets/works/shike-05.webp",
-          "w": 375,
-          "h": 1185
+          "label": "课程详情",
+          "pageType": "小程序界面",
+          "image": "assets/works-v4/shike/05.webp",
+          "w": 1125,
+          "h": 3555
+        },
+        {
+          "no": "06",
+          "label": "我的",
+          "pageType": "小程序界面",
+          "image": "assets/works-v4/shike/06.webp",
+          "w": 1125,
+          "h": 2910
+        },
+        {
+          "no": "07",
+          "label": "入馆码",
+          "pageType": "小程序界面",
+          "image": "assets/works-v4/shike/07.webp",
+          "w": 1125,
+          "h": 2436
+        },
+        {
+          "no": "08",
+          "label": "门店",
+          "pageType": "小程序界面",
+          "image": "assets/works-v4/shike/08.webp",
+          "w": 1125,
+          "h": 2436
+        },
+        {
+          "no": "09",
+          "label": "搜索",
+          "pageType": "小程序界面",
+          "image": "assets/works-v4/shike/09.webp",
+          "w": 1125,
+          "h": 2436
+        },
+        {
+          "no": "10",
+          "label": "订单",
+          "pageType": "小程序界面",
+          "image": "assets/works-v4/shike/10.webp",
+          "w": 1125,
+          "h": 2436
+        },
+        {
+          "no": "11",
+          "label": "消息",
+          "pageType": "小程序界面",
+          "image": "assets/works-v4/shike/11.webp",
+          "w": 1125,
+          "h": 2436
+        },
+        {
+          "no": "12",
+          "label": "教练",
+          "pageType": "小程序界面",
+          "image": "assets/works-v4/shike/12.webp",
+          "w": 1125,
+          "h": 2436
+        },
+        {
+          "no": "13",
+          "label": "确认订单",
+          "pageType": "小程序界面",
+          "image": "assets/works-v4/shike/13.webp",
+          "w": 1125,
+          "h": 2436
+        },
+        {
+          "no": "14",
+          "label": "支付结果",
+          "pageType": "小程序界面",
+          "image": "assets/works-v4/shike/14.webp",
+          "w": 1125,
+          "h": 2436
+        },
+        {
+          "no": "15",
+          "label": "预约详情",
+          "pageType": "小程序界面",
+          "image": "assets/works-v4/shike/15.webp",
+          "w": 1125,
+          "h": 2436
         }
       ],
       "cover": null,
@@ -2488,7 +2568,7 @@
         "works": [
           "shike"
         ],
-        "cover": "assets/works/shike-06.webp"
+        "cover": "assets/works-v4/shike/01.webp"
       }
     ],
     "side": {
