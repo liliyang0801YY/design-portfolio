@@ -1186,7 +1186,7 @@
   setMode(document.documentElement.getAttribute("data-theme"), true);
   mountSheep();
 
-  Promise.all(["data/works.json", "data/assets.json", "data/docs.json", "data/portfolio.json"].map(function (u) { return u + "?v=20261218v12"; }).map(function (u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }))
+  Promise.all(["data/works.json", "data/assets.json", "data/docs.json", "data/portfolio.json"].map(function (u) { return u + "?v=20261218v13"; }).map(function (u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }))
     .then(function (r) {
       DATA.works = r[0]; DATA.assets = r[1]; DATA.docs = r[2]; DATA.pf = r[3];
       setTab(location.hash.slice(1) || "featured");

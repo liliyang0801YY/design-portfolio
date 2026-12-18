@@ -1,28 +1,89 @@
-/* ===== v9 · 互动彩蛋（盖章 + 便签墙 + 投喂小羊 + 建联卡） =====
-   数据目前只保存在访客自己的浏览器 localStorage 中。 */
+/* ===== v13 · 互动彩蛋（盖章 + 便签墙 + 投喂小羊 + 建联卡 · Supabase 云端互通） ===== */
 (function () {
   "use strict";
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
 
-  /* [后端接入点] API_ADAPTER
-     接入真实后端时，只需替换下面 4 个方法（返回 Promise 亦可），其余界面逻辑不用改：
-       API_ADAPTER.load()            读取盖章数 / 投喂数 / 便签列表与位置
-       API_ADAPTER.saveStamps(obj)   保存盖章计数
-       API_ADAPTER.saveFeeds(n)      保存投喂计数
-       API_ADAPTER.saveNotes(list)   保存便签（内容、颜色、位置、倾斜角）
-     当前实现：localStorage。 */
-  var KEY = "yl-egg-v10b";
-  /* v10 清零：首次加载时清掉旧版本的盖章 / 投喂 / 便签记录 */
-  try { ["yl-egg-v1"].forEach(function (k) { localStorage.removeItem(k); }); Object.keys(localStorage).forEach(function (k) { if (k.indexOf("yl-egg-") === 0 && k !== KEY) localStorage.removeItem(k); }); } catch (e) {}
+  var SB_URL = "https://hltmgnykfgitrbgyhqdh.supabase.co";
+  var SB_KEY = "sb_publishable_2_DAbdmezFMD6euPJFK5CA_B_o2mRzM";
+  var CACHE_KEY = "yl-egg-v13";
+  try {
+    Object.keys(localStorage).forEach(function (k) {
+      if (k.indexOf("yl-egg-") === 0 && k !== CACHE_KEY) localStorage.removeItem(k);
+    });
+  } catch (e) {}
+
+  function fmtTime(iso) {
+    var d = iso ? new Date(iso) : new Date();
+    if (isNaN(d.getTime())) d = new Date();
+    return (d.getMonth() + 1) + "/" + d.getDate();
+  }
+  function clampPct(v) { return Math.max(2, Math.min(98, +(+v).toFixed(2))); }
+  function sbFetch(path, opts) {
+    opts = opts || {};
+    var headers = { apikey: SB_KEY, "Content-Type": "application/json" };
+    if (opts.headers) { for (var k in opts.headers) headers[k] = opts.headers[k]; }
+    return fetch(SB_URL + path, { method: opts.method || "GET", headers: headers, body: opts.body, cache: "no-store" })
+      .then(function (r) {
+        if (!r.ok) throw new Error("SB " + r.status);
+        if (r.status === 204) return null;
+        return r.text().then(function (tx) { return tx ? JSON.parse(tx) : null; });
+      });
+  }
+  function saveCache(d) { try { localStorage.setItem(CACHE_KEY, JSON.stringify(d)); } catch (e) {} }
+  function loadCache() { try { return JSON.parse(localStorage.getItem(CACHE_KEY) || "null"); } catch (e) { return null; } }
+
+  /* 云端适配层：原生 fetch 直连 Supabase REST / RPC */
   var API_ADAPTER = {
-    backend: "localStorage",
-    load: function () { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } },
-    save: function (data) { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} },
-    saveStamps: function (stamps) { var d = API_ADAPTER.load() || {}; d.stamps = stamps; API_ADAPTER.save(d); },
-    saveFeeds: function (n) { var d = API_ADAPTER.load() || {}; d.feeds = n; API_ADAPTER.save(d); },
-    saveNotes: function (notes) { var d = API_ADAPTER.load() || {}; d.notes = notes; API_ADAPTER.save(d); }
+    backend: "supabase",
+    load: function () {
+      return Promise.all([
+        sbFetch("/rest/v1/egg_counters?select=key,count"),
+        sbFetch("/rest/v1/egg_notes?select=id,content,author,color,x,y,tilt,created_at&order=created_at.asc")
+      ]).then(function (res) {
+        var stamps = {}, feeds = 0;
+        (res[0] || []).forEach(function (row) {
+          if (row.key === "feeds") feeds = row.count || 0;
+          else stamps[row.key] = row.count || 0;
+        });
+        var pos = {};
+        var notes = (res[1] || []).map(function (row) {
+          var x = clampPct(row.x), y = clampPct(row.y);
+          pos[row.id] = { x: x, y: y };
+          return { id: row.id, text: row.content, who: row.author || "匿名访客", color: row.color || "lime", x: x, y: y, r: +row.tilt || 0, time: fmtTime(row.created_at) };
+        });
+        var out = { stamps: stamps, feeds: feeds, notes: notes, pos: pos };
+        saveCache(out);
+        return out;
+      });
+    },
+    incrementCounter: function (key) {
+      return sbFetch("/rest/v1/rpc/increment_egg_counter", {
+        method: "POST",
+        body: JSON.stringify({ counter_key: key })
+      });
+    },
+    addNote: function (n) {
+      return sbFetch("/rest/v1/egg_notes?select=id,content,author,color,x,y,tilt,created_at", {
+        method: "POST",
+        headers: { Prefer: "return=representation" },
+        body: JSON.stringify({
+          content: n.text,
+          author: n.who,
+          color: n.color,
+          x: clampPct(n.x),
+          y: clampPct(n.y),
+          tilt: +n.r
+        })
+      }).then(function (rows) { return Array.isArray(rows) ? rows[0] : rows; });
+    },
+    moveNote: function (id, x, y) {
+      return sbFetch("/rest/v1/rpc/move_egg_note", {
+        method: "POST",
+        body: JSON.stringify({ note_id: id, new_x: clampPct(x), new_y: clampPct(y) })
+      });
+    }
   };
 
   var STAMPS = [
@@ -54,11 +115,28 @@
   var SHEEP_POSES = {"wave": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"sheep-svg pose-wave\" viewBox=\"0 0 200 220\" aria-hidden=\"true\"><rect x=\"81\" y=\"178\" width=\"10\" height=\"30\" rx=\"5\" fill=\"#142119\" transform=\"rotate(0 86 178)\"/><rect x=\"109\" y=\"178\" width=\"10\" height=\"30\" rx=\"5\" fill=\"#142119\" transform=\"rotate(0 114 178)\"/><path d=\"M58 142 C44 136 36 124 34 110\" fill=\"none\" stroke=\"#142119\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M142 142 C156 136 164 124 166 110\" fill=\"none\" stroke=\"#142119\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M100.0 110.0 A13.6 13.6 0 0 1 120.3 113.5 A13.6 13.6 0 0 1 137.2 123.2 A13.6 13.6 0 0 1 147.6 137.6 A13.6 13.6 0 0 1 149.7 154.2 A13.6 13.6 0 0 1 143.3 170.0 A13.6 13.6 0 0 1 129.4 182.4 A13.6 13.6 0 0 1 110.4 189.1 A13.6 13.6 0 0 1 89.6 189.1 A13.6 13.6 0 0 1 70.6 182.4 A13.6 13.6 0 0 1 56.7 170.0 A13.6 13.6 0 0 1 50.3 154.2 A13.6 13.6 0 0 1 52.4 137.6 A13.6 13.6 0 0 1 62.8 123.2 A13.6 13.6 0 0 1 79.7 113.5 A13.6 13.6 0 0 1 100.0 110.0Z\" fill=\"#FFFDF7\" stroke=\"#142119\" stroke-width=\"3\" stroke-linejoin=\"round\"/><ellipse cx=\"60.0\" cy=\"76.0\" rx=\"20\" ry=\"8.5\" transform=\"rotate(-18 60.0 76.0)\" fill=\"#142119\"/><ellipse cx=\"140.0\" cy=\"76.0\" rx=\"20\" ry=\"8.5\" transform=\"rotate(18 140.0 76.0)\" fill=\"#142119\"/><g fill=\"#FFFDF7\" stroke=\"#142119\" stroke-width=\"2.2\"><circle cx=\"89.0\" cy=\"41.0\" r=\"9\"/><circle cx=\"111.0\" cy=\"41.0\" r=\"9\"/><circle cx=\"100.0\" cy=\"35.0\" r=\"10\"/></g><g fill=\"#FFFDF7\"><circle cx=\"89.0\" cy=\"42.0\" r=\"7.6\"/><circle cx=\"111.0\" cy=\"42.0\" r=\"7.6\"/><circle cx=\"100.0\" cy=\"36.0\" r=\"8.6\"/><rect x=\"88.0\" y=\"40.0\" width=\"24\" height=\"8\"/></g><path d=\"M100.0 42.0 C119.0 42.0 127.0 54.0 127.0 72.0 C127.0 92.0 118.0 108.0 100.0 108.0 C82.0 108.0 73.0 92.0 73.0 72.0 C73.0 54.0 81.0 42.0 100.0 42.0Z\" fill=\"#142119\"/><g class=\"eyes-open\"><circle cx=\"89.0\" cy=\"71.0\" r=\"7.2\" fill=\"#FFFFFF\"/><circle cx=\"111.0\" cy=\"71.0\" r=\"7.2\" fill=\"#FFFFFF\"/><circle class=\"pupil\" data-cx=\"90.0\" data-cy=\"71.5\" cx=\"90.0\" cy=\"71.5\" r=\"3.6\" fill=\"#142119\"/><circle class=\"pupil\" data-cx=\"112.0\" data-cy=\"71.5\" cx=\"112.0\" cy=\"71.5\" r=\"3.6\" fill=\"#142119\"/></g><g class=\"eyes-happy\" fill=\"none\" stroke=\"#FAF9F5\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"M83.0 72.0q6 -7 12 0\"/><path d=\"M105.0 72.0q6 -7 12 0\"/></g><ellipse cx=\"81.0\" cy=\"85.0\" rx=\"4.5\" ry=\"2.8\" fill=\"#F9A8D4\" opacity=\".85\"/><ellipse cx=\"119.0\" cy=\"85.0\" rx=\"4.5\" ry=\"2.8\" fill=\"#F9A8D4\" opacity=\".85\"/><path class=\"mouth\" d=\"M95.0 90.0q5 4.5 10 0\" fill=\"none\" stroke=\"#FAF9F5\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path class=\"mouth-happy\" d=\"M93.0 89.0q7 8 14 0\" fill=\"#F9A8D4\" stroke=\"#FAF9F5\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><circle cx=\"34\" cy=\"108\" r=\"7\" fill=\"#142119\"/><circle cx=\"166\" cy=\"108\" r=\"7\" fill=\"#142119\"/></svg>", "coffee": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"sheep-svg pose-coffee\" viewBox=\"0 0 200 220\" aria-hidden=\"true\"><rect x=\"81\" y=\"178\" width=\"10\" height=\"30\" rx=\"5\" fill=\"#142119\" transform=\"rotate(0 86 178)\"/><rect x=\"109\" y=\"178\" width=\"10\" height=\"30\" rx=\"5\" fill=\"#142119\" transform=\"rotate(0 114 178)\"/><path d=\"M58 144 C46 156 60 172 78 166\" fill=\"none\" stroke=\"#142119\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M142 144 C154 156 142 172 126 166\" fill=\"none\" stroke=\"#142119\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M100.0 110.0 A13.6 13.6 0 0 1 120.3 113.5 A13.6 13.6 0 0 1 137.2 123.2 A13.6 13.6 0 0 1 147.6 137.6 A13.6 13.6 0 0 1 149.7 154.2 A13.6 13.6 0 0 1 143.3 170.0 A13.6 13.6 0 0 1 129.4 182.4 A13.6 13.6 0 0 1 110.4 189.1 A13.6 13.6 0 0 1 89.6 189.1 A13.6 13.6 0 0 1 70.6 182.4 A13.6 13.6 0 0 1 56.7 170.0 A13.6 13.6 0 0 1 50.3 154.2 A13.6 13.6 0 0 1 52.4 137.6 A13.6 13.6 0 0 1 62.8 123.2 A13.6 13.6 0 0 1 79.7 113.5 A13.6 13.6 0 0 1 100.0 110.0Z\" fill=\"#FFFDF7\" stroke=\"#142119\" stroke-width=\"3\" stroke-linejoin=\"round\"/><ellipse cx=\"60.0\" cy=\"76.0\" rx=\"20\" ry=\"8.5\" transform=\"rotate(-18 60.0 76.0)\" fill=\"#142119\"/><ellipse cx=\"140.0\" cy=\"76.0\" rx=\"20\" ry=\"8.5\" transform=\"rotate(18 140.0 76.0)\" fill=\"#142119\"/><g fill=\"#FFFDF7\" stroke=\"#142119\" stroke-width=\"2.2\"><circle cx=\"89.0\" cy=\"41.0\" r=\"9\"/><circle cx=\"111.0\" cy=\"41.0\" r=\"9\"/><circle cx=\"100.0\" cy=\"35.0\" r=\"10\"/></g><g fill=\"#FFFDF7\"><circle cx=\"89.0\" cy=\"42.0\" r=\"7.6\"/><circle cx=\"111.0\" cy=\"42.0\" r=\"7.6\"/><circle cx=\"100.0\" cy=\"36.0\" r=\"8.6\"/><rect x=\"88.0\" y=\"40.0\" width=\"24\" height=\"8\"/></g><path d=\"M100.0 42.0 C119.0 42.0 127.0 54.0 127.0 72.0 C127.0 92.0 118.0 108.0 100.0 108.0 C82.0 108.0 73.0 92.0 73.0 72.0 C73.0 54.0 81.0 42.0 100.0 42.0Z\" fill=\"#142119\"/><g class=\"eyes-open\"><circle cx=\"89.0\" cy=\"71.0\" r=\"7.2\" fill=\"#FFFFFF\"/><circle cx=\"111.0\" cy=\"71.0\" r=\"7.2\" fill=\"#FFFFFF\"/><circle class=\"pupil\" data-cx=\"90.0\" data-cy=\"71.5\" cx=\"90.0\" cy=\"71.5\" r=\"3.6\" fill=\"#142119\"/><circle class=\"pupil\" data-cx=\"112.0\" data-cy=\"71.5\" cx=\"112.0\" cy=\"71.5\" r=\"3.6\" fill=\"#142119\"/></g><g class=\"eyes-happy\" fill=\"none\" stroke=\"#FAF9F5\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"M83.0 72.0q6 -7 12 0\"/><path d=\"M105.0 72.0q6 -7 12 0\"/></g><ellipse cx=\"81.0\" cy=\"85.0\" rx=\"4.5\" ry=\"2.8\" fill=\"#F9A8D4\" opacity=\".85\"/><ellipse cx=\"119.0\" cy=\"85.0\" rx=\"4.5\" ry=\"2.8\" fill=\"#F9A8D4\" opacity=\".85\"/><path class=\"mouth\" d=\"M95.0 90.0q5 4.5 10 0\" fill=\"none\" stroke=\"#FAF9F5\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path class=\"mouth-happy\" d=\"M93.0 89.0q7 8 14 0\" fill=\"#F9A8D4\" stroke=\"#FAF9F5\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><g><rect x=\"82\" y=\"146\" width=\"36\" height=\"30\" rx=\"9\" fill=\"#FDE047\" stroke=\"#142119\" stroke-width=\"3\"/><path d=\"M118 150c10 0 10 14 0 14\" fill=\"none\" stroke=\"#142119\" stroke-width=\"3\"/><ellipse cx=\"99\" cy=\"143\" rx=\"17\" ry=\"4\" fill=\"#8B5A2B\" stroke=\"#142119\" stroke-width=\"2.5\"/><path d=\"M91 138c-4-5 4-7 0-14M105 138c-4-5 4-7 0-14\" fill=\"none\" stroke=\"#6B7280\" stroke-width=\"2.6\" stroke-linecap=\"round\"/></g><circle cx=\"80\" cy=\"166\" r=\"6.5\" fill=\"#142119\"/><circle cx=\"122\" cy=\"166\" r=\"6.5\" fill=\"#142119\"/></svg>", "climb": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"sheep-svg pose-climb\" viewBox=\"0 0 200 220\" aria-hidden=\"true\"><g><ellipse cx=\"46\" cy=\"80\" rx=\"13\" ry=\"9\" transform=\"rotate(-20 46 80)\" fill=\"#FDE047\" stroke=\"#142119\" stroke-width=\"2.5\"/><ellipse cx=\"154\" cy=\"76\" rx=\"13\" ry=\"9\" transform=\"rotate(25 154 76)\" fill=\"#93C5FD\" stroke=\"#142119\" stroke-width=\"2.5\"/><ellipse cx=\"40\" cy=\"150\" rx=\"10\" ry=\"8\" fill=\"#F9A8D4\" stroke=\"#142119\" stroke-width=\"2.5\"/><ellipse cx=\"164\" cy=\"160\" rx=\"10\" ry=\"8\" fill=\"#B8F227\" stroke=\"#142119\" stroke-width=\"2.5\"/></g><rect x=\"79\" y=\"176\" width=\"10\" height=\"30\" rx=\"5\" fill=\"#142119\" transform=\"rotate(-22 84 176)\"/><rect x=\"113\" y=\"172\" width=\"10\" height=\"30\" rx=\"5\" fill=\"#142119\" transform=\"rotate(28 118 172)\"/><path d=\"M58 140 C44 124 40 104 46 88\" fill=\"none\" stroke=\"#142119\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M142 138 C156 120 160 100 154 84\" fill=\"none\" stroke=\"#142119\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M100.0 110.0 A13.6 13.6 0 0 1 120.3 113.5 A13.6 13.6 0 0 1 137.2 123.2 A13.6 13.6 0 0 1 147.6 137.6 A13.6 13.6 0 0 1 149.7 154.2 A13.6 13.6 0 0 1 143.3 170.0 A13.6 13.6 0 0 1 129.4 182.4 A13.6 13.6 0 0 1 110.4 189.1 A13.6 13.6 0 0 1 89.6 189.1 A13.6 13.6 0 0 1 70.6 182.4 A13.6 13.6 0 0 1 56.7 170.0 A13.6 13.6 0 0 1 50.3 154.2 A13.6 13.6 0 0 1 52.4 137.6 A13.6 13.6 0 0 1 62.8 123.2 A13.6 13.6 0 0 1 79.7 113.5 A13.6 13.6 0 0 1 100.0 110.0Z\" fill=\"#FFFDF7\" stroke=\"#142119\" stroke-width=\"3\" stroke-linejoin=\"round\"/><ellipse cx=\"60.0\" cy=\"76.0\" rx=\"20\" ry=\"8.5\" transform=\"rotate(-30 60.0 76.0)\" fill=\"#142119\"/><ellipse cx=\"140.0\" cy=\"76.0\" rx=\"20\" ry=\"8.5\" transform=\"rotate(30 140.0 76.0)\" fill=\"#142119\"/><g fill=\"#FFFDF7\" stroke=\"#142119\" stroke-width=\"2.2\"><circle cx=\"89.0\" cy=\"41.0\" r=\"9\"/><circle cx=\"111.0\" cy=\"41.0\" r=\"9\"/><circle cx=\"100.0\" cy=\"35.0\" r=\"10\"/></g><g fill=\"#FFFDF7\"><circle cx=\"89.0\" cy=\"42.0\" r=\"7.6\"/><circle cx=\"111.0\" cy=\"42.0\" r=\"7.6\"/><circle cx=\"100.0\" cy=\"36.0\" r=\"8.6\"/><rect x=\"88.0\" y=\"40.0\" width=\"24\" height=\"8\"/></g><path d=\"M100.0 42.0 C119.0 42.0 127.0 54.0 127.0 72.0 C127.0 92.0 118.0 108.0 100.0 108.0 C82.0 108.0 73.0 92.0 73.0 72.0 C73.0 54.0 81.0 42.0 100.0 42.0Z\" fill=\"#142119\"/><g class=\"eyes-open\"><circle cx=\"89.0\" cy=\"71.0\" r=\"7.2\" fill=\"#FFFFFF\"/><circle cx=\"111.0\" cy=\"71.0\" r=\"7.2\" fill=\"#FFFFFF\"/><circle class=\"pupil\" data-cx=\"90.0\" data-cy=\"71.5\" cx=\"90.0\" cy=\"71.5\" r=\"3.6\" fill=\"#142119\"/><circle class=\"pupil\" data-cx=\"112.0\" data-cy=\"71.5\" cx=\"112.0\" cy=\"71.5\" r=\"3.6\" fill=\"#142119\"/></g><g class=\"eyes-happy\" fill=\"none\" stroke=\"#FAF9F5\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"M83.0 72.0q6 -7 12 0\"/><path d=\"M105.0 72.0q6 -7 12 0\"/></g><ellipse cx=\"81.0\" cy=\"85.0\" rx=\"4.5\" ry=\"2.8\" fill=\"#F9A8D4\" opacity=\".85\"/><ellipse cx=\"119.0\" cy=\"85.0\" rx=\"4.5\" ry=\"2.8\" fill=\"#F9A8D4\" opacity=\".85\"/><path class=\"mouth\" d=\"M95.0 90.0q5 4.5 10 0\" fill=\"none\" stroke=\"#FAF9F5\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path class=\"mouth-happy\" d=\"M93.0 89.0q7 8 14 0\" fill=\"#F9A8D4\" stroke=\"#FAF9F5\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><circle cx=\"46\" cy=\"86\" r=\"7\" fill=\"#142119\"/><circle cx=\"154\" cy=\"82\" r=\"7\" fill=\"#142119\"/></svg>", "hike": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"sheep-svg pose-hike\" viewBox=\"0 0 200 220\" aria-hidden=\"true\"><rect x=\"128\" y=\"118\" width=\"34\" height=\"46\" rx=\"10\" fill=\"#B8F227\" stroke=\"#142119\" stroke-width=\"3\"/><path d=\"M128 140h34\" stroke=\"#142119\" stroke-width=\"2.5\"/><rect x=\"136\" y=\"112\" width=\"18\" height=\"10\" rx=\"4\" fill=\"#93C5FD\" stroke=\"#142119\" stroke-width=\"2.5\"/><rect x=\"83\" y=\"178\" width=\"10\" height=\"30\" rx=\"5\" fill=\"#142119\" transform=\"rotate(8 88 178)\"/><rect x=\"109\" y=\"178\" width=\"10\" height=\"30\" rx=\"5\" fill=\"#142119\" transform=\"rotate(-8 114 178)\"/><path d=\"M58 146 C50 156 50 166 56 172\" fill=\"none\" stroke=\"#142119\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M142 146 C150 154 152 160 150 166\" fill=\"none\" stroke=\"#142119\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M100.0 110.0 A13.6 13.6 0 0 1 120.3 113.5 A13.6 13.6 0 0 1 137.2 123.2 A13.6 13.6 0 0 1 147.6 137.6 A13.6 13.6 0 0 1 149.7 154.2 A13.6 13.6 0 0 1 143.3 170.0 A13.6 13.6 0 0 1 129.4 182.4 A13.6 13.6 0 0 1 110.4 189.1 A13.6 13.6 0 0 1 89.6 189.1 A13.6 13.6 0 0 1 70.6 182.4 A13.6 13.6 0 0 1 56.7 170.0 A13.6 13.6 0 0 1 50.3 154.2 A13.6 13.6 0 0 1 52.4 137.6 A13.6 13.6 0 0 1 62.8 123.2 A13.6 13.6 0 0 1 79.7 113.5 A13.6 13.6 0 0 1 100.0 110.0Z\" fill=\"#FFFDF7\" stroke=\"#142119\" stroke-width=\"3\" stroke-linejoin=\"round\"/><ellipse cx=\"60.0\" cy=\"76.0\" rx=\"20\" ry=\"8.5\" transform=\"rotate(-18 60.0 76.0)\" fill=\"#142119\"/><ellipse cx=\"140.0\" cy=\"76.0\" rx=\"20\" ry=\"8.5\" transform=\"rotate(18 140.0 76.0)\" fill=\"#142119\"/><g fill=\"#FFFDF7\" stroke=\"#142119\" stroke-width=\"2.2\"><circle cx=\"89.0\" cy=\"41.0\" r=\"9\"/><circle cx=\"111.0\" cy=\"41.0\" r=\"9\"/><circle cx=\"100.0\" cy=\"35.0\" r=\"10\"/></g><g fill=\"#FFFDF7\"><circle cx=\"89.0\" cy=\"42.0\" r=\"7.6\"/><circle cx=\"111.0\" cy=\"42.0\" r=\"7.6\"/><circle cx=\"100.0\" cy=\"36.0\" r=\"8.6\"/><rect x=\"88.0\" y=\"40.0\" width=\"24\" height=\"8\"/></g><path d=\"M100.0 42.0 C119.0 42.0 127.0 54.0 127.0 72.0 C127.0 92.0 118.0 108.0 100.0 108.0 C82.0 108.0 73.0 92.0 73.0 72.0 C73.0 54.0 81.0 42.0 100.0 42.0Z\" fill=\"#142119\"/><g class=\"eyes-open\"><circle cx=\"89.0\" cy=\"71.0\" r=\"7.2\" fill=\"#FFFFFF\"/><circle cx=\"111.0\" cy=\"71.0\" r=\"7.2\" fill=\"#FFFFFF\"/><circle class=\"pupil\" data-cx=\"90.0\" data-cy=\"71.5\" cx=\"90.0\" cy=\"71.5\" r=\"3.6\" fill=\"#142119\"/><circle class=\"pupil\" data-cx=\"112.0\" data-cy=\"71.5\" cx=\"112.0\" cy=\"71.5\" r=\"3.6\" fill=\"#142119\"/></g><g class=\"eyes-happy\" fill=\"none\" stroke=\"#FAF9F5\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"M83.0 72.0q6 -7 12 0\"/><path d=\"M105.0 72.0q6 -7 12 0\"/></g><ellipse cx=\"81.0\" cy=\"85.0\" rx=\"4.5\" ry=\"2.8\" fill=\"#F9A8D4\" opacity=\".85\"/><ellipse cx=\"119.0\" cy=\"85.0\" rx=\"4.5\" ry=\"2.8\" fill=\"#F9A8D4\" opacity=\".85\"/><path class=\"mouth\" d=\"M95.0 90.0q5 4.5 10 0\" fill=\"none\" stroke=\"#FAF9F5\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path class=\"mouth-happy\" d=\"M93.0 89.0q7 8 14 0\" fill=\"#F9A8D4\" stroke=\"#FAF9F5\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><path d=\"M52 118v92\" stroke=\"#A0714B\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M52 118v-4\" stroke=\"#142119\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"54\" cy=\"170\" r=\"6.5\" fill=\"#142119\"/><circle cx=\"150\" cy=\"168\" r=\"6.5\" fill=\"#142119\"/><path d=\"M76 36 C78 18 122 18 124 36 Z\" fill=\"#FDE047\" stroke=\"#142119\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M68 36 C84 31 116 31 132 36 C134 40 128 41 124 40 C110 37 90 37 76 40 C72 41 66 40 68 36Z\" fill=\"#FDE047\" stroke=\"#142119\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/></svg>", "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"sheep-svg pose-draw\" viewBox=\"0 0 200 220\" aria-hidden=\"true\"><rect x=\"81\" y=\"178\" width=\"10\" height=\"30\" rx=\"5\" fill=\"#142119\" transform=\"rotate(0 86 178)\"/><rect x=\"109\" y=\"178\" width=\"10\" height=\"30\" rx=\"5\" fill=\"#142119\" transform=\"rotate(0 114 178)\"/><path d=\"M58 146 C60 160 72 166 86 160\" fill=\"none\" stroke=\"#142119\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M142 146 C140 158 130 164 118 160\" fill=\"none\" stroke=\"#142119\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M100.0 110.0 A13.6 13.6 0 0 1 120.3 113.5 A13.6 13.6 0 0 1 137.2 123.2 A13.6 13.6 0 0 1 147.6 137.6 A13.6 13.6 0 0 1 149.7 154.2 A13.6 13.6 0 0 1 143.3 170.0 A13.6 13.6 0 0 1 129.4 182.4 A13.6 13.6 0 0 1 110.4 189.1 A13.6 13.6 0 0 1 89.6 189.1 A13.6 13.6 0 0 1 70.6 182.4 A13.6 13.6 0 0 1 56.7 170.0 A13.6 13.6 0 0 1 50.3 154.2 A13.6 13.6 0 0 1 52.4 137.6 A13.6 13.6 0 0 1 62.8 123.2 A13.6 13.6 0 0 1 79.7 113.5 A13.6 13.6 0 0 1 100.0 110.0Z\" fill=\"#FFFDF7\" stroke=\"#142119\" stroke-width=\"3\" stroke-linejoin=\"round\"/><ellipse cx=\"60.0\" cy=\"76.0\" rx=\"20\" ry=\"8.5\" transform=\"rotate(-18 60.0 76.0)\" fill=\"#142119\"/><ellipse cx=\"140.0\" cy=\"76.0\" rx=\"20\" ry=\"8.5\" transform=\"rotate(18 140.0 76.0)\" fill=\"#142119\"/><g fill=\"#FFFDF7\" stroke=\"#142119\" stroke-width=\"2.2\"><circle cx=\"89.0\" cy=\"41.0\" r=\"9\"/><circle cx=\"111.0\" cy=\"41.0\" r=\"9\"/><circle cx=\"100.0\" cy=\"35.0\" r=\"10\"/></g><g fill=\"#FFFDF7\"><circle cx=\"89.0\" cy=\"42.0\" r=\"7.6\"/><circle cx=\"111.0\" cy=\"42.0\" r=\"7.6\"/><circle cx=\"100.0\" cy=\"36.0\" r=\"8.6\"/><rect x=\"88.0\" y=\"40.0\" width=\"24\" height=\"8\"/></g><path d=\"M100.0 42.0 C119.0 42.0 127.0 54.0 127.0 72.0 C127.0 92.0 118.0 108.0 100.0 108.0 C82.0 108.0 73.0 92.0 73.0 72.0 C73.0 54.0 81.0 42.0 100.0 42.0Z\" fill=\"#142119\"/><g class=\"eyes-open\"><circle cx=\"89.0\" cy=\"71.0\" r=\"7.2\" fill=\"#FFFFFF\"/><circle cx=\"111.0\" cy=\"71.0\" r=\"7.2\" fill=\"#FFFFFF\"/><circle class=\"pupil\" data-cx=\"90.0\" data-cy=\"71.5\" cx=\"90.0\" cy=\"71.5\" r=\"3.6\" fill=\"#142119\"/><circle class=\"pupil\" data-cx=\"112.0\" data-cy=\"71.5\" cx=\"112.0\" cy=\"71.5\" r=\"3.6\" fill=\"#142119\"/></g><g class=\"eyes-happy\" fill=\"none\" stroke=\"#FAF9F5\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"M83.0 72.0q6 -7 12 0\"/><path d=\"M105.0 72.0q6 -7 12 0\"/></g><ellipse cx=\"81.0\" cy=\"85.0\" rx=\"4.5\" ry=\"2.8\" fill=\"#F9A8D4\" opacity=\".85\"/><ellipse cx=\"119.0\" cy=\"85.0\" rx=\"4.5\" ry=\"2.8\" fill=\"#F9A8D4\" opacity=\".85\"/><path class=\"mouth\" d=\"M95.0 90.0q5 4.5 10 0\" fill=\"none\" stroke=\"#FAF9F5\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path class=\"mouth-happy\" d=\"M93.0 89.0q7 8 14 0\" fill=\"#F9A8D4\" stroke=\"#FAF9F5\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><g transform=\"rotate(-8 100 168)\"><rect x=\"62\" y=\"156\" width=\"76\" height=\"48\" rx=\"6\" fill=\"#FAF9F5\" stroke=\"#142119\" stroke-width=\"3\"/><rect x=\"70\" y=\"164\" width=\"26\" height=\"16\" rx=\"3\" fill=\"#B8F227\" stroke=\"#142119\" stroke-width=\"2\"/><path d=\"M102 168h28M102 176h20M70 190h60\" stroke=\"#93C5FD\" stroke-width=\"3.5\" stroke-linecap=\"round\"/></g><path d=\"M118 132l16 30\" stroke=\"#142119\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M132 158l4 8\" stroke=\"#FDE047\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"118\" cy=\"134\" r=\"6.5\" fill=\"#142119\"/><circle cx=\"80\" cy=\"166\" r=\"6.5\" fill=\"#142119\"/></svg>"};
   var SHEEP = SHEEP_POSES.wave;
 
-  var data = API_ADAPTER.load() || {};
-  data.stamps = data.stamps || {};
-  data.feeds = data.feeds || 0;
-  data.notes = Array.isArray(data.notes) ? data.notes : [];
-  data.pos = data.pos || {};
+  var data = { stamps: {}, feeds: 0, notes: [], pos: {} };
+  var pendingMoves = {};
+  var syncStarted = false;
+  function syncFromCloud() {
+    return API_ADAPTER.load().then(function (cloud) {
+      if (!cloud) return;
+      data.stamps = cloud.stamps || {};
+      data.feeds = cloud.feeds || 0;
+      data.notes = cloud.notes || [];
+      data.pos = cloud.pos || {};
+      if (mounted) { renderStamps(); renderFeeds(); renderNotes(); }
+    }).catch(function () {
+      var cached = loadCache();
+      if (cached && !data.notes.length) {
+        data.stamps = cached.stamps || {};
+        data.feeds = cached.feeds || 0;
+        data.notes = Array.isArray(cached.notes) ? cached.notes : [];
+        data.pos = cached.pos || {};
+        if (mounted) { renderStamps(); renderFeeds(); renderNotes(); }
+      }
+    });
+  }
   var color = "lime";
   var eggQueue = [], lastEgg = -1;
   var POSE_ORDER = ["coffee", "climb", "hike", "draw"];
@@ -270,7 +348,7 @@
     var root = $("#egg-root"); if (!root || mounted) return;
     mounted = true;
     root.innerHTML =
-      '<header class="eg-head"><div><p class="eg-kicker"><i></i>For HR &amp; Hiring Team · 互动白板</p><h1>互动彩蛋</h1><p class="eg-sub">看完作品，盖个章、贴张便签，或者投喂一下小羊。互动记录保存在你当前的浏览器里。</p></div>' +
+      '<header class="eg-head"><div><p class="eg-kicker"><i></i>For HR &amp; Hiring Team · 互动白板</p><h1>互动彩蛋</h1><p class="eg-sub">看完作品，盖个章、贴张便签，或者投喂一下小羊。盖章、便签和投喂记录云端同步，所有访客都能看到。</p></div>' +
       '<div class="eg-legend" aria-hidden="true"><span class="eg-cursor c1"><svg viewBox="0 0 24 24"><path d="M4 3l16 7-7 2.5L10.5 20z"/></svg><b>HR</b></span><span class="eg-cursor c2"><svg viewBox="0 0 24 24"><path d="M4 3l16 7-7 2.5L10.5 20z"/></svg><b>杨丽</b></span></div></header>' +
       '<div class="eg-grid">' +
         '<section class="eg-left">' +
@@ -306,6 +384,7 @@
       '</div>';
     renderStamps(); renderFeeds(); renderNotes();
     bindWall();
+    if (!syncStarted) { syncStarted = true; syncFromCloud(); }
   }
 
   function post() {
@@ -314,8 +393,9 @@
     if (!text) { hint.hidden = false; hint.textContent = "先写点什么，或者点上面的快捷回复～"; ta.focus(); return; }
     hint.hidden = true;
     var d = new Date();
+    var tmpId = "tmp-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 6);
     var n = {
-      id: "n" + Date.now().toString(36),
+      id: tmpId,
       text: text.slice(0, 120),
       who: who.value.trim().slice(0, 24) || "匿名访客",
       color: color,
@@ -323,17 +403,28 @@
       time: (d.getMonth() + 1) + "/" + d.getDate()
     };
     var k = data.notes.length;
-    n.x = 50 + ((k * 9) % 18);
-    n.y = 50 + ((k * 8) % 20);
+    n.x = clampPct(20 + ((k * 17) % 52));
+    n.y = clampPct(16 + ((k * 19) % 48));
     data.notes.push(n);
-    API_ADAPTER.saveNotes(data.notes);
-    // 位置单独存，拖拽后更新
     data.pos[n.id] = { x: n.x, y: n.y };
-    var dd = API_ADAPTER.load() || {}; dd.pos = data.pos; API_ADAPTER.save(dd);
+    saveCache(data);
     renderNotes(n.id);
     ta.value = ""; who.value = "";
     confetti();
     congrats();
+    API_ADAPTER.addNote(n).then(function (row) {
+      if (!row || !row.id) return;
+      var realId = row.id;
+      n.id = realId;
+      var moved = pendingMoves[tmpId];
+      delete pendingMoves[tmpId];
+      data.pos[realId] = moved || data.pos[tmpId] || { x: n.x, y: n.y };
+      delete data.pos[tmpId];
+      var el = $('#eg-wall [data-note="' + tmpId + '"]');
+      if (el) el.setAttribute("data-note", realId);
+      saveCache(data);
+      if (moved) API_ADAPTER.moveNote(realId, moved.x, moved.y).catch(function () {});
+    }).catch(function () {});
   }
 
   function bindWall() {
@@ -352,8 +443,10 @@
       var x = e.clientX - wr.left - drag.dx, y = e.clientY - wr.top - drag.dy;
       var maxX = wr.width - note.offsetWidth - 6, maxY = wr.height - note.offsetHeight - 6;
       x = Math.max(6, Math.min(maxX, x)); y = Math.max(6, Math.min(maxY, y));
-      note.style.left = (x / wr.width * 100).toFixed(2) + "%";
-      note.style.top = (y / wr.height * 100).toFixed(2) + "%";
+      var px = clampPct(x / wr.width * 100);
+      var py = clampPct(y / wr.height * 100);
+      note.style.left = px.toFixed(2) + "%";
+      note.style.top = py.toFixed(2) + "%";
       note.classList.add("dragging");
       drag.moved = true;
     });
@@ -362,8 +455,16 @@
       var note = drag.note;
       note.classList.remove("dragging");
       if (drag.moved) {
-        data.pos[note.dataset.note] = { x: parseFloat(note.style.left), y: parseFloat(note.style.top) };
-        var dd = API_ADAPTER.load() || {}; dd.pos = data.pos; API_ADAPTER.save(dd);
+        var nid = note.dataset.note;
+        var nx = clampPct(parseFloat(note.style.left));
+        var ny = clampPct(parseFloat(note.style.top));
+        data.pos[nid] = { x: nx, y: ny };
+        saveCache(data);
+        if (nid && nid.indexOf("tmp-") === 0) {
+          pendingMoves[nid] = { x: nx, y: ny };
+        } else if (nid) {
+          API_ADAPTER.moveNote(nid, nx, ny).catch(function () {});
+        }
       }
       drag = null;
     }
@@ -377,8 +478,13 @@
     if (t.dataset.stamp) {
       var id = t.dataset.stamp;
       data.stamps[id] = (data.stamps[id] || 0) + 1;
-      API_ADAPTER.saveStamps(data.stamps);
+      saveCache(data);
       renderStamps();
+      API_ADAPTER.incrementCounter(id).then(function (cnt) {
+        if (typeof cnt === "number" && cnt >= data.stamps[id]) {
+          data.stamps[id] = cnt; saveCache(data); renderStamps();
+        }
+      }).catch(function () {});
       var st = STAMPS.filter(function (s) { return s.id === id; })[0];
       burst(t.querySelector(".eg-stamp-fx"), st.fx);
       t.classList.remove("pop"); void t.offsetWidth; t.classList.add("pop");
@@ -398,8 +504,13 @@
     if (t.classList.contains("eg-pose-chip")) { setPose(t.dataset.pose, true); return; }
     if (t.id === "eg-feed") {
       data.feeds += 1;
-      API_ADAPTER.saveFeeds(data.feeds);
+      saveCache(data);
       renderFeeds();
+      API_ADAPTER.incrementCounter("feeds").then(function (cnt) {
+        if (typeof cnt === "number" && cnt >= data.feeds) {
+          data.feeds = cnt; saveCache(data); renderFeeds();
+        }
+      }).catch(function () {});
       burst($(".eg-feed-fx"), ["🌿", "⭐", "✨", "💚"]);
       setPose(nextPose(), true);
       return;
