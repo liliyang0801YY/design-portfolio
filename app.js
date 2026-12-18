@@ -31,11 +31,11 @@
 
   /* ---------- tabs ---------- */
   function setTab(tab) {
-    if (["featured", "works", "assets", "thinking"].indexOf(tab) < 0) tab = "featured";
+    if (["featured", "works", "assets", "thinking", "egg"].indexOf(tab) < 0) tab = "featured";
     state.tab = tab;
     $$(".tab").forEach(function (b) { var on = b.dataset.tab === tab; b.classList.toggle("active", on); b.setAttribute("aria-selected", on); });
     $$(".view").forEach(function (v) { v.hidden = v.id !== "view-" + tab; });
-    $("#search").placeholder = { featured: "搜索项目、分类、标签…", works: "搜索项目、分类、标签…", assets: "搜索组件库、图标套系…", thinking: "搜索决策、模块关键词…" }[tab];
+    $("#search").placeholder = { featured: "搜索项目、分类、标签…", works: "搜索项目、分类、标签…", assets: "搜索组件库、图标套系…", thinking: "搜索决策、模块关键词…", egg: "本页是互动彩蛋，可直接盖章或留言" }[tab];
     window.scrollTo(0, 0);
     render();
   }
@@ -43,7 +43,8 @@
     if (state.tab === "featured") renderFeatured();
     else if (state.tab === "works") renderWorks();
     else if (state.tab === "assets") renderAssets();
-    else renderThinking();
+    else if (state.tab === "thinking") renderThinking();
+    else if (window.EggModule) window.EggModule.mount();
   }
 
   /* ---------- works ---------- */
@@ -1185,7 +1186,7 @@
   setMode(document.documentElement.getAttribute("data-theme"), true);
   mountSheep();
 
-  Promise.all(["data/works.json", "data/assets.json", "data/docs.json", "data/portfolio.json"].map(function (u) { return u + "?v=20261218v8"; }).map(function (u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }))
+  Promise.all(["data/works.json", "data/assets.json", "data/docs.json", "data/portfolio.json"].map(function (u) { return u + "?v=20261218v9"; }).map(function (u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }))
     .then(function (r) {
       DATA.works = r[0]; DATA.assets = r[1]; DATA.docs = r[2]; DATA.pf = r[3];
       setTab(location.hash.slice(1) || "featured");
