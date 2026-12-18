@@ -52,11 +52,11 @@
       c.save(); c.translate(ox + W / 2, oy + H / 2); c.rotate(-a);
       c.textAlign = "center"; c.textBaseline = "middle"; c.lineJoin = "round";
       c.font = font1;
-      c.lineWidth = 2.5; c.strokeStyle = "rgba(255,255,255,0.10)"; c.strokeText(LINE1, 0, -10);
-      c.fillStyle = "rgba(" + ink + ",0.075)"; c.fillText(LINE1, 0, -10);
+      c.lineWidth = 2.5; c.strokeStyle = "rgba(255,255,255,0.055)"; c.strokeText(LINE1, 0, -10);
+      c.fillStyle = "rgba(" + ink + ",0.042)"; c.fillText(LINE1, 0, -10);
       c.font = font2;
       c.strokeText(LINE2, 0, 12);
-      c.fillStyle = "rgba(" + ink + ",0.07)"; c.fillText(LINE2, 0, 12);
+      c.fillStyle = "rgba(" + ink + ",0.04)"; c.fillText(LINE2, 0, 12);
       c.restore();
     }
     /* 四角补画，保证平铺接缝连续 */
