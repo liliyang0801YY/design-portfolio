@@ -35,7 +35,7 @@
     state.tab = tab;
     $$(".tab").forEach(function (b) { var on = b.dataset.tab === tab; b.classList.toggle("active", on); b.setAttribute("aria-selected", on); });
     $$(".view").forEach(function (v) { v.hidden = v.id !== "view-" + tab; });
-    $("#search").placeholder = { featured: "搜索项目、分类、标签…", works: "搜索项目、分类、标签…", assets: "搜索组件库、图标套系…", thinking: "搜索文档：架构、规范、AI 工作流…" }[tab];
+    $("#search").placeholder = { featured: "搜索项目、分类、标签…", works: "搜索项目、分类、标签…", assets: "搜索组件库、图标套系…", thinking: "搜索决策、模块关键词…" }[tab];
     window.scrollTo(0, 0);
     render();
   }
@@ -43,7 +43,7 @@
     if (state.tab === "featured") renderFeatured();
     else if (state.tab === "works") renderWorks();
     else if (state.tab === "assets") renderAssets();
-    else renderDocs();
+    else renderThinking();
   }
 
   /* ---------- works ---------- */
@@ -377,55 +377,338 @@
     if (resTab === "icons") renderIcons(); else if (resTab === "illus") renderIllus(); else renderComponents();
   }
 
-  /* ---------- docs ---------- */
-  function inline(s) {
-    return esc(s).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/\x60([^\x60]+)\x60/g, "<code>$1</code>").replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  /* ---------- v7 · 产品思维与交付沉淀（基于 AI 赋能专业实践教学平台真实文档，已脱敏） ---------- */
+  var PW = { mod: "m1", dec: "all" };
+  function pwBadge(t, k) { return '<span class="pw-b pw-b-' + (k || "n") + '">' + t + "</span>"; }
+  function pwTable(head, rows, cls) {
+    return '<div class="pw-tw"><table class="pw-t ' + (cls || "") + '"><thead><tr>' + head.map(function (h) { return "<th>" + h + "</th>"; }).join("") + "</tr></thead><tbody>" +
+      rows.map(function (r) { return "<tr>" + r.map(function (c, i) { return "<td" + (i === 0 ? ' class="pw-k"' : "") + ">" + c + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
   }
-  function md(src) {
-    var lines = src.split("\n"), out = [], i = 0;
-    while (i < lines.length) {
-      var l = lines[i];
-      if (/^\s*$/.test(l)) { i++; continue; }
-      var h = l.match(/^(#{1,3})\s+(.*)/);
-      if (h) { out.push("<h" + h[1].length + ">" + inline(h[2]) + "</h" + h[1].length + ">"); i++; continue; }
-      if (/^---+\s*$/.test(l)) { out.push("<hr>"); i++; continue; }
-      if (/^\s*\x60\x60\x60/.test(l)) { var code = []; i++; while (i < lines.length && !/^\s*\x60\x60\x60/.test(lines[i])) { code.push(lines[i]); i++; } i++; out.push('<div class="codeblock"><button class="code-copy" data-copy-code>复制</button><pre>' + esc(code.join("\n")) + "</pre></div>"); continue; }
-      if (/^>/.test(l)) { var qq = []; while (i < lines.length && /^>/.test(lines[i])) { qq.push("<p>" + inline(lines[i].replace(/^>\s?/, "")) + "</p>"); i++; } out.push("<blockquote>" + qq.join("") + "</blockquote>"); continue; }
-      if (/^\|/.test(l)) {
-        var rows = []; while (i < lines.length && /^\|/.test(lines[i])) { rows.push(lines[i]); i++; }
-        var cells = function (r) { return r.replace(/^\||\|\s*$/g, "").split("|").map(function (c) { return c.trim(); }); };
-        var head = cells(rows[0]), body = rows.slice(/^\|[\s:|-]+\|?\s*$/.test(rows[1] || "") ? 2 : 1);
-        out.push('<div class="table-wrap"><table><thead><tr>' + head.map(function (c) { return "<th>" + inline(c) + "</th>"; }).join("") + "</tr></thead><tbody>" + body.map(function (r) { return "<tr>" + cells(r).map(function (c) { return "<td>" + inline(c) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>");
-        continue;
-      }
-      if (/^\s*([-*]|\d+\.)\s+/.test(l)) {
-        var ordered = /^\s*\d+\./.test(l), its = [];
-        while (i < lines.length && /^\s*([-*]|\d+\.)\s+/.test(lines[i])) {
-          var t = lines[i].replace(/^\s*([-*]|\d+\.)\s+/, "");
-          var task = t.match(/^\[( |x)\]\s*(.*)/);
-          its.push(task ? '<li class="task"><input type="checkbox" disabled' + (task[1] === "x" ? " checked" : "") + ">" + inline(task[2]) + "</li>" : "<li>" + inline(t) + "</li>");
-          i++;
-        }
-        out.push((ordered ? "<ol>" : "<ul>") + its.join("") + (ordered ? "</ol>" : "</ul>")); continue;
-      }
-      var para = []; while (i < lines.length && lines[i].trim() && !/^(#{1,3}\s|>|\||\s*([-*]|\d+\.)\s|---)/.test(lines[i])) { para.push(inline(lines[i])); i++; }
-      out.push("<p>" + para.join("<br>") + "</p>");
+  function pwSec(no, title, sub, body) {
+    return '<section class="pw-sec"><header class="pw-sec-h"><span class="pw-sec-no">' + no + "</span><div><h3>" + title + "</h3>" + (sub ? "<p>" + sub + "</p>" : "") + "</div></header>" + body + "</section>";
+  }
+  var PW_MODS = [
+    ["m1", "01", "0-1 需求定义与 MVP 边界", "四阶段流程 · 基线 · In / Out · 四端页面清单"],
+    ["m2", "02", "复杂系统建模", "RBAC 权限矩阵 · 状态流转 · 数据字典"],
+    ["m3", "03", "真实产品决策复盘", "8 张 Trade-off 决策卡 · 来自决策日志"],
+    ["m4", "04", "AI 工作流与产研协作", "人机分工 · PM 节点 · 研发交接 · 8 步验收"]
+  ];
+
+  function pwOverview() {
+    var kpis = [
+      ["4", "阶段", "0→1 流程", "谋划 · 架构 · 设计与文档 · 落地"],
+      ["4", "端", "产品覆盖", "门户 · 学生 · 教师 · 管理"],
+      ["10", "条", "需求基线 v1.0", "B-01～B-10 · 与甲方确认后冻结"],
+      ["52", "条", "四端页面 / 模块清单", "门户 13 · 学生 15 · 教师 15 · 管理 9"],
+      ["25", "个", "P0 必做页面 / 模块", "逐条清点：1 · 10 · 11 · 3"],
+      ["80", "条", "产品决策记录", "D-001～D-080 · 决策日志"],
+      ["17", "份", "页面字段表", "接口契约：门户 · 教师 · 管理 · 知识点"]
+    ];
+    return '<div class="pw-hero"><div class="pw-hero-main">' +
+      '<div class="pw-kicker"><span class="pw-dot"></span>真实项目沉淀 · AI 赋能专业实践教学平台 · 一人兼任产品与 UI</div>' +
+      "<h1>产品思维与交付沉淀</h1>" +
+      "<p>从需求基线、MVP 裁剪、四端信息架构与 RBAC，到状态机、决策日志和研发交接——把一个 0→1 的 AI 教学平台，按产品经理的四阶段方法完整沉淀下来。</p>" +
+      '<div class="pw-hero-tags"><span>需求基线</span><span>MVP 边界</span><span>RBAC</span><span>状态机</span><span>决策日志</span><span>AI 协作</span><span>UAT 验收</span></div></div>' +
+      '<aside class="pw-goal"><span class="pw-goal-l">MVP 一句话目标</span><strong>能开一个教学班，学生能学、能练、能交，<br>教师能评</strong>' +
+      '<ol class="pw-goal-flow"><li>管理：人与行政班</li><li>教师：教学班 + 班级码 + 发布</li><li>学生：加班 → 学 → 练 → 交</li><li>教师：参考自动评 + 终评</li></ol></aside></div>' +
+      '<div class="pw-kpis">' + kpis.map(function (k) {
+        return '<div class="pw-kpi"><div class="pw-kpi-n"><b>' + k[0] + "</b><i>" + k[1] + "</i></div><div class='pw-kpi-t'>" + k[2] + '</div><div class="pw-kpi-s">' + k[3] + "</div></div>";
+      }).join("") + "</div>" +
+      '<p class="pw-src">数字均从项目文档逐条清点：0-1 四阶段文档地图、需求基线 v1.0、产品信息架构 · 页面明细表、决策日志、17 份字段表。客户、学校与人员信息已脱敏。</p>';
+  }
+
+  function pwM1() {
+    var stages = [
+      ["一", "谋划期", "想清楚再动手", [["竞品分析报告", "todo"], ["业务流程图 · 教学班主链路", "ok"], ["第一期需求池 / MVP 清单", "ok"]], "门禁：主业务流判断清楚、MVP In / Out 能用来挡需求，再进入架构与画图。"],
+      ["二", "架构期", "搭建系统骨架", [["产品信息架构 · 四端菜单树", "part"], ["页面明细表 · P0 / P1 / P2", "ok"], ["角色与权限矩阵表 RBAC", "ok"]], "门禁：菜单树稳定、RBAC 可供研发对照，再大规模补页面细节。"],
+      ["三", "设计与文档期", "填补血肉", [["产品原型 · 四端线框 + 高保真", "ok"], ["PRD（过渡版）", "part"], ["需求基线 · 决策日志 · 字段表 · 示意字典", "ok"]], "原型先行，PRD 由基线 + 决策 + 字典 + 进度表拼成，研发前需加厚字段与异常。"],
+      ["四", "落地期", "跟进与交付", [["验收测试文档 · 学生端 8 步 / 教师端", "part"], ["项目排期表", "part"], ["用户操作手册", "todo"]], "原则：先谋划再画图，谋划期不先开设计稿。"],
+    ];
+    var stTxt = { ok: ["已完成", "ok"], part: ["部分 / 骨架", "warn"], todo: ["待补", "off"] };
+    var stageHtml = '<div class="pw-stages">' + stages.map(function (s, i) {
+      return '<div class="pw-stage"><div class="pw-stage-top"><span class="pw-stage-i">' + s[0] + "</span><div><b>" + s[1] + "</b><small>" + s[2] + "</small></div></div><ul>" +
+        s[3].map(function (d) { return "<li><span>" + d[0] + "</span>" + pwBadge(stTxt[d[1]][0], stTxt[d[1]][1]) + "</li>"; }).join("") + "</ul><p>" + s[4] + "</p>" + (i < 3 ? '<i class="pw-stage-arrow">→</i>' : "") + "</div>";
+    }).join("") + "</div>";
+
+    var roles = pwTable(["角色", "主要端", "在主链路中的职责"], [
+      ["管理员", "管理端", "维护教师、学生、行政班等基础信息；<b>不管课、不评分</b>"],
+      ["教师", "教师端", "建教学班、发班级码、发布课程 / 项目 / 数据、看进度、终评"],
+      ["学生", "学生端", "凭班级码加入教学班、学资料、进工作台、提交、看评价"],
+      ["访客 / 全员", "门户端", "浏览内容（可选）、登录后按角色进入对应端"]
+    ]);
+    var pains = '<div class="pw-cards3">' + [
+      ["平台不能只是资源展示", "需求分析要求支持学生真实完成数据处理、编程、模型训练、结果分析与提交，并形成可评价成果。"],
+      ["AI 助学，不代写", "基线 B-05：AI 提供知识解释、思路提示、报错分析；不直接代写完整答案。"],
+      ["评价权在教师", "基线 B-07：系统自动评价（MAE / RMSE / MAPE）只作参考，最终评价由教师完成。"],
+      ["进度成绩要有归属", "基线 B-10：教学班是 MVP 核心对象，进度、成果、成绩归属教学班。"],
+      ["三端权限相互隔离", "不同角色登录后的菜单、数据权限、操作权限相互隔离；管理员不代备课、不代评分。"],
+      ["口头需求不默认进范围", "未写入基线或变更记录的口头需求，不默认进入范围；冲突时以基线 B-01～B-10 为准。"]
+    ].map(function (c) { return '<div class="pw-mini"><b>' + c[0] + "</b><p>" + c[1] + "</p></div>"; }).join("") + "</div>";
+
+    var scope = '<div class="pw-io">' +
+      '<div class="pw-io-col in"><h4>' + pwBadge("IN", "ok") + ' MVP 必须包含</h4><ul>' +
+      ["门户：登录入口，能进入系统（登录页设计暂缓，D-009）", "学生：加入教学班、课程学习、进工作台、编程运行、提交、看评价", "教师：建教学班 / 班级码、维护课程资料、发布项目、挂数据、看进度、评价", "管理：维护教师 / 学生 / 行政班基础信息，角色权限基本可用", "主链路不可拆：管理建人 → 教师建班发布 → 学生学练交 → 教师评价 → 归属教学班"].map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul></div>" +
+      '<div class="pw-io-col out"><h4>' + pwBadge("OUT", "bad") + ' 一期明确不做</h4><ul>' +
+      ["公开课商城 / 社会注册 / 标价售卖", "AI 代写完整答案或整份报告（基线禁止）", "管理员代备课、代评分（基线禁止）", "完整多租户 SaaS 运营后台", "门户内嵌完整 IDE 替代学生端", "门户大面积 AI 侧栏 / 第二主屏（D-001 否决）", "申请试用页 / 售卖线索表单（D-008）", "全量双语、全部非功能压测达标证明", "多个专业线同时精品化：先 1 课 1 项目 1 数据跑通"].map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul></div></div>" +
+      '<div class="pw-next"><b>MVP 之后：</b>门户内容展厅完善 · 数据分组分配增强 · 自动评价规则可配 · 学情分析与导出 · 统一认证与监控 · 对外售卖配置</div>';
+
+    function P(x) { return x === "P0" ? pwBadge("P0", "p0") : x === "P1" ? pwBadge("P1", "p1") : x === "P2" ? pwBadge("P2", "p2") : pwBadge(x, "off"); }
+    var pages = pwTable(["端", "清单条数", "P0", "P1", "P2", "其他", "MVP 底线"], [
+      ["门户端", "13", "1", "8", "3", "首期不做 1", "必须有登录入口；首页 / 列表可简"],
+      ["学生端", "15", "10", "3", "2", "—", "加班 → 首页 / 课程 / 项目 → 工作台 → 提交 → 我的评价"],
+      ["教师端", "15", "11", "2", "2", "—", "教学班 / 班级码 → 课 / 数据 / 项目 → 发布 → 进度 / 提交 / 评价"],
+      ["管理端", "9", "3", "3", "2", "明确无页面 1", "用户管理、行政班、角色权限；无内容建设与评分页"],
+      ["<b>合计</b>", "<b>52</b>", "<b>25</b>", "<b>16</b>", "<b>9</b>", "<b>2</b>", "页面可合并，实际路由数可少于清单条数"]
+    ], "pw-num");
+
+    return pwSec("1.1", "0→1 四阶段流程", "按产品经理标准四阶段组织文档，并如实标注每份文档的完成度。", stageHtml) +
+      pwSec("1.2", "角色目标与业务要点", "先统一「谁在什么端做什么」，再拆页面。", roles + pains) +
+      pwSec("1.3", "MVP 范围与边界取舍", "依据：需求基线 v1.0（已确认 10 条）· 第一期需求池 / MVP 清单。", scope) +
+      pwSec("1.4", "四端 MVP 页面总览", "来源：产品信息架构 · 页面明细表。P0 = 无此跑不通主链路；P1 = 建议有、可极简；P2 = 第二期。", pages);
+  }
+
+  function pwM2() {
+    function c(v) {
+      var m = { "y": ["✓", "yes"], "n": ["✕", "no"], "r": ["👁 只读", "ro"], "x": ["—", "na"] };
+      var k = m[v] || null;
+      return k ? '<span class="pw-pm ' + k[1] + '">' + k[0] + "</span>" : '<span class="pw-pmt">' + v + "</span>";
     }
-    return out.join("\n");
+    var ends = pwTable(["端 / 能力", "访客", "学生", "教师", "管理员"], [
+      ["门户展厅浏览", "y", "y", "y", "y"], ["门户登录", "y", "y", "y", "y"],
+      ["进入学生端", "n", "y", "n*", "n"], ["进入教师端", "n", "n", "y", "n*"], ["进入管理端", "n", "n", "n", "y"],
+      ["申请试用", "首期不做", "x", "x", "x"]
+    ].map(function (r) { return [r[0]].concat(r.slice(1).map(c)); }), "pw-mx");
+    var biz = pwTable(["功能模块", "访客", "学生", "教师", "管理员"], [
+      ["查看门户课程 / 项目 / 数据目录", "试看规则内", "y", "y", "目录治理"],
+      ["维护课程资料", "n", "n", "y", "n"],
+      ["创建教学班 / 班级码", "n", "n", "y", "n"],
+      ["向教学班发布课 / 项目 / 数据", "n", "n", "y", "n"],
+      ["加入教学班（班级码）", "n", "y", "n", "n"],
+      ["课程学习（班内）", "n", "y", "可后续", "n"],
+      ["进入训练工作台 · 运行代码", "n", "y", "预览可后续", "环境配置可后续"],
+      ["AI 助学（工作台）", "n", "y", "配置可后续", "服务管理可后续"],
+      ["提交代码 / 结果 / 报告", "n", "y", "n", "n"],
+      ["查看自己的评价 / 成绩", "n", "y", "x", "n"],
+      ["查看班级学生进度", "n", "n", "y", "n"],
+      ["自动参考分（系统）", "x", "仅参考", "参考", "x"],
+      ["终评 / 退回重交", "n", "看结果", "y", "n"],
+      ["维护教师 / 学生账号", "n", "n", "n", "y"],
+      ["行政班 / 专业目录", "n", "n", "n", "y"],
+      ["角色权限配置", "n", "n", "n", "y"],
+      ["平台运行监控", "n", "n", "n", "可简"]
+    ].map(function (r) { return [r[0]].concat(r.slice(1).map(c)); }), "pw-mx");
+    var legend = '<div class="pw-legend"><span><i class="pw-pm yes">✓</i>可访问 / 可操作</span><span><i class="pw-pm ro">👁</i>只读</span><span><i class="pw-pm no">✕</i>不可</span><span><i class="pw-pm na">—</i>不涉及</span><span>* 一人多角色时由登录落地 / 选角色处理（P1）</span></div>';
+    var fixed = '<div class="pw-note">MVP 固定三角色：管理员 · 教师 · 学生，账号绑定其一，<b>不做自定义角色矩阵</b>。敏感操作按「本班」隔离：教师只能看 / 评 / 重置班级码 / 发布自己班的内容，其他教师班与管理员均不可。</div>';
+
+    var flow = pwFlow();
+    var states = '<div class="pw-states">' + [
+      ["教学班", "教师端 · D-012 / D-013", [["未发布", "草稿"], ["进行中", "已向学生开放"], ["已结束", "只读"]], "未发布 → 开放班级 → 进行中 → 结束教学班 → 已结束；已结束可重新开启。班开放 ≠ 自动发课。"],
+      ["学生项目", "学生端 · 示意字典", [["todo", "未开始"], ["ing", "进行中"], ["sub", "已提交"], ["done", "已评价"], ["rework", "需重交"]], "列表 / 详情状态；步骤是执行清单，不是课件库。"],
+      ["提交与评价", "学生 ⇄ 教师 · D-063", [["pending", "待教师评价 / 待终评"], ["done", "已评价 / 已评"], ["rework", "需重交"]], "项目勾选的成果都交齐才进入待终评；缺件留在学习进度，状态为未交。需重交是交齐后的质量退回。"],
+      ["账号", "管理端 · 示意字典", [["启用", "可登录对应端"], ["停用", "不可登录"]], "停用 ≠ 退班：学籍仍在行政班，行政班名单包含停用账号。"]
+    ].map(function (s) {
+      return '<div class="pw-state"><div class="pw-state-h"><b>' + s[0] + "</b><small>" + s[1] + '</small></div><div class="pw-chips">' + s[2].map(function (x, i) {
+        return '<span class="pw-chip"><code>' + x[0] + "</code>" + x[1] + "</span>" + (i < s[2].length - 1 ? '<i>›</i>' : "");
+      }).join("") + "</div><p>" + s[3] + "</p></div>";
+    }).join("") + "</div>";
+
+    var ents = pwTable(["对象", "归属 / 维护方", "关键规则", "MVP"], [
+      ["行政班", "管理端维护", "学籍组织；无班级码；不挂所属教师；成员仅为学生（D-027）", "P0"],
+      ["教学班", "教师创建，绑定课程", "学生凭班级码加入；进度 / 提交 / 成绩归属教学班（B-10）", "P0"],
+      ["班级码", "教师生成 / 重置", "学生加入凭证；错误或过期时提示，教师可重置", "P0"],
+      ["课程", "教师备课", "结构：课 → 章 → 节 → 资料（D-015 升级）；整课发布到教学班", "P0"],
+      ["实训项目", "教师配置", "与课程分开；步骤只有标题，不挂课件；一个项目只挂一套数据", "P0"],
+      ["教学数据", "教师管理", "挂载入口在项目，不在数据页（D-048）；一份数据可挂多个项目", "P0"],
+      ["知识点", "管理端课程名录", "专业 ⊃ 课程名录 ⊃ 规范知识点；教师只引用到章，新点走申请（D-077）", "—"],
+      ["提交版本", "学生提交", "代码 · 运行结果 · 实验报告；退回后可再提交，历史版本保留", "P0"],
+      ["评价", "系统 + 教师", "自动评价仅供参考；最终评价由教师完成（B-07）", "P0"]
+    ].map(function (r) { return [r[0], r[1], r[2], r[3] === "P0" ? pwBadge("P0", "p0") : "后续"]; }));
+
+    return pwSec("2.1", "四端角色 × 权限矩阵", "来源：角色与权限矩阵表（RBAC）。端级访问 + 业务功能两层。", legend + '<div class="pw-two"><div>' + ends + fixed + "</div><div>" + biz + "</div></div>") +
+      pwSec("2.2", "教学班端到端主链路与状态流转", "来源：业务流程图 · 教学班主链路；虚线为数据就绪依赖，红色虚线为退回重交。", flow) +
+      pwSec("2.3", "关键对象状态字典", "跨端统一状态文案，保证三端演示数据一致、不穿帮。", states) +
+      pwSec("2.4", "核心实体与归属规则", "跨端对象不是页面，但决定权限语义与数据归属。", ents);
   }
-  function renderDocs() {
-    var d = DATA.docs;
-    var list = d.docs.filter(function (x) { return matchQ([x.title, x.desc, (x.tags || []).join(" "), x.content], state.q); });
-    var label = {}; d.sections.forEach(function (sec) { label[sec.key] = sec.title; });
-    $("#doc-sections").innerHTML = list.length ? '<div class="doc-grid docs-wall">' + list.map(function (x) {
-      return '<article class="card doc-card" tabindex="0" role="button" data-doc="' + esc(x.id) + '"><div class="doc-card-top"><div class="doc-icon">' + ICON.doc + '</div><span class="doc-sec-label">' + esc(label[x.section] || "") + '</span></div><h3 class="card-title">' + esc(x.title) + '</h3><p class="doc-desc">' + esc(x.desc) + '</p><div class="tags">' + x.tags.map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div></article>";
-    }).join("") + "</div>" : "";
-    $("#doc-empty").hidden = list.length > 0;
+
+  function pwFlow() {
+    function lane(y, label, cls) {
+      return '<rect class="pw-lane ' + cls + '" x="8" y="' + y + '" width="1184" height="84" rx="12"/>' +
+        '<text class="pw-lane-t" x="26" y="' + (y + 47) + '">' + label + "</text>";
+    }
+    function node(x, y, w, t1, t2, cls) {
+      var cy = t2 ? y + 25 : y + 32;
+      return '<g class="pw-node ' + (cls || "") + '"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="52" rx="10"/>' +
+        '<text x="' + (x + w / 2) + '" y="' + cy + '">' + t1 + "</text>" + (t2 ? '<text class="sub" x="' + (x + w / 2) + '" y="' + (y + 41) + '">' + t2 + "</text>" : "") + "</g>";
+    }
+    function arrow(d, cls) { return '<path class="pw-arr ' + (cls || "") + '" d="' + d + '" marker-end="url(#pwah' + (cls === "back" ? "b" : cls === "dep" ? "d" : "") + ')"/>'; }
+    var s = '<svg class="pw-flow" viewBox="0 0 1200 520" role="img" aria-label="教学班端到端主链路与状态流转图"><defs>' +
+      '<marker id="pwah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk"/></marker>' +
+      '<marker id="pwahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mkb"/></marker>' +
+      '<marker id="pwahd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mkd"/></marker></defs>';
+    s += lane(8, "门户端", "l-portal") + lane(104, "管理端", "l-admin") + lane(200, "教师端", "l-teacher") + lane(296, "学生端", "l-student") + lane(392, "评价 · 归属", "l-eval");
+    // portal
+    s += node(120, 24, 150, "打开门户", "浏览内容") + node(310, 24, 150, "登录", "按角色分流");
+    s += arrow("M270 50H306");
+    s += '<text class="pw-lbl" x="490" y="54">门户只做展示 + 登录；教学班 / 工作台 / 提交评价不在门户做完整流程（D-002）</text>';
+    // admin
+    s += node(120, 120, 190, "维护教师 / 学生账号", "行政班等基础信息") + node(350, 120, 150, "基础数据就绪", "");
+    s += arrow("M310 146H346");
+    s += '<text class="pw-lbl" x="530" y="150">管理员不建课程内容、不发项目、不给学生评分</text>';
+    // teacher
+    s += node(120, 216, 140, "创建教学班", "") + node(284, 216, 130, "生成班级码", "可重置") + node(438, 216, 190, "建设课程 / 数据 / 项目", "可与建班并行准备") + node(652, 216, 170, "向教学班发布", "对学生生效以发布为准");
+    s += arrow("M260 242H280") + arrow("M414 242H434") + arrow("M628 242H648");
+    s += '<g class="pw-statepill"><rect x="850" y="222" width="330" height="40" rx="20"/><text x="1015" y="247">班状态：未发布 → 进行中 → 已结束</text></g>';
+    // student
+    s += node(120, 312, 130, "凭班级码加入", "教学班") + node(272, 312, 110, "课程学习", "") + node(404, 312, 120, "项目中心", "看任务 / 步骤") + node(546, 312, 140, "训练工作台", "运行 · 看报错") + node(708, 312, 120, "结果分析", "") + node(850, 312, 130, "提交三件套", "代码 / 结果 / 报告");
+    s += arrow("M250 338H268") + arrow("M382 338H400") + arrow("M524 338H542") + arrow("M686 338H704") + arrow("M828 338H846");
+    // eval
+    s += node(850, 408, 150, "查看过程与提交", "已交齐才待终评") + node(640, 408, 170, "参考自动评价", "MAE / RMSE / MAPE") + node(420, 408, 180, "教师终评 / 反馈", "或退回重交") + node(120, 408, 180, "进度 · 提交 · 成绩", "∈ 该教学班", "own");
+    s += arrow("M846 434H814") + arrow("M636 434H604") + arrow("M416 434H304");
+    // cross-lane
+    s += arrow("M700 268V308", "dep");
+    s += '<text class="pw-lbl sm" x="706" y="293">发布后班内可见</text>';
+    s += arrow("M915 364V404");
+    // rework back
+    s += '<path class="pw-arr back" d="M510 460V486H1120V350H984" marker-end="url(#pwahb)"/>';
+    s += '<text class="pw-lbl back" x="815" y="480">教师退回重交 → 学生可再提交 · 历史版本保留</text>';
+    s += "</svg>";
+    var exc = '<div class="pw-exc"><b>关键分叉与异常</b><ul>' +
+      [["班级码错误 / 过期", "提示错误；教师可重置码"], ["未加入教学班", "看不到该班发布的课 / 项目"], ["项目未发布", "学生项目中心不出现或不可进入工作台"], ["代码运行失败", "工作台展示报错；可求助 AI；不中断平台"], ["缺必交成果", "不进提交列表与评价页，留在学习进度（D-063）"], ["教师退回重交", "学生可再提交；历史版本保留"]].map(function (e) { return "<li><span>" + e[0] + "</span>" + e[1] + "</li>"; }).join("") + "</ul></div>";
+    return '<div class="pw-flowwrap">' + s + "</div>" + exc;
   }
-  function openDoc(id) {
-    var x = DATA.docs.docs.filter(function (d) { return d.id === id; })[0]; if (!x) return;
-    $("#modal-body").innerHTML = '<div class="reader"><div class="reader-head"><div class="tags">' + x.tags.map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + '</div><button class="btn primary" data-copy-md="' + esc(x.id) + '">' + ICON.copy + '复制 Markdown</button></div><div class="md" id="modal-title">' + md(x.content) + "</div></div>";
-    openModal();
+
+  var PW_DECISIONS = [
+    { id: "D-001", date: "2026-07-29", ends: ["门户"], topic: "AI 边界", title: "门户 AI：大侧栏 → 右下小弹窗",
+      conflict: "门户课程 / 项目页要不要放 AI？若放，用占主区的大侧栏还是轻量入口？",
+      options: [["占主区的大面积 AI 侧栏 / 第二主屏", false], ["右下角悬浮按钮 + 约 320×440 小弹窗", true], ["门户完全不放 AI（若甲方否决时的备选）", false]],
+      final: "采用右下角小弹窗，不做占主区的大侧栏。",
+      why: ["门户是内容展厅，大侧栏像半成品工作台，抢主内容", "深度 AI 在学生端工作台（B-05）", "门户只需要「边看边问」的轻量入口"],
+      result: "边界：只做知识点解释与目标 / 步骤 / 评价提示，不代写。状态为产品已定（原型），门户是否保留 AI 待甲方确认。" },
+    { id: "D-008", date: "2026-07-31", ends: ["门户"], topic: "范围裁剪", title: "申请试用移出首期",
+      conflict: "门户是否需要「申请试用」页承接售卖线索？",
+      options: [["保留申请试用页与线索表单", false], ["首期不做，校内部署隐藏入口", true]],
+      final: "申请试用页不做；校内部署默认无该入口。",
+      why: ["当前为校内落地场景", "售卖线索不是本阶段目标"],
+      result: "门户页面 PT-07 取消，不再列为待设计；MVP 清单同步写入「明确不做」。" },
+    { id: "D-022", date: "2026-08-03", ends: ["学生"], topic: "信息架构", title: "加入教学班：低频入口不占主导航",
+      conflict: "「加入教学班」单独占主导航，与课程 / 项目平级，低频入口过重，体验鸡肋。",
+      options: [["加入教学班作为常驻一级菜单", false], ["作为首页子流程：未入班时首页主按钮引导", true]],
+      final: "登录后默认进学生首页；未入班时首页主按钮「输入班级码加入」；已入班后加班只保留「加入其他班」弱入口。",
+      why: ["按使用频率分配导航权重", "已入班学生的主导航应服务课 / 项目 / 提交主任务", "成功后回到首页指挥台，不放与侧栏重复的快捷入口"],
+      result: "形成学生端 8 步演示脚本的第 1～2 步，并写入学生端验收文档。" },
+    { id: "D-027", date: "2026-08-05", ends: ["管理"], topic: "对象建模", title: "行政班 ≠ 教学班",
+      conflict: "行政班页的「添加成员」容易与教学班 / 班级码混淆；行政班是否挂教师也不清楚。",
+      options: [["行政班沿用班级码 / 邀请式加人", false], ["行政班 = 学籍组织，与教学班彻底分开", true]],
+      final: "行政班由管理端维护：无班级码、不挂所属教师、成员仅为学生；挂班入口只在用户管理新建 / 编辑学生时。",
+      why: ["避免两个「班」概念在界面上互相污染", "教学班仍由教师创建 + 班级码，学生登录后凭码加入教学班"],
+      result: "列表 → 详情（成员表）两级；管理端示意字典写明「≠ 教学班」，后续详情迭代延续该边界。" },
+    { id: "D-015", date: "2026-08-17", ends: ["门户", "教师", "学生"], topic: "对象建模", title: "课程结构升级为 课 → 章 → 节 → 资料",
+      conflict: "早期 MVP 约定「不做节」，资料只挂在章下；实际课程内容需要更细的层级。",
+      options: [["维持 课 → 章 → 资料", false], ["升级为 课 → 章 → 节 → 资料", true]],
+      final: "升级为四层结构，废止「MVP 不做节」；教师端仍用同一棵树管理课 / 章 / 节 / 资料。",
+      why: ["节承载资料上传：上传到当前节，行内替换 / 删除", "发布粒度为整课发到教学班（含章 / 节 / 资料）", "门户目录展示章 + 节，右侧为该节资料"],
+      result: "门户、学生端示意字典同步对齐；教师 / 学生线框在对应端设计时再改。" },
+    { id: "D-048", date: "2026-09-02", ends: ["教师"], topic: "交互收敛", title: "砍掉数据页「选用到项目」，绑定只在项目挂载区",
+      conflict: "教学数据配置页和实训项目页都能发起「数据 ↔ 项目」绑定，出现两处入口、一次假确认。",
+      options: [["数据页保留「选用到项目 / 挂到更多项目」弹窗", false], ["只保留实训项目「挂载教学数据」：下拉选数据 + 确认挂载", true]],
+      final: "砍掉数据页的选用入口；绑定只在项目挂载区确认。",
+      why: ["数据页弹窗只是跳转预填，真正写绑定在项目页", "从数据页发起等于多走一步假确认", "绑定是项目配置，不是分享文件"],
+      result: "规则保留：一份数据可被多个项目各挂一套，一个项目只挂一套；HTML、文档与设计稿页头按钮同步对齐。" },
+    { id: "D-063", date: "2026-10-08", ends: ["教师"], topic: "状态机", title: "缺必交不进待终评；需重交是质量退回",
+      conflict: "提交与评价列表里，「没交齐」和「交齐但质量不合格被退回」混在一起，人数也对不上。",
+      options: [["评价页增加第四种「缺件不能打分」状态", false], ["只画已交齐的提交；缺件留在学习进度", true]],
+      final: "项目勾选的成果都交了，才进入提交与评价；缺件不进提交列表和评价页。提交页只有三种人：待终评 / 需重交 / 已评。",
+      why: ["需重交是交齐之后教师的质量退回，不是缺文件", "AI 评语草稿只根据已交文件；重交说明只写质量问题", "学习进度与提交两处人数必须能对上"],
+      result: "覆盖此前示意中的冲突口径；学习进度页同步露出需重交的学生。" },
+    { id: "D-077", date: "2026-11-30", ends: ["管理", "教师", "学生"], topic: "对象建模", title: "知识点挂名录：教师只引用到章，新点走申请",
+      conflict: "章后练习按知识点推题，但知识点从哪来没定。两个极端都会出问题：管理员录完所有点、老师只能用，跟不上课；每个老师自己发明一套，题库检索、跨班对照、换老师接课全乱。",
+      options: [["管理员集中维护，教师只能使用", false], ["教师各自维护私有知识点", false], ["规范点放在管理端课程名录，教师引用到章，缺的点申请新增", true]],
+      final: "规范知识点挂在管理端「专业 ⊃ 课程名录」下；教师备课只把已启用的点勾选引用到章；名录没有的点提交申请，通过后才能挂章。",
+      why: ["管理端不决定、不展示「引用到哪一章」——章是老师建的", "第一版不做别名，保证规范名唯一", "本期审核就在名录页，由管理员处理"],
+      result: "管理端 / 教师端知识点相关状态进入设计稿；学生端本章知识点使用同一套标识。" }
+  ];
+  function pwM3() {
+    var ends = ["all", "门户", "学生", "教师", "管理"];
+    var names = { all: "全部", "门户": "门户端", "学生": "学生端", "教师": "教师端", "管理": "管理端" };
+    var filters = '<div class="pw-filters"><span>按影响端筛选</span>' + ends.map(function (e) {
+      var n = e === "all" ? PW_DECISIONS.length : PW_DECISIONS.filter(function (d) { return d.ends.indexOf(e) >= 0; }).length;
+      return '<button class="pw-f' + (PW.dec === e ? " on" : "") + '" data-pw-dec="' + e + '">' + names[e] + "<i>" + n + "</i></button>";
+    }).join("") + '<em>从决策日志 80 条中精选 8 条有明确取舍的决策</em></div>';
+    var cards = PW_DECISIONS.map(function (d) {
+      var show = PW.dec === "all" || d.ends.indexOf(PW.dec) >= 0;
+      return '<article class="pw-dec"' + (show ? "" : " hidden") + '><header><span class="pw-dec-id">' + d.id + '</span><div><h4>' + d.title + '</h4><div class="pw-dec-meta"><span>' + d.date + "</span>" + pwBadge(d.topic, "topic") + d.ends.map(function (e) { return pwBadge(names[e], "end"); }).join("") + "</div></div></header>" +
+        '<div class="pw-dec-b"><div class="pw-dec-row"><span class="pw-lab">冲突背景</span><p>' + d.conflict + "</p></div>" +
+        '<div class="pw-dec-row"><span class="pw-lab">备选方案</span><ul class="pw-opts">' + d.options.map(function (o) { return '<li class="' + (o[1] ? "pick" : "") + '"><i>' + (o[1] ? "✓" : "") + "</i>" + o[0] + "</li>"; }).join("") + "</ul></div>" +
+        '<div class="pw-dec-final"><span class="pw-lab">最终拍板</span><p>' + d.final + '</p><ul>' + d.why.map(function (w) { return "<li>" + w + "</li>"; }).join("") + "</ul></div>" +
+        '<div class="pw-dec-row"><span class="pw-lab">影响与落地</span><p>' + d.result + "</p></div></div></article>";
+    }).join("");
+    return '<div class="pw-sec pw-sec-flat"><header class="pw-sec-h"><span class="pw-sec-no">03</span><div><h3>Trade-off 决策卡</h3><p>决策日志的写法：一事一条，记录「为什么做成这样」，防止口径反复、与甲方对不上。</p></div></header>' + filters + '<div class="pw-decs">' + cards + "</div></div>";
+  }
+
+  function pwM4() {
+    var loop = '<div class="pw-loop">' + [
+      ["读", "新对话先读冷启动卡", "ai-bootstrap → 产品 playbook → 设计 playbook → 冻结结论与最近决策；禁止只凭聊天记忆开工。"],
+      ["结构化", "需求与文档骨架", "AI 起草文档骨架与决策条目；基线、MVP、页面清单按四阶段专业命名归档。"],
+      ["原型", "HTML 线框 / 高保真", "AI 批量改线框、对齐文案；示意数据三端共用同一套字典。"],
+      ["规格", "字段表与状态", "逐页字段表写清字段、禁区、空态与弹窗文案，作为接口契约。"],
+      ["人审", "拍板与验收", "边界与优先级由人拍板；AI 不得擅自把「可选」升格为「基线强制」。"],
+      ["交接", "研发对接一页", "冻结数字、阅读顺序、产品锁、已知债与不在范围，一次说清。"]
+    ].map(function (x, i) { return '<div class="pw-loop-i"><span>' + (i + 1) + "</span><b>" + x[0] + " · " + x[1] + "</b><p>" + x[2] + "</p></div>"; }).join("") + "</div>";
+    var split = '<div class="pw-two">' + pwTable(["人（产品 / 设计）", "AI 助手"], [
+      ["拍板边界与优先级", "起草文档骨架、决策条目"],
+      ["验收「能不能给外人讲」", "批量改线框、对齐文案"],
+      ["甲方沟通策略", "生成确认问题选项"],
+      ["最终对外话术", "检查闭环话术是否夸大"]
+    ]) + '<div class="pw-pmnodes"><b>AI 必须先提醒的 PM 节点</b><ol><li>新增或砍掉能力</li><li>准备发给甲方 / 老师</li><li>页面从「示意」变成「定稿」</li><li>跨端职责变化</li><li>连续只改视觉，文档明显落后</li><li>范围变了但基线 / MVP / 决策日志未动</li></ol><p>提醒后由人选择：现在补 / 记 TODO 稍后补 / 跳过（记风险）。一人兼任产品与 UI，可在「PM 模式」与「UI 模式」间切换。</p></div></div>';
+    var handoff = '<div class="pw-hand">' + [
+      ["01", "需求基线", "范围边界；没写进来的口头需求不算"],
+      ["02", "决策日志", "为什么这样；与字段表冲突时以决策为准"],
+      ["03", "该页字段表", "字段、禁区、空态、弹窗文案"],
+      ["04", "示意数据字典", "人名 / 班 / 课 / 项目必须同一套"],
+      ["05", "高保真 HTML", "可执行的页面例子"],
+      ["06", "设计稿", "冻稿附图，不是唯一实现源"]
+    ].map(function (x) { return '<div class="pw-hand-i"><span>' + x[0] + "</span><b>" + x[1] + "</b><p>" + x[2] + "</p></div>"; }).join("") + "</div>" +
+      '<div class="pw-cards3">' + [
+        ["冻结数字先行", "品牌色、顶栏 / 侧栏 / 间距 / 字号等先写进主题，再画页面；hover 等系统态看规范站，不逐页出图。"],
+        ["产品锁", "课 ≠ 项目；班详情不负责发课发项目；发布粒度为整课 / 整项目 → 教学班。"],
+        ["组件策略", "不要求按设计稿另建完整组件库，建议用现有后台组件做主题覆盖。"],
+        ["已知债如实写", "例如学生端高保真仍是闭环缺口，不在教师端规范里顺带处理。"]
+      ].map(function (c) { return '<div class="pw-mini"><b>' + c[0] + "</b><p>" + c[1] + "</p></div>"; }).join("") + "</div>";
+    var steps = [
+      ["1", "首页未入班 → 加班 → 回首页", "未入班空态有加入入口；输入班级码成功后回首页看到班信息与待办"],
+      ["2", "课程列表 → 学习资料", "先见多课列表，再进入学习态与章节资料"],
+      ["3", "项目列表 → 详情 → 工作台", "先见多项目列表；详情可见步骤与成果要求；可进入工作台"],
+      ["4", "运行 / 报错 → AI", "有输出 / 报错示意；AI 提供解释 / 提示 / 报错分析之一，不代写整份答案"],
+      ["5", "提交三件套 → 成功", "代码 / 结果 / 报告附件区存在，提交成功反馈清晰"],
+      ["6", "我的评价 · 列表 + 待评详情", "提交列表与待评详情状态一致"],
+      ["7", "终态示意（已评 / 需重交）", "已评显示分数与评语；需重交显示意见与去重交入口"],
+      ["8", "教师端对照（可选）", "示意同学 / 项目名与学生字典大致同套；失败只说明跨端未联调"]
+    ];
+    var uat = '<div class="pw-uat">' + steps.map(function (s) { return '<div class="pw-uat-i' + (s[0] === "8" ? " opt" : "") + '"><span>' + s[0] + "</span><div><b>" + s[1] + "</b><p>" + s[2] + "</p></div></div>"; }).join("") + "</div>" +
+      '<div class="pw-note"><b>通过标准：</b>步骤 1～7 全部勾选，步骤 8 可选。<b>有条件通过：</b>1～7 有 ≤2 条非阻断问题并记录。<b>不通过：</b>出现阻断（进不了下一页 / 状态错误）。验收对象是本端 MVP 主链路原型闭环，不是四端联调或开发终验。</div>';
+    var dod = pwTable(["阶段", "Done 标准"], [
+      ["结构冻结", "结构冻结清单打勾并写入项目说明"],
+      ["色系冻结", "唯一色板 + 变量计划明确"],
+      ["最小集", "最小交付集各项齐，或明示砍项"],
+      ["样板定调", "3～5 个样板页走查通过，决策者认可气质"],
+      ["分端 P0", "进度表 P0 全部完成，主路径可演示"],
+      ["可研发", "需求文档 / 原型链接齐 + 研发对接一页"]
+    ]);
+    return pwSec("4.1", "AI 参与的产品设计闭环", "AI 负责起草、批量产出与一致性检查；范围、取舍和对外口径由人决定。", loop + split) +
+      pwSec("4.2", "研发交接：按页阅读顺序", "来源：研发对接文档。「按正在做的那一页读」，不要求研发从需求文档第一行读到最后。", handoff) +
+      pwSec("4.3", "学生端 8 步验收", "来源：验收测试文档 · 学生端 UAT（原「学生端 8 步验收 checklist」）。", uat) +
+      pwSec("4.4", "设计走查与 Done 定义", "区分「设计基建做完」「某端高保真做完」「整包设计做完」，不混说。", dod);
+  }
+
+  function renderThinking() {
+    var host = $("#doc-sections");
+    var body = { m1: pwM1, m2: pwM2, m3: pwM3, m4: pwM4 }[PW.mod]();
+    host.innerHTML = '<div class="pw">' + pwOverview() +
+      '<nav class="pw-tabs" role="tablist">' + PW_MODS.map(function (m) {
+        return '<button class="pw-tab' + (PW.mod === m[0] ? " on" : "") + '" role="tab" aria-selected="' + (PW.mod === m[0]) + '" data-pw-mod="' + m[0] + '"><span>' + m[1] + "</span><div><b>" + m[2] + "</b><small>" + m[3] + "</small></div></button>";
+      }).join("") + "</nav>" +
+      '<div class="pw-panel" data-pw-panel="' + PW.mod + '">' + body + "</div></div>";
+    $("#doc-empty").hidden = true;
   }
 
   /* ---------- featured ---------- */
@@ -821,7 +1104,7 @@
 
   /* ---------- events ---------- */
   document.addEventListener("click", function (e) {
-    var t = e.target.closest("[data-cg-spec],[data-cg-page],[data-cg-seg],[data-cg-tab],[data-cg-chip],[data-cg-toast],[data-cg-modal],[data-cg-close],[data-cg-confirm],[data-cg-reset],[data-cg-copy],[data-cscene],[data-comp-open],[data-cm-close],[data-tab],[data-res],[data-svg],[data-cat],[data-fold],[data-node],[data-group],[data-child],[data-iscene],[data-work],[data-icon-open],[data-copy-set],[data-doc],[data-hex],[data-gidx],[data-gstep],[data-copy-md],[data-copy-code],[data-close],#gcanvas,#drawer-btn,#side-close,#side-backdrop,#works-reset,[data-resume],[data-print],[data-ill],[data-lb],[data-lb-close]");
+    var t = e.target.closest("[data-cg-spec],[data-cg-page],[data-cg-seg],[data-cg-tab],[data-cg-chip],[data-cg-toast],[data-cg-modal],[data-cg-close],[data-cg-confirm],[data-cg-reset],[data-cg-copy],[data-cscene],[data-comp-open],[data-cm-close],[data-tab],[data-res],[data-svg],[data-cat],[data-fold],[data-node],[data-group],[data-child],[data-iscene],[data-work],[data-icon-open],[data-copy-set],[data-doc],[data-pw-mod],[data-pw-dec],[data-hex],[data-gidx],[data-gstep],[data-copy-md],[data-copy-code],[data-close],#gcanvas,#drawer-btn,#side-close,#side-backdrop,#works-reset,[data-resume],[data-print],[data-ill],[data-lb],[data-lb-close]");
     if (!t) return;
     var ds = t.dataset;
     if (t.hasAttribute("data-resume")) return openResume();
@@ -857,6 +1140,8 @@
     if (ds.iscene) { iconScene = ds.iscene === "全部" ? null : ds.iscene; return renderIcons(); }
     if (ds.work) return openWork(ds.work);
     if (ds.doc) return openDoc(ds.doc);
+    var pm = t.closest("[data-pw-mod]"); if (pm) { PW.mod = pm.dataset.pwMod; renderThinking(); pm = document.querySelector('.pw-tab[data-pw-mod="' + PW.mod + '"]'); if (pm) pm.focus({ preventScroll: true }); return; }
+    var pd = t.closest("[data-pw-dec]"); if (pd) { PW.dec = pd.dataset.pwDec; renderThinking(); return; }
     if (ds.gidx != null && gal) { gal.idx = +ds.gidx; gal.zoom = false; return renderGallery(); }
     if (ds.gstep && gal) return gstep(+ds.gstep);
     if (t.id === "gcanvas" && gal) { gal.zoom = !gal.zoom; t.classList.toggle("zoom", gal.zoom); return; }
@@ -894,7 +1179,7 @@
   setMode(document.documentElement.getAttribute("data-theme"), true);
   mountSheep();
 
-  Promise.all(["data/works.json", "data/assets.json", "data/docs.json", "data/portfolio.json"].map(function (u) { return u + "?v=20261218v6"; }).map(function (u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }))
+  Promise.all(["data/works.json", "data/assets.json", "data/docs.json", "data/portfolio.json"].map(function (u) { return u + "?v=20261218v7"; }).map(function (u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }))
     .then(function (r) {
       DATA.works = r[0]; DATA.assets = r[1]; DATA.docs = r[2]; DATA.pf = r[3];
       setTab(location.hash.slice(1) || "featured");
