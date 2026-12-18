@@ -1731,3 +1731,6 @@ html[data-theme="corp"] .eg-congrats::before,html[data-theme="corp"] .eg-cg-x{ba
 .eg-wall-empty{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;padding:10px 18px;border:1.5px dashed var(--bc);border-radius:999px;background:var(--paper,#FAF9F5);color:var(--ink2);font-size:14px;white-space:nowrap;pointer-events:none}
 .eg-wall-empty[hidden]{display:none}
 @media (max-width:480px){.eg-wall-empty{font-size:12.5px;padding:8px 12px}}
+
+/* v11 图片防拖拽保存 */
+img{-webkit-user-drag:none;-webkit-touch-callout:none}
