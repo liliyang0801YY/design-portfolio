@@ -1696,3 +1696,38 @@ html[data-theme="corp"] .site-footer{color:#475569}
   .eg-form-row{flex-wrap:wrap}
 }
 @media (prefers-reduced-motion:reduce){.eg-particle,.eg-note.is-new,.eg-egg.swap p,.eg-status i{animation:none!important}}
+
+/* ===== v10 小羊造型 / 彩带 / 祝贺卡 ===== */
+.eg-feed-stage{position:relative;display:flex;justify-content:center;align-items:flex-end;min-height:196px}
+.eg-sheep{width:176px}
+.eg-sheep .sheep-svg{width:176px;height:auto}
+.eg-pose-badge{position:absolute;right:4px;top:6px;padding:4px 10px;border:1.5px solid var(--bc);border-radius:999px;background:var(--lime);color:var(--ink);font-size:12px;font-weight:700;box-shadow:2px 2px 0 var(--bc);transform:rotate(3deg);white-space:nowrap}
+.eg-pose-badge[hidden]{display:none}
+.eg-pose-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0 12px}
+.eg-pose-chip{border:1.5px solid var(--bc);border-radius:999px;background:var(--card,#fff);color:var(--ink);font:inherit;font-size:12px;font-weight:600;padding:4px 10px;cursor:pointer;box-shadow:2px 2px 0 var(--bc);transition:transform .12s ease,box-shadow .12s ease}
+.eg-pose-chip:hover{transform:translateY(-1px)}
+.eg-pose-chip:active{transform:translateY(2px);box-shadow:0 0 0 var(--bc)}
+.eg-pose-chip.on{background:var(--ink);color:var(--lime)}
+html[data-theme="corp"] .eg-pose-badge{background:#DBEAFE;color:#0F172A}
+html[data-theme="corp"] .eg-pose-chip.on{background:#2563EB;color:#fff}
+#eg-confetti{position:fixed;inset:0;z-index:1180;pointer-events:none}
+.eg-congrats{position:fixed;left:50%;top:96px;z-index:1190;width:min(520px,calc(100vw - 32px));padding:22px 52px 20px 24px;border:2px solid #142119;border-radius:18px;background:#FFFDF7;color:#142119;box-shadow:6px 6px 0 #142119;transform:translate(-50%,-14px) scale(.96);opacity:0}
+.eg-congrats.show{animation:eg-cg-in .5s cubic-bezier(.2,1.4,.4,1) forwards}
+.eg-congrats.hide{animation:eg-cg-out .42s ease forwards}
+.eg-congrats[hidden]{display:none}
+.eg-congrats h3{margin:0 0 6px;font-size:19px;line-height:1.35}
+.eg-congrats p{margin:0;font-size:14px;line-height:1.6;color:#4A5A50}
+.eg-cg-ic{display:none}
+.eg-cg-x{position:absolute;right:12px;top:12px;width:28px;height:28px;border:1.5px solid #142119;border-radius:50%;background:#B8F227;color:#142119;font-size:13px;cursor:pointer;box-shadow:2px 2px 0 #142119}
+.eg-cg-x:active{transform:translateY(2px);box-shadow:0 0 0 #142119}
+.eg-congrats::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;border-radius:16px 0 0 16px;background:#B8F227;border-right:2px solid #142119}
+html[data-theme="corp"] .eg-congrats::before,html[data-theme="corp"] .eg-cg-x{background:#93C5FD}
+@keyframes eg-cg-in{to{transform:translate(-50%,0) scale(1);opacity:1}}
+@keyframes eg-cg-out{from{transform:translate(-50%,0) scale(1);opacity:1}to{transform:translate(-50%,-10px) scale(.98);opacity:0}}
+@media (max-width:900px){.eg-congrats{top:76px;padding:18px 46px 16px 20px}.eg-congrats h3{font-size:16px}}
+@media (prefers-reduced-motion:reduce){.eg-congrats.show,.eg-congrats.hide{animation-duration:.01s}}
+
+/* v10 空便签墙 */
+.eg-wall-empty{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;padding:10px 18px;border:1.5px dashed var(--bc);border-radius:999px;background:var(--paper,#FAF9F5);color:var(--ink2);font-size:14px;white-space:nowrap;pointer-events:none}
+.eg-wall-empty[hidden]{display:none}
+@media (max-width:480px){.eg-wall-empty{font-size:12.5px;padding:8px 12px}}

@@ -13,7 +13,9 @@
        API_ADAPTER.saveFeeds(n)      保存投喂计数
        API_ADAPTER.saveNotes(list)   保存便签（内容、颜色、位置、倾斜角）
      当前实现：localStorage。 */
-  var KEY = "yl-egg-v1";
+  var KEY = "yl-egg-v10b";
+  /* v10 清零：首次加载时清掉旧版本的盖章 / 投喂 / 便签记录 */
+  try { ["yl-egg-v1"].forEach(function (k) { localStorage.removeItem(k); }); Object.keys(localStorage).forEach(function (k) { if (k.indexOf("yl-egg-") === 0 && k !== KEY) localStorage.removeItem(k); }); } catch (e) {}
   var API_ADAPTER = {
     backend: "localStorage",
     load: function () { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } },
@@ -49,7 +51,8 @@
     "出图习惯：从 0-1 产品文档、状态流到高保真一套打通 🧩",
     "效率搭子：用 AI 辅助梳理需求、画原型，关键判断自己把关 🤖"
   ];
-  var SHEEP = '<svg xmlns="http://www.w3.org/2000/svg" class="sheep-svg" viewBox="0 0 120 112" aria-hidden="true"><rect x="45" y="92" width="8" height="15" rx="4" fill="#142119"/><rect x="67" y="92" width="8" height="15" rx="4" fill="#142119"/><ellipse cx="24" cy="62" rx="13" ry="6" transform="rotate(-24 24 62)" fill="#142119"/><ellipse cx="96" cy="62" rx="13" ry="6" transform="rotate(24 96 62)" fill="#142119"/><path class="vl-wool" d="M 60 28 C 68.84 20.78 74.72 22.69 77.63 33.73 C 89.03 33.09 92.67 38.09 88.53 48.73 C 98.13 54.91 98.13 61.09 88.53 67.27 C 92.67 77.91 89.03 82.91 77.63 82.27 C 74.72 93.31 68.84 95.22 60 88 C 51.16 95.22 45.28 93.31 42.37 82.27 C 30.97 82.91 27.33 77.91 31.47 67.27 C 21.87 61.09 21.87 54.91 31.47 48.73 C 27.33 38.09 30.97 33.09 42.37 33.73 C 45.28 22.69 51.16 20.78 60 28 Z" fill="#FFFFFF" stroke="#142119" stroke-width="3.2" stroke-linejoin="round"/><path d="M60 42c8.5 0 14 6 14 15.5v7c0 9.5-6 15.5-14 15.5s-14-6-14-15.5v-7C46 48 51.5 42 60 42z" fill="#142119"/><g class="eyes-open"><circle cx="53.5" cy="58" r="5.6" fill="#FFFFFF"/><circle cx="66.5" cy="58" r="5.6" fill="#FFFFFF"/><circle class="pupil" data-cx="53.5" data-cy="58" cx="53.5" cy="58" r="2.8" fill="#142119"/><circle class="pupil" data-cx="66.5" data-cy="58" cx="66.5" cy="58" r="2.8" fill="#142119"/></g><g class="eyes-happy" fill="none" stroke="#FAF9F5" stroke-width="2.4" stroke-linecap="round"><path d="M49 59.5q4.5-5 9 0"/><path d="M62 59.5q4.5-5 9 0"/></g><circle cx="49.5" cy="68" r="2.2" fill="#FF5E3A"/><circle cx="70.5" cy="68" r="2.2" fill="#FF5E3A"/><path class="mouth" d="M56.5 70.5q3.5 2.6 7 0" fill="none" stroke="#FAF9F5" stroke-width="2" stroke-linecap="round"/><path class="mouth-happy" d="M54.5 69.5q5.5 6 11 0" fill="#FF5E3A" stroke="#FAF9F5" stroke-width="1.8" stroke-linejoin="round"/><path class="vl-hline" d="M51.16 20.78 L60 28 L68.84 20.78" fill="none" stroke-width="1.8" stroke-linecap="round"/><circle class="vl-hdot" cx="68.84" cy="20.78" r="3" fill="#FFFFFF" stroke-width="1.8"/><circle class="vl-hdot" cx="51.16" cy="20.78" r="3" fill="#FFFFFF" stroke-width="1.8"/><rect class="vl-node vl-node-on" x="56.4" y="24.4" width="7.2" height="7.2" stroke-width="2"/><rect class="vl-node" x="74.53" y="30.63" width="6.2" height="6.2" stroke-width="2"/><rect class="vl-node" x="85.43" y="45.63" width="6.2" height="6.2" stroke-width="2"/><rect class="vl-node" x="85.43" y="64.17" width="6.2" height="6.2" stroke-width="2"/><rect class="vl-node" x="74.53" y="79.17" width="6.2" height="6.2" stroke-width="2"/><rect class="vl-node" x="56.9" y="84.9" width="6.2" height="6.2" stroke-width="2"/><rect class="vl-node" x="39.27" y="79.17" width="6.2" height="6.2" stroke-width="2"/><rect class="vl-node" x="28.37" y="64.17" width="6.2" height="6.2" stroke-width="2"/><rect class="vl-node" x="28.37" y="45.63" width="6.2" height="6.2" stroke-width="2"/><rect class="vl-node" x="39.27" y="30.63" width="6.2" height="6.2" stroke-width="2"/></svg>';
+  var SHEEP_POSES = {"wave": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"sheep-svg pose-wave\" viewBox=\"0 0 200 220\" aria-hidden=\"true\"><rect x=\"81\" y=\"178\" width=\"10\" height=\"30\" rx=\"5\" fill=\"#142119\" transform=\"rotate(0 86 178)\"/><rect x=\"109\" y=\"178\" width=\"10\" height=\"30\" rx=\"5\" fill=\"#142119\" transform=\"rotate(0 114 178)\"/><path d=\"M58 142 C44 136 36 124 34 110\" fill=\"none\" stroke=\"#142119\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M142 142 C156 136 164 124 166 110\" fill=\"none\" stroke=\"#142119\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M100.0 110.0 A13.6 13.6 0 0 1 120.3 113.5 A13.6 13.6 0 0 1 137.2 123.2 A13.6 13.6 0 0 1 147.6 137.6 A13.6 13.6 0 0 1 149.7 154.2 A13.6 13.6 0 0 1 143.3 170.0 A13.6 13.6 0 0 1 129.4 182.4 A13.6 13.6 0 0 1 110.4 189.1 A13.6 13.6 0 0 1 89.6 189.1 A13.6 13.6 0 0 1 70.6 182.4 A13.6 13.6 0 0 1 56.7 170.0 A13.6 13.6 0 0 1 50.3 154.2 A13.6 13.6 0 0 1 52.4 137.6 A13.6 13.6 0 0 1 62.8 123.2 A13.6 13.6 0 0 1 79.7 113.5 A13.6 13.6 0 0 1 100.0 110.0Z\" fill=\"#FFFDF7\" stroke=\"#142119\" stroke-width=\"3\" stroke-linejoin=\"round\"/><ellipse cx=\"60.0\" cy=\"76.0\" rx=\"20\" ry=\"8.5\" transform=\"rotate(-18 60.0 76.0)\" fill=\"#142119\"/><ellipse cx=\"140.0\" cy=\"76.0\" rx=\"20\" ry=\"8.5\" transform=\"rotate(18 140.0 76.0)\" fill=\"#142119\"/><g fill=\"#FFFDF7\" stroke=\"#142119\" stroke-width=\"2.2\"><circle cx=\"89.0\" cy=\"41.0\" r=\"9\"/><circle cx=\"111.0\" cy=\"41.0\" r=\"9\"/><circle cx=\"100.0\" cy=\"35.0\" r=\"10\"/></g><g fill=\"#FFFDF7\"><circle cx=\"89.0\" cy=\"42.0\" r=\"7.6\"/><circle cx=\"111.0\" cy=\"42.0\" r=\"7.6\"/><circle cx=\"100.0\" cy=\"36.0\" r=\"8.6\"/><rect x=\"88.0\" y=\"40.0\" width=\"24\" height=\"8\"/></g><path d=\"M100.0 42.0 C119.0 42.0 127.0 54.0 127.0 72.0 C127.0 92.0 118.0 108.0 100.0 108.0 C82.0 108.0 73.0 92.0 73.0 72.0 C73.0 54.0 81.0 42.0 100.0 42.0Z\" fill=\"#142119\"/><g class=\"eyes-open\"><circle cx=\"89.0\" cy=\"71.0\" r=\"7.2\" fill=\"#FFFFFF\"/><circle cx=\"111.0\" cy=\"71.0\" r=\"7.2\" fill=\"#FFFFFF\"/><circle class=\"pupil\" data-cx=\"90.0\" data-cy=\"71.5\" cx=\"90.0\" cy=\"71.5\" r=\"3.6\" fill=\"#142119\"/><circle class=\"pupil\" data-cx=\"112.0\" data-cy=\"71.5\" cx=\"112.0\" cy=\"71.5\" r=\"3.6\" fill=\"#142119\"/></g><g class=\"eyes-happy\" fill=\"none\" stroke=\"#FAF9F5\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"M83.0 72.0q6 -7 12 0\"/><path d=\"M105.0 72.0q6 -7 12 0\"/></g><ellipse cx=\"81.0\" cy=\"85.0\" rx=\"4.5\" ry=\"2.8\" fill=\"#F9A8D4\" opacity=\".85\"/><ellipse cx=\"119.0\" cy=\"85.0\" rx=\"4.5\" ry=\"2.8\" fill=\"#F9A8D4\" opacity=\".85\"/><path class=\"mouth\" d=\"M95.0 90.0q5 4.5 10 0\" fill=\"none\" stroke=\"#FAF9F5\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path class=\"mouth-happy\" d=\"M93.0 89.0q7 8 14 0\" fill=\"#F9A8D4\" stroke=\"#FAF9F5\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><circle cx=\"34\" cy=\"108\" r=\"7\" fill=\"#142119\"/><circle cx=\"166\" cy=\"108\" r=\"7\" fill=\"#142119\"/></svg>", "coffee": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"sheep-svg pose-coffee\" viewBox=\"0 0 200 220\" aria-hidden=\"true\"><rect x=\"81\" y=\"178\" width=\"10\" height=\"30\" rx=\"5\" fill=\"#142119\" transform=\"rotate(0 86 178)\"/><rect x=\"109\" y=\"178\" width=\"10\" height=\"30\" rx=\"5\" fill=\"#142119\" transform=\"rotate(0 114 178)\"/><path d=\"M58 144 C46 156 60 172 78 166\" fill=\"none\" stroke=\"#142119\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M142 144 C154 156 142 172 126 166\" fill=\"none\" stroke=\"#142119\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M100.0 110.0 A13.6 13.6 0 0 1 120.3 113.5 A13.6 13.6 0 0 1 137.2 123.2 A13.6 13.6 0 0 1 147.6 137.6 A13.6 13.6 0 0 1 149.7 154.2 A13.6 13.6 0 0 1 143.3 170.0 A13.6 13.6 0 0 1 129.4 182.4 A13.6 13.6 0 0 1 110.4 189.1 A13.6 13.6 0 0 1 89.6 189.1 A13.6 13.6 0 0 1 70.6 182.4 A13.6 13.6 0 0 1 56.7 170.0 A13.6 13.6 0 0 1 50.3 154.2 A13.6 13.6 0 0 1 52.4 137.6 A13.6 13.6 0 0 1 62.8 123.2 A13.6 13.6 0 0 1 79.7 113.5 A13.6 13.6 0 0 1 100.0 110.0Z\" fill=\"#FFFDF7\" stroke=\"#142119\" stroke-width=\"3\" stroke-linejoin=\"round\"/><ellipse cx=\"60.0\" cy=\"76.0\" rx=\"20\" ry=\"8.5\" transform=\"rotate(-18 60.0 76.0)\" fill=\"#142119\"/><ellipse cx=\"140.0\" cy=\"76.0\" rx=\"20\" ry=\"8.5\" transform=\"rotate(18 140.0 76.0)\" fill=\"#142119\"/><g fill=\"#FFFDF7\" stroke=\"#142119\" stroke-width=\"2.2\"><circle cx=\"89.0\" cy=\"41.0\" r=\"9\"/><circle cx=\"111.0\" cy=\"41.0\" r=\"9\"/><circle cx=\"100.0\" cy=\"35.0\" r=\"10\"/></g><g fill=\"#FFFDF7\"><circle cx=\"89.0\" cy=\"42.0\" r=\"7.6\"/><circle cx=\"111.0\" cy=\"42.0\" r=\"7.6\"/><circle cx=\"100.0\" cy=\"36.0\" r=\"8.6\"/><rect x=\"88.0\" y=\"40.0\" width=\"24\" height=\"8\"/></g><path d=\"M100.0 42.0 C119.0 42.0 127.0 54.0 127.0 72.0 C127.0 92.0 118.0 108.0 100.0 108.0 C82.0 108.0 73.0 92.0 73.0 72.0 C73.0 54.0 81.0 42.0 100.0 42.0Z\" fill=\"#142119\"/><g class=\"eyes-open\"><circle cx=\"89.0\" cy=\"71.0\" r=\"7.2\" fill=\"#FFFFFF\"/><circle cx=\"111.0\" cy=\"71.0\" r=\"7.2\" fill=\"#FFFFFF\"/><circle class=\"pupil\" data-cx=\"90.0\" data-cy=\"71.5\" cx=\"90.0\" cy=\"71.5\" r=\"3.6\" fill=\"#142119\"/><circle class=\"pupil\" data-cx=\"112.0\" data-cy=\"71.5\" cx=\"112.0\" cy=\"71.5\" r=\"3.6\" fill=\"#142119\"/></g><g class=\"eyes-happy\" fill=\"none\" stroke=\"#FAF9F5\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"M83.0 72.0q6 -7 12 0\"/><path d=\"M105.0 72.0q6 -7 12 0\"/></g><ellipse cx=\"81.0\" cy=\"85.0\" rx=\"4.5\" ry=\"2.8\" fill=\"#F9A8D4\" opacity=\".85\"/><ellipse cx=\"119.0\" cy=\"85.0\" rx=\"4.5\" ry=\"2.8\" fill=\"#F9A8D4\" opacity=\".85\"/><path class=\"mouth\" d=\"M95.0 90.0q5 4.5 10 0\" fill=\"none\" stroke=\"#FAF9F5\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path class=\"mouth-happy\" d=\"M93.0 89.0q7 8 14 0\" fill=\"#F9A8D4\" stroke=\"#FAF9F5\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><g><rect x=\"82\" y=\"146\" width=\"36\" height=\"30\" rx=\"9\" fill=\"#FDE047\" stroke=\"#142119\" stroke-width=\"3\"/><path d=\"M118 150c10 0 10 14 0 14\" fill=\"none\" stroke=\"#142119\" stroke-width=\"3\"/><ellipse cx=\"99\" cy=\"143\" rx=\"17\" ry=\"4\" fill=\"#8B5A2B\" stroke=\"#142119\" stroke-width=\"2.5\"/><path d=\"M91 138c-4-5 4-7 0-14M105 138c-4-5 4-7 0-14\" fill=\"none\" stroke=\"#6B7280\" stroke-width=\"2.6\" stroke-linecap=\"round\"/></g><circle cx=\"80\" cy=\"166\" r=\"6.5\" fill=\"#142119\"/><circle cx=\"122\" cy=\"166\" r=\"6.5\" fill=\"#142119\"/></svg>", "climb": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"sheep-svg pose-climb\" viewBox=\"0 0 200 220\" aria-hidden=\"true\"><g><ellipse cx=\"46\" cy=\"80\" rx=\"13\" ry=\"9\" transform=\"rotate(-20 46 80)\" fill=\"#FDE047\" stroke=\"#142119\" stroke-width=\"2.5\"/><ellipse cx=\"154\" cy=\"76\" rx=\"13\" ry=\"9\" transform=\"rotate(25 154 76)\" fill=\"#93C5FD\" stroke=\"#142119\" stroke-width=\"2.5\"/><ellipse cx=\"40\" cy=\"150\" rx=\"10\" ry=\"8\" fill=\"#F9A8D4\" stroke=\"#142119\" stroke-width=\"2.5\"/><ellipse cx=\"164\" cy=\"160\" rx=\"10\" ry=\"8\" fill=\"#B8F227\" stroke=\"#142119\" stroke-width=\"2.5\"/></g><rect x=\"79\" y=\"176\" width=\"10\" height=\"30\" rx=\"5\" fill=\"#142119\" transform=\"rotate(-22 84 176)\"/><rect x=\"113\" y=\"172\" width=\"10\" height=\"30\" rx=\"5\" fill=\"#142119\" transform=\"rotate(28 118 172)\"/><path d=\"M58 140 C44 124 40 104 46 88\" fill=\"none\" stroke=\"#142119\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M142 138 C156 120 160 100 154 84\" fill=\"none\" stroke=\"#142119\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M100.0 110.0 A13.6 13.6 0 0 1 120.3 113.5 A13.6 13.6 0 0 1 137.2 123.2 A13.6 13.6 0 0 1 147.6 137.6 A13.6 13.6 0 0 1 149.7 154.2 A13.6 13.6 0 0 1 143.3 170.0 A13.6 13.6 0 0 1 129.4 182.4 A13.6 13.6 0 0 1 110.4 189.1 A13.6 13.6 0 0 1 89.6 189.1 A13.6 13.6 0 0 1 70.6 182.4 A13.6 13.6 0 0 1 56.7 170.0 A13.6 13.6 0 0 1 50.3 154.2 A13.6 13.6 0 0 1 52.4 137.6 A13.6 13.6 0 0 1 62.8 123.2 A13.6 13.6 0 0 1 79.7 113.5 A13.6 13.6 0 0 1 100.0 110.0Z\" fill=\"#FFFDF7\" stroke=\"#142119\" stroke-width=\"3\" stroke-linejoin=\"round\"/><ellipse cx=\"60.0\" cy=\"76.0\" rx=\"20\" ry=\"8.5\" transform=\"rotate(-30 60.0 76.0)\" fill=\"#142119\"/><ellipse cx=\"140.0\" cy=\"76.0\" rx=\"20\" ry=\"8.5\" transform=\"rotate(30 140.0 76.0)\" fill=\"#142119\"/><g fill=\"#FFFDF7\" stroke=\"#142119\" stroke-width=\"2.2\"><circle cx=\"89.0\" cy=\"41.0\" r=\"9\"/><circle cx=\"111.0\" cy=\"41.0\" r=\"9\"/><circle cx=\"100.0\" cy=\"35.0\" r=\"10\"/></g><g fill=\"#FFFDF7\"><circle cx=\"89.0\" cy=\"42.0\" r=\"7.6\"/><circle cx=\"111.0\" cy=\"42.0\" r=\"7.6\"/><circle cx=\"100.0\" cy=\"36.0\" r=\"8.6\"/><rect x=\"88.0\" y=\"40.0\" width=\"24\" height=\"8\"/></g><path d=\"M100.0 42.0 C119.0 42.0 127.0 54.0 127.0 72.0 C127.0 92.0 118.0 108.0 100.0 108.0 C82.0 108.0 73.0 92.0 73.0 72.0 C73.0 54.0 81.0 42.0 100.0 42.0Z\" fill=\"#142119\"/><g class=\"eyes-open\"><circle cx=\"89.0\" cy=\"71.0\" r=\"7.2\" fill=\"#FFFFFF\"/><circle cx=\"111.0\" cy=\"71.0\" r=\"7.2\" fill=\"#FFFFFF\"/><circle class=\"pupil\" data-cx=\"90.0\" data-cy=\"71.5\" cx=\"90.0\" cy=\"71.5\" r=\"3.6\" fill=\"#142119\"/><circle class=\"pupil\" data-cx=\"112.0\" data-cy=\"71.5\" cx=\"112.0\" cy=\"71.5\" r=\"3.6\" fill=\"#142119\"/></g><g class=\"eyes-happy\" fill=\"none\" stroke=\"#FAF9F5\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"M83.0 72.0q6 -7 12 0\"/><path d=\"M105.0 72.0q6 -7 12 0\"/></g><ellipse cx=\"81.0\" cy=\"85.0\" rx=\"4.5\" ry=\"2.8\" fill=\"#F9A8D4\" opacity=\".85\"/><ellipse cx=\"119.0\" cy=\"85.0\" rx=\"4.5\" ry=\"2.8\" fill=\"#F9A8D4\" opacity=\".85\"/><path class=\"mouth\" d=\"M95.0 90.0q5 4.5 10 0\" fill=\"none\" stroke=\"#FAF9F5\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path class=\"mouth-happy\" d=\"M93.0 89.0q7 8 14 0\" fill=\"#F9A8D4\" stroke=\"#FAF9F5\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><circle cx=\"46\" cy=\"86\" r=\"7\" fill=\"#142119\"/><circle cx=\"154\" cy=\"82\" r=\"7\" fill=\"#142119\"/></svg>", "hike": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"sheep-svg pose-hike\" viewBox=\"0 0 200 220\" aria-hidden=\"true\"><rect x=\"128\" y=\"118\" width=\"34\" height=\"46\" rx=\"10\" fill=\"#B8F227\" stroke=\"#142119\" stroke-width=\"3\"/><path d=\"M128 140h34\" stroke=\"#142119\" stroke-width=\"2.5\"/><rect x=\"136\" y=\"112\" width=\"18\" height=\"10\" rx=\"4\" fill=\"#93C5FD\" stroke=\"#142119\" stroke-width=\"2.5\"/><rect x=\"83\" y=\"178\" width=\"10\" height=\"30\" rx=\"5\" fill=\"#142119\" transform=\"rotate(8 88 178)\"/><rect x=\"109\" y=\"178\" width=\"10\" height=\"30\" rx=\"5\" fill=\"#142119\" transform=\"rotate(-8 114 178)\"/><path d=\"M58 146 C50 156 50 166 56 172\" fill=\"none\" stroke=\"#142119\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M142 146 C150 154 152 160 150 166\" fill=\"none\" stroke=\"#142119\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M100.0 110.0 A13.6 13.6 0 0 1 120.3 113.5 A13.6 13.6 0 0 1 137.2 123.2 A13.6 13.6 0 0 1 147.6 137.6 A13.6 13.6 0 0 1 149.7 154.2 A13.6 13.6 0 0 1 143.3 170.0 A13.6 13.6 0 0 1 129.4 182.4 A13.6 13.6 0 0 1 110.4 189.1 A13.6 13.6 0 0 1 89.6 189.1 A13.6 13.6 0 0 1 70.6 182.4 A13.6 13.6 0 0 1 56.7 170.0 A13.6 13.6 0 0 1 50.3 154.2 A13.6 13.6 0 0 1 52.4 137.6 A13.6 13.6 0 0 1 62.8 123.2 A13.6 13.6 0 0 1 79.7 113.5 A13.6 13.6 0 0 1 100.0 110.0Z\" fill=\"#FFFDF7\" stroke=\"#142119\" stroke-width=\"3\" stroke-linejoin=\"round\"/><ellipse cx=\"60.0\" cy=\"76.0\" rx=\"20\" ry=\"8.5\" transform=\"rotate(-18 60.0 76.0)\" fill=\"#142119\"/><ellipse cx=\"140.0\" cy=\"76.0\" rx=\"20\" ry=\"8.5\" transform=\"rotate(18 140.0 76.0)\" fill=\"#142119\"/><g fill=\"#FFFDF7\" stroke=\"#142119\" stroke-width=\"2.2\"><circle cx=\"89.0\" cy=\"41.0\" r=\"9\"/><circle cx=\"111.0\" cy=\"41.0\" r=\"9\"/><circle cx=\"100.0\" cy=\"35.0\" r=\"10\"/></g><g fill=\"#FFFDF7\"><circle cx=\"89.0\" cy=\"42.0\" r=\"7.6\"/><circle cx=\"111.0\" cy=\"42.0\" r=\"7.6\"/><circle cx=\"100.0\" cy=\"36.0\" r=\"8.6\"/><rect x=\"88.0\" y=\"40.0\" width=\"24\" height=\"8\"/></g><path d=\"M100.0 42.0 C119.0 42.0 127.0 54.0 127.0 72.0 C127.0 92.0 118.0 108.0 100.0 108.0 C82.0 108.0 73.0 92.0 73.0 72.0 C73.0 54.0 81.0 42.0 100.0 42.0Z\" fill=\"#142119\"/><g class=\"eyes-open\"><circle cx=\"89.0\" cy=\"71.0\" r=\"7.2\" fill=\"#FFFFFF\"/><circle cx=\"111.0\" cy=\"71.0\" r=\"7.2\" fill=\"#FFFFFF\"/><circle class=\"pupil\" data-cx=\"90.0\" data-cy=\"71.5\" cx=\"90.0\" cy=\"71.5\" r=\"3.6\" fill=\"#142119\"/><circle class=\"pupil\" data-cx=\"112.0\" data-cy=\"71.5\" cx=\"112.0\" cy=\"71.5\" r=\"3.6\" fill=\"#142119\"/></g><g class=\"eyes-happy\" fill=\"none\" stroke=\"#FAF9F5\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"M83.0 72.0q6 -7 12 0\"/><path d=\"M105.0 72.0q6 -7 12 0\"/></g><ellipse cx=\"81.0\" cy=\"85.0\" rx=\"4.5\" ry=\"2.8\" fill=\"#F9A8D4\" opacity=\".85\"/><ellipse cx=\"119.0\" cy=\"85.0\" rx=\"4.5\" ry=\"2.8\" fill=\"#F9A8D4\" opacity=\".85\"/><path class=\"mouth\" d=\"M95.0 90.0q5 4.5 10 0\" fill=\"none\" stroke=\"#FAF9F5\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path class=\"mouth-happy\" d=\"M93.0 89.0q7 8 14 0\" fill=\"#F9A8D4\" stroke=\"#FAF9F5\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><path d=\"M52 118v92\" stroke=\"#A0714B\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M52 118v-4\" stroke=\"#142119\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"54\" cy=\"170\" r=\"6.5\" fill=\"#142119\"/><circle cx=\"150\" cy=\"168\" r=\"6.5\" fill=\"#142119\"/><path d=\"M76 36 C78 18 122 18 124 36 Z\" fill=\"#FDE047\" stroke=\"#142119\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M68 36 C84 31 116 31 132 36 C134 40 128 41 124 40 C110 37 90 37 76 40 C72 41 66 40 68 36Z\" fill=\"#FDE047\" stroke=\"#142119\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/></svg>", "draw": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"sheep-svg pose-draw\" viewBox=\"0 0 200 220\" aria-hidden=\"true\"><rect x=\"81\" y=\"178\" width=\"10\" height=\"30\" rx=\"5\" fill=\"#142119\" transform=\"rotate(0 86 178)\"/><rect x=\"109\" y=\"178\" width=\"10\" height=\"30\" rx=\"5\" fill=\"#142119\" transform=\"rotate(0 114 178)\"/><path d=\"M58 146 C60 160 72 166 86 160\" fill=\"none\" stroke=\"#142119\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M142 146 C140 158 130 164 118 160\" fill=\"none\" stroke=\"#142119\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M100.0 110.0 A13.6 13.6 0 0 1 120.3 113.5 A13.6 13.6 0 0 1 137.2 123.2 A13.6 13.6 0 0 1 147.6 137.6 A13.6 13.6 0 0 1 149.7 154.2 A13.6 13.6 0 0 1 143.3 170.0 A13.6 13.6 0 0 1 129.4 182.4 A13.6 13.6 0 0 1 110.4 189.1 A13.6 13.6 0 0 1 89.6 189.1 A13.6 13.6 0 0 1 70.6 182.4 A13.6 13.6 0 0 1 56.7 170.0 A13.6 13.6 0 0 1 50.3 154.2 A13.6 13.6 0 0 1 52.4 137.6 A13.6 13.6 0 0 1 62.8 123.2 A13.6 13.6 0 0 1 79.7 113.5 A13.6 13.6 0 0 1 100.0 110.0Z\" fill=\"#FFFDF7\" stroke=\"#142119\" stroke-width=\"3\" stroke-linejoin=\"round\"/><ellipse cx=\"60.0\" cy=\"76.0\" rx=\"20\" ry=\"8.5\" transform=\"rotate(-18 60.0 76.0)\" fill=\"#142119\"/><ellipse cx=\"140.0\" cy=\"76.0\" rx=\"20\" ry=\"8.5\" transform=\"rotate(18 140.0 76.0)\" fill=\"#142119\"/><g fill=\"#FFFDF7\" stroke=\"#142119\" stroke-width=\"2.2\"><circle cx=\"89.0\" cy=\"41.0\" r=\"9\"/><circle cx=\"111.0\" cy=\"41.0\" r=\"9\"/><circle cx=\"100.0\" cy=\"35.0\" r=\"10\"/></g><g fill=\"#FFFDF7\"><circle cx=\"89.0\" cy=\"42.0\" r=\"7.6\"/><circle cx=\"111.0\" cy=\"42.0\" r=\"7.6\"/><circle cx=\"100.0\" cy=\"36.0\" r=\"8.6\"/><rect x=\"88.0\" y=\"40.0\" width=\"24\" height=\"8\"/></g><path d=\"M100.0 42.0 C119.0 42.0 127.0 54.0 127.0 72.0 C127.0 92.0 118.0 108.0 100.0 108.0 C82.0 108.0 73.0 92.0 73.0 72.0 C73.0 54.0 81.0 42.0 100.0 42.0Z\" fill=\"#142119\"/><g class=\"eyes-open\"><circle cx=\"89.0\" cy=\"71.0\" r=\"7.2\" fill=\"#FFFFFF\"/><circle cx=\"111.0\" cy=\"71.0\" r=\"7.2\" fill=\"#FFFFFF\"/><circle class=\"pupil\" data-cx=\"90.0\" data-cy=\"71.5\" cx=\"90.0\" cy=\"71.5\" r=\"3.6\" fill=\"#142119\"/><circle class=\"pupil\" data-cx=\"112.0\" data-cy=\"71.5\" cx=\"112.0\" cy=\"71.5\" r=\"3.6\" fill=\"#142119\"/></g><g class=\"eyes-happy\" fill=\"none\" stroke=\"#FAF9F5\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"M83.0 72.0q6 -7 12 0\"/><path d=\"M105.0 72.0q6 -7 12 0\"/></g><ellipse cx=\"81.0\" cy=\"85.0\" rx=\"4.5\" ry=\"2.8\" fill=\"#F9A8D4\" opacity=\".85\"/><ellipse cx=\"119.0\" cy=\"85.0\" rx=\"4.5\" ry=\"2.8\" fill=\"#F9A8D4\" opacity=\".85\"/><path class=\"mouth\" d=\"M95.0 90.0q5 4.5 10 0\" fill=\"none\" stroke=\"#FAF9F5\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path class=\"mouth-happy\" d=\"M93.0 89.0q7 8 14 0\" fill=\"#F9A8D4\" stroke=\"#FAF9F5\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><g transform=\"rotate(-8 100 168)\"><rect x=\"62\" y=\"156\" width=\"76\" height=\"48\" rx=\"6\" fill=\"#FAF9F5\" stroke=\"#142119\" stroke-width=\"3\"/><rect x=\"70\" y=\"164\" width=\"26\" height=\"16\" rx=\"3\" fill=\"#B8F227\" stroke=\"#142119\" stroke-width=\"2\"/><path d=\"M102 168h28M102 176h20M70 190h60\" stroke=\"#93C5FD\" stroke-width=\"3.5\" stroke-linecap=\"round\"/></g><path d=\"M118 132l16 30\" stroke=\"#142119\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M132 158l4 8\" stroke=\"#FDE047\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"118\" cy=\"134\" r=\"6.5\" fill=\"#142119\"/><circle cx=\"80\" cy=\"166\" r=\"6.5\" fill=\"#142119\"/></svg>"};
+  var SHEEP = SHEEP_POSES.wave;
 
   var data = API_ADAPTER.load() || {};
   data.stamps = data.stamps || {};
@@ -58,6 +61,154 @@
   data.pos = data.pos || {};
   var color = "lime";
   var eggQueue = [], lastEgg = -1;
+  var POSE_ORDER = ["coffee", "climb", "hike", "draw"];
+  var POSES = {
+    wave:   { badge: "🐑 挥手打招呼", text: "点一下「投喂小羊」，看看藏了什么 👀" },
+    coffee: { badge: "☕ 摸鱼喝咖啡", text: "摸鱼充电：一杯热咖啡，灵感常常就在这一口里 ☕" },
+    climb:  { badge: "🧗‍♀️ 室内攀岩中", text: "隐藏技能：会攀岩的 8 年 UI 老司机 🧗‍♀️" },
+    hike:   { badge: "⛰️ 老山徒步中", text: "周末充电：带娃刷南京老山野路 ⛰️" },
+    draw:   { badge: "🎨 专注画图中", text: "出图习惯：从 0-1 产品文档、状态流到高保真一套打通 🧩" }
+  };
+  var POSE_CHIPS = [["coffee", "☕ 喝咖啡"], ["climb", "🧗‍♀️ 攀岩"], ["hike", "⛰️ 徒步"], ["draw", "🎨 画图"]];
+  var pose = "wave", poseQueue = [];
+  function setPose(p, hop) {
+    pose = p;
+    var sh = $(".eg-feed .eg-sheep"); if (!sh) return;
+    sh.innerHTML = SHEEP_POSES[p];
+    sh.setAttribute("data-pose", p);
+    if (hop) { sh.classList.remove("happy"); void sh.offsetWidth; sh.classList.add("happy"); clearTimeout(sh._h); sh._h = setTimeout(function () { sh.classList.remove("happy"); }, 1100); }
+    var bd = $("#eg-pose-badge"); bd.textContent = POSES[p].badge; bd.hidden = p === "wave";
+    $$(".eg-pose-chip").forEach(function (c) { var on = c.dataset.pose === p; c.classList.toggle("on", on); c.setAttribute("aria-pressed", on); });
+    var box = $("#eg-egg");
+    $("#eg-egg-t").textContent = POSES[p].text;
+    box.classList.remove("swap"); void box.offsetWidth; box.classList.add("swap");
+  }
+  function nextPose() {
+    if (!poseQueue.length) {
+      poseQueue = POSE_ORDER.slice();
+      for (var i = poseQueue.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = poseQueue[i]; poseQueue[i] = poseQueue[j]; poseQueue[j] = x; }
+      if (poseQueue[0] === pose && poseQueue.length > 1) poseQueue.push(poseQueue.shift());
+    }
+    return poseQueue.shift();
+  }
+
+  /* v10 满屏彩带：轻量 Canvas 物理彩带，pointer-events:none，约 3 秒后自然消散 */
+  function confetti() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var old = document.getElementById("eg-confetti"); if (old) old.remove();
+    var cv = document.createElement("canvas"); cv.id = "eg-confetti"; cv.setAttribute("aria-hidden", "true");
+    document.body.appendChild(cv);
+    var ctx = cv.getContext("2d"), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; cv.style.width = innerWidth + "px"; cv.style.height = innerHeight + "px"; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var INK = "#142119", COLORS = ["#B8F227", "#93C5FD", "#FDE047", "#F9A8D4", "#142119"];
+    var W = innerWidth, H = innerHeight, parts = [];
+    /* 矢量粒子：嫩青草 / 续命咖啡杯 / 小羊头 / 小星星（以原点为中心，尺寸约 s） */
+    function grass(s) {
+      var k = s / 30; ctx.save(); ctx.scale(k, k); ctx.lineJoin = "round"; ctx.lineCap = "round";
+      var blades = [[-0.9, "#5FBF3A"], [0, "#7ED957"], [0.9, "#5FBF3A"]];
+      blades.forEach(function (b) {
+        ctx.save(); ctx.rotate(b[0] * 0.55);
+        ctx.beginPath(); ctx.moveTo(0, 14); ctx.quadraticCurveTo(-5, 0, 0, -15); ctx.quadraticCurveTo(5, 0, 0, 14); ctx.closePath();
+        ctx.fillStyle = b[1]; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 1.8; ctx.stroke(); ctx.restore();
+      });
+      ctx.restore();
+    }
+    function coffee(s) {
+      var k = s / 30; ctx.save(); ctx.scale(k, k); ctx.lineJoin = "round"; ctx.lineCap = "round";
+      ctx.strokeStyle = "#6B7280"; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(-4, -9); ctx.bezierCurveTo(-8, -12, 0, -14, -4, -18); ctx.moveTo(4, -9); ctx.bezierCurveTo(0, -12, 8, -14, 4, -18); ctx.stroke();
+      ctx.beginPath(); ctx.arc(9, 2, 5, -1.4, 1.4); ctx.strokeStyle = INK; ctx.lineWidth = 2.2; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-11, -6); ctx.lineTo(9, -6); ctx.lineTo(7, 11); ctx.quadraticCurveTo(6, 14, 3, 14); ctx.lineTo(-5, 14); ctx.quadraticCurveTo(-8, 14, -9, 11); ctx.closePath();
+      ctx.fillStyle = "#FFFDF7"; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 2.2; ctx.stroke();
+      ctx.fillStyle = "#B8F227"; ctx.fillRect(-8.5, 0, 15.5, 5);
+      ctx.beginPath(); ctx.ellipse(-1, -6, 10, 3, 0, 0, 6.283); ctx.fillStyle = "#7A4A24"; ctx.fill(); ctx.stroke();
+      ctx.restore();
+    }
+    function sheepHead(s) {
+      var k = s / 32; ctx.save(); ctx.scale(k, k);
+      ctx.fillStyle = INK;
+      ctx.beginPath(); ctx.ellipse(-14, 0, 8, 3.4, -0.3, 0, 6.283); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(14, 0, 8, 3.4, 0.3, 0, 6.283); ctx.fill();
+      ctx.fillStyle = "#FFFDF7"; ctx.strokeStyle = INK; ctx.lineWidth = 1.6;
+      [[-4.5, -12, 4], [4.5, -12, 4], [0, -15, 4.5]].forEach(function (c) { ctx.beginPath(); ctx.arc(c[0], c[1], c[2], 0, 6.283); ctx.fill(); ctx.stroke(); });
+      ctx.beginPath(); ctx.moveTo(0, -12); ctx.bezierCurveTo(8, -12, 11, -7, 11, 0); ctx.bezierCurveTo(11, 8, 7, 14, 0, 14); ctx.bezierCurveTo(-7, 14, -11, 8, -11, 0); ctx.bezierCurveTo(-11, -7, -8, -12, 0, -12); ctx.closePath();
+      ctx.fillStyle = INK; ctx.fill();
+      ctx.fillStyle = "#FFFFFF";
+      ctx.beginPath(); ctx.arc(-4.3, -2, 3, 0, 6.283); ctx.fill(); ctx.beginPath(); ctx.arc(4.3, -2, 3, 0, 6.283); ctx.fill();
+      ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(-4, -1.7, 1.5, 0, 6.283); ctx.fill(); ctx.beginPath(); ctx.arc(4.6, -1.7, 1.5, 0, 6.283); ctx.fill();
+      ctx.fillStyle = "#F9A8D4"; ctx.beginPath(); ctx.ellipse(-7.5, 3.5, 2, 1.2, 0, 0, 6.283); ctx.fill(); ctx.beginPath(); ctx.ellipse(7.5, 3.5, 2, 1.2, 0, 0, 6.283); ctx.fill();
+      ctx.strokeStyle = "#FAF9F5"; ctx.lineWidth = 1.3; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(-2, 5.5); ctx.quadraticCurveTo(0, 7.5, 2, 5.5); ctx.stroke();
+      ctx.restore();
+    }
+    function woolCloud(s) {
+      var k = s / 32; ctx.save(); ctx.scale(k, k);
+      ctx.beginPath(); ctx.arc(-8, 2, 7, 0, 6.283); ctx.arc(8, 2, 7, 0, 6.283); ctx.arc(-3, -4, 7.5, 0, 6.283); ctx.arc(5, -4, 7, 0, 6.283); ctx.arc(0, 5, 7, 0, 6.283);
+      ctx.fillStyle = "#FFFDF7"; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 1.8; ctx.stroke();
+      ctx.restore();
+    }
+    function star(s, c) {
+      var k = s / 26; ctx.save(); ctx.scale(k, k); ctx.beginPath();
+      for (var i = 0; i < 8; i++) { var r = i % 2 ? 4 : 12, a = -Math.PI / 2 + i * Math.PI / 4; ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
+      ctx.closePath(); ctx.fillStyle = c; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 1.6; ctx.lineJoin = "round"; ctx.stroke(); ctx.restore();
+    }
+    var KINDS = ["grass", "coffee", "sheep", "wool", "star", "ribbon", "ribbon", "ribbon"];
+    var cols = Math.max(8, Math.round(W / 90));
+    for (var i = 0; i < cols * 3; i++) {
+      var kind = KINDS[i % KINDS.length];
+      parts.push({ kind: kind, x: ((i % cols) + 0.2 + Math.random() * 0.6) * (W / cols), y: -30 - Math.floor(i / cols) * (H * 0.32) - Math.random() * 80,
+        vy: 2.2 + Math.random() * 1.8, vx: (Math.random() - 0.5) * 0.8, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.09,
+        sway: Math.random() * 6.28, s: kind === "ribbon" ? 12 + Math.random() * 6 : 30 + Math.random() * 12, c: COLORS[i % COLORS.length], w: 8 + Math.random() * 5, h: 14 + Math.random() * 6 });
+    }
+    /* 两侧向上喷出的主题色丝带，保留礼花感 */
+    for (var j = 0; j < 70; j++) {
+      var left = j % 2 === 0, ang = left ? -Math.PI * 0.36 : -Math.PI * 0.64, sp = 10 + Math.random() * 9;
+      ang += (Math.random() - 0.5) * 1.0;
+      parts.push({ kind: "ribbon", x: left ? W * 0.06 : W * 0.94, y: H * 0.92, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.3, sway: Math.random() * 6.28, c: COLORS[j % COLORS.length], w: 6 + Math.random() * 6, h: 4 + Math.random() * 5, burst: true });
+    }
+    var start = performance.now(), DUR = 3200;
+    function frame(now) {
+      var t = now - start;
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      ctx.globalAlpha = t > DUR - 700 ? Math.max(0, (DUR - t) / 700) : 1;
+      for (var i = 0; i < parts.length; i++) {
+        var p = parts[i];
+        if (p.burst) { p.vy += 0.24; p.vx *= 0.985; p.vy *= 0.99; } else { p.vy = Math.min(p.vy + 0.02, 4.2); }
+        p.sway += 0.07; p.x += p.vx + Math.sin(p.sway) * (p.burst ? 0.8 : 0.6); p.y += p.vy; p.rot += p.vr;
+        if (!p.burst && p.y > H + 40) { p.y = -40; p.x = Math.random() * W; }
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+        if (p.kind === "ribbon") { var sq = Math.abs(Math.cos(p.sway)); ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2 * (0.3 + 0.7 * sq), p.w, p.h * (0.3 + 0.7 * sq)); }
+        else if (p.kind === "grass") grass(p.s);
+        else if (p.kind === "coffee") coffee(p.s);
+        else if (p.kind === "sheep") sheepHead(p.s);
+        else if (p.kind === "wool") woolCloud(p.s);
+        else star(p.s, p.c === "#142119" ? "#FDE047" : p.c);
+        ctx.restore();
+      }
+      if (t < DUR) requestAnimationFrame(frame); else cv.remove();
+    }
+    requestAnimationFrame(frame);
+  }
+  function congrats() {
+    var el = document.getElementById("eg-congrats");
+    if (!el) {
+      el = document.createElement("div"); el.id = "eg-congrats"; el.className = "eg-congrats";
+      el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite");
+      el.innerHTML = '<button type="button" class="eg-cg-x" aria-label="关闭">✕</button>' +
+        '<div class="eg-cg-ic" aria-hidden="true">🎉</div>' +
+        '<h3>🎉 恭喜通关！谢谢你耐心看完杨丽的作品集</h3>' +
+        '<p>你的便签已稳稳贴上白板！奉上一波满屏青草与续命咖啡，祝今天能量满格，期待和你聊聊～</p>';
+      document.body.appendChild(el);
+      el.querySelector(".eg-cg-x").addEventListener("click", function () { hideCongrats(); });
+    }
+    clearTimeout(el._t); clearTimeout(el._t2);
+    el.hidden = false; el.classList.remove("show", "hide"); void el.offsetWidth; el.classList.add("show");
+    el._t = setTimeout(hideCongrats, 4500);
+  }
+  function hideCongrats() {
+    var el = document.getElementById("eg-congrats"); if (!el || el.hidden) return;
+    clearTimeout(el._t); el.classList.add("hide");
+    el._t2 = setTimeout(function () { el.hidden = true; el.classList.remove("show", "hide"); }, 450);
+  }
   var zTop = 10;
   var mounted = false;
 
@@ -92,9 +243,10 @@
 
   function renderNotes(newId) {
     var wall = $("#eg-wall"); if (!wall) return;
-    var all = SAMPLES.map(function (s) { var c = {}; for (var k in s) c[k] = s[k]; c.sample = true; return c; }).concat(data.notes);
-    wall.innerHTML = all.map(function (n) { return noteHTML(n, n.id === newId); }).join("");
+    var all = data.notes.slice(); /* v10：不再放预置示例便签 */
+    wall.innerHTML = '<p class="eg-wall-empty" id="eg-wall-empty">白板还是空的，来贴下第一张便签吧 ✏️</p>' + all.map(function (n) { return noteHTML(n, n.id === newId); }).join("");
     $("#eg-note-count").textContent = all.length + " 张便签";
+    var empty = $("#eg-wall-empty"); if (empty) empty.hidden = all.length > 0;
   }
 
   function renderStamps() {
@@ -136,11 +288,12 @@
             '<p class="eg-hint" id="eg-hint" hidden></p>' +
             '</div></div>' +
           '<div class="eg-card eg-wallcard"><div class="eg-card-h"><span class="eg-no">03</span><div><h2>便签留言墙</h2><p>拖动便签可以重新摆放位置</p></div><span class="eg-count" id="eg-note-count"></span></div>' +
-            '<div class="eg-wall" id="eg-wall" aria-label="便签墙"></div></div>' +
+            '<div class="eg-wall" id="eg-wall" aria-label="便签墙"><p class="eg-wall-empty" id="eg-wall-empty">白板还是空的，来贴下第一张便签吧 ✏️</p></div></div>' +
         '</section>' +
         '<aside class="eg-right">' +
           '<div class="eg-card eg-feed"><div class="eg-card-h"><span class="eg-no">04</span><div><h2>投喂小羊彩蛋</h2><p>每投喂一次，解锁一条隐藏文案</p></div></div>' +
-            '<div class="eg-feed-stage"><span class="eg-feed-fx" aria-hidden="true"></span><button type="button" class="eg-sheep" data-sheep aria-label="戳一下小羊">' + SHEEP + '</button></div>' +
+            '<div class="eg-feed-stage"><span class="eg-feed-fx" aria-hidden="true"></span><button type="button" class="eg-sheep" data-sheep data-pose="wave" aria-label="戳一下小羊">' + SHEEP + '</button><span class="eg-pose-badge" id="eg-pose-badge" hidden></span></div>' +
+            '<div class="eg-pose-chips" role="group" aria-label="切换小羊造型">' + POSE_CHIPS.map(function (c) { return '<button type="button" class="eg-pose-chip" data-pose="' + c[0] + '" aria-pressed="false">' + c[1] + '</button>'; }).join("") + '</div>' +
             '<button type="button" class="eg-btn eg-feed-btn" id="eg-feed">🌿 投喂小羊（已收到 <b id="eg-feed-n">0</b> 份认可）</button>' +
             '<div class="eg-egg" id="eg-egg"><span>隐藏彩蛋</span><p id="eg-egg-t">点一下「投喂小羊」，看看藏了什么 👀</p></div></div>' +
           '<div class="eg-card eg-contact"><div class="eg-status"><i></i>目前可随时沟通 · 南京</div>' +
@@ -179,7 +332,8 @@
     var dd = API_ADAPTER.load() || {}; dd.pos = data.pos; API_ADAPTER.save(dd);
     renderNotes(n.id);
     ta.value = ""; who.value = "";
-    toast("便签已贴上 📌");
+    confetti();
+    congrats();
   }
 
   function bindWall() {
@@ -218,7 +372,7 @@
   }
 
   document.addEventListener("click", function (e) {
-    var t = e.target.closest("[data-stamp],[data-preset],[data-color],#eg-post,#eg-feed,#eg-goto-note");
+    var t = e.target.closest("[data-stamp],[data-preset],[data-color],[data-pose].eg-pose-chip,#eg-post,#eg-feed,#eg-goto-note");
     if (!t) return;
     if (t.dataset.stamp) {
       var id = t.dataset.stamp;
@@ -241,17 +395,13 @@
       return;
     }
     if (t.id === "eg-post") return post();
+    if (t.classList.contains("eg-pose-chip")) { setPose(t.dataset.pose, true); return; }
     if (t.id === "eg-feed") {
       data.feeds += 1;
       API_ADAPTER.saveFeeds(data.feeds);
       renderFeeds();
-      var sh = $(".eg-feed .eg-sheep");
-      sh.classList.remove("happy"); void sh.offsetWidth; sh.classList.add("happy");
-      clearTimeout(sh._h); sh._h = setTimeout(function () { sh.classList.remove("happy"); }, 1100);
       burst($(".eg-feed-fx"), ["🌿", "⭐", "✨", "💚"]);
-      var box = $("#eg-egg");
-      $("#eg-egg-t").textContent = nextEgg();
-      box.classList.remove("swap"); void box.offsetWidth; box.classList.add("swap");
+      setPose(nextPose(), true);
       return;
     }
     if (t.id === "eg-goto-note") {
